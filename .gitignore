@@ -1,0 +1,20 @@
+# Signing certificate and secrets
+certificate/
+*.p12
+*.pfx
+*.key
+*.pem
+*.cer
+*.crt
+.env
+.env.*
+
+# Release binaries are uploaded to GitHub Releases, not committed
+*.zxp
+
+# Development/build artifacts
+*_WindowsBuilder.txt
+*_MacBuilder.command.txt
+CreditScreenBuilder_CEP_DEV/
+.DS_Store
+Thumbs.db
