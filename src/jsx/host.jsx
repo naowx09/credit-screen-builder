@@ -1,6 +1,6 @@
 var CSB_META = "CSB_META_V5:";
 var CSB_PREFIX = "[CSB] ";
-var CSB_VERSION = "0.11.0";
+var CSB_VERSION = "0.11.1";
 
 function CSB_ok(data) {
     data = data || {};
