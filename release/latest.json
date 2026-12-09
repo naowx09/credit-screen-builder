@@ -8,6 +8,10 @@
     "windows": {
       "url": "https://github.com/naowx09/credit-screen-builder/releases/download/v0.11.1/CreditScreenBuilder-0.11.1-windows.zxp",
       "sha256": "639977b90d1e34b2c5a068ccfa2a3085124d57c9a95031de8325952150003f5a"
+    },
+    "macos": {
+      "url": "https://github.com/naowx09/credit-screen-builder/releases/download/v0.11.1/CreditScreenBuilder-0.11.1-macos.zxp",
+      "sha256": "144cdd2bbb8f5d6c66d3ba1b29d0b56cdcdb0318e7584436a632491da862782b"
     }
   }
 }
