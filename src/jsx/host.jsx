@@ -1,6 +1,37 @@
 var CSB_META = "CSB_META_V5:";
 var CSB_PREFIX = "[CSB] ";
-var CSB_VERSION = "0.11.1";
+var CSB_VERSION = "0.11.2 DEV";
+var CSB_FONT_LIGHT = "GoogleSansFlex-Light";
+var CSB_FONT_REGULAR = "GoogleSansFlex-Regular";
+var CSB_FONT_MEDIUM = "GoogleSansFlex-Medium";
+
+function CSB_requiredFontStatus() {
+    var required = [CSB_FONT_LIGHT, CSB_FONT_REGULAR, CSB_FONT_MEDIUM];
+    var found = {};
+    var all = app.fonts && app.fonts.allFonts ? app.fonts.allFonts : [];
+    var missing = [];
+    var i, j, ps;
+    for (i = 0; i < all.length; i++) {
+        for (j = 0; j < all[i].length; j++) {
+            ps = String(all[i][j].postScriptName || "");
+            if (ps) found[ps] = true;
+        }
+    }
+    for (i = 0; i < required.length; i++) if (!found[required[i]]) missing.push(required[i]);
+    return { installed:missing.length === 0, missing:missing };
+}
+var CSB_REQUIRED_FONTS_OK = false;
+function CSB_assertRequiredFonts() {
+    if (CSB_REQUIRED_FONTS_OK) return { installed:true, missing:[] };
+    var status = CSB_requiredFontStatus();
+    if (!status.installed) throw new Error("Google Sans Flex is required. Install Light, Regular and Medium, restart After Effects, then try again. Missing: " + status.missing.join(", "));
+    CSB_REQUIRED_FONTS_OK = true;
+    return status;
+}
+function CSB_getRequiredFontStatus() {
+    try { return CSB_ok(CSB_requiredFontStatus()); }
+    catch (err) { return CSB_error(err.message || err); }
+}
 
 function CSB_ok(data) {
     data = data || {};
@@ -10,8 +41,8 @@ function CSB_ok(data) {
 function CSB_error(err) { return JSON.stringify({ ok:false, error:String(err) }); }
 function CSB_parse(value) { return JSON.parse(value); }
 function CSB_decodePayload(value) { return decodeURIComponent(String(value)); }
-function CSB_quoteFont(doc) { return doc.quoteFont || doc.primaryFont; }
-function CSB_symbolFont(doc) { return doc.symbolFont || "ArialMT"; }
+function CSB_quoteFont(doc) { return CSB_FONT_LIGHT; }
+function CSB_symbolFont(doc) { return doc.symbolFont || CSB_FONT_LIGHT; }
 
 function CSB_findLayer(comp, name) {
     var i;
@@ -40,15 +71,21 @@ function CSB_setCharacterFallbacks(source, quoteFont, symbolFont) {
     } catch (ignoreRanges) {}
 }
 
-function CSB_makeTextLayer(comp, name, text, font, size, leading, quoteFont, symbolFont, gapAfter, bold) {
+function CSB_fontForWeight(weight) {
+    if (weight === "medium") return CSB_FONT_MEDIUM;
+    if (weight === "regular") return CSB_FONT_REGULAR;
+    return CSB_FONT_LIGHT;
+}
+function CSB_makeTextLayer(comp, name, text, font, size, leading, quoteFont, symbolFont, gapAfter, weight) {
     var layer = comp.layers.addText("");
     layer.name = CSB_PREFIX + name;
     var source = layer.property("Source Text");
     var td = source.value;
     td.text = String(text || "");
-    td.font = font;
+    td.font = CSB_fontForWeight(weight);
     td.fontSize = size;
-    try { td.fauxBold = !!bold; } catch (ignoreBold) {}
+    try { td.fauxBold = false; } catch (ignoreBold) {}
+    try { td.tracking = 20; } catch (ignoreTracking) {}
     td.autoLeading = false;
     td.leading = leading;
     td.justification = ParagraphJustification.CENTER_JUSTIFY;
@@ -161,12 +198,12 @@ function CSB_render(comp, doc, preserveScroll) {
     var margin = Math.round(comp.height * 0.08);
     var sizeCopyright = Math.round(32 * scale);
     var sizeHeader = Math.round(48 * scale);
-    var sizeSubheader = Math.round(36 * scale);
-    var sizeBody = Math.round(25 * scale);
-    var sizeCredit = Math.round(28 * scale);
+    var sizeSubheader = Math.round(32 * scale);
+    var sizeBody = Math.round(26 * scale);
+    var sizeCredit = Math.round(26 * scale);
     var gapMedium = Math.round(34 * scale);
     var gapLarge = Math.round(52 * scale);
-    var primaryFont = doc.primaryFont || "ArialMT";
+    var primaryFont = CSB_FONT_LIGHT;
     var quoteFont = CSB_quoteFont(doc);
     var symbolFont = CSB_symbolFont(doc);
     var persistent = CSB_preparePersistentLayers(comp);
@@ -187,12 +224,12 @@ function CSB_render(comp, doc, preserveScroll) {
     var itemIndex;
     var item;
     function addTextRecord(kind, id, value, formatting) {
-        var bold = formatting && formatting.bold === true;
+        var weight = formatting && formatting.weight ? formatting.weight : (formatting && formatting.bold === true ? "regular" : "light");
         if (!value) return;
-        if (kind === "copyright") record = CSB_makeTextLayer(comp, "Copyright " + id, value, primaryFont, sizeCopyright, Math.round(sizeCopyright * 1.2), quoteFont, symbolFont, gapLarge, bold);
-        else if (kind === "header") record = CSB_makeTextLayer(comp, "Header " + id, value, primaryFont, sizeHeader, Math.round(sizeHeader * 1.2), quoteFont, symbolFont, gapMedium, bold);
-        else if (kind === "subheader") record = CSB_makeTextLayer(comp, "Subheader " + id, value, primaryFont, sizeSubheader, Math.round(sizeSubheader * 1.2), quoteFont, symbolFont, gapMedium, bold);
-        else record = CSB_makeTextLayer(comp, "Body " + id, value, primaryFont, sizeBody, Math.round(sizeBody * 1.2), quoteFont, symbolFont, gapMedium, bold);
+        if (kind === "copyright") record = CSB_makeTextLayer(comp, "Copyright " + id, value, primaryFont, sizeCopyright, Math.round(sizeCopyright * 1.2), quoteFont, symbolFont, gapLarge, weight);
+        else if (kind === "header") record = CSB_makeTextLayer(comp, "Header " + id, value, primaryFont, sizeHeader, Math.round(sizeHeader * 1.2), quoteFont, symbolFont, gapMedium, weight);
+        else if (kind === "subheader") record = CSB_makeTextLayer(comp, "Subheader " + id, value, primaryFont, sizeSubheader, Math.round(sizeSubheader * 1.2), quoteFont, symbolFont, gapMedium, weight);
+        else record = CSB_makeTextLayer(comp, "Body " + id, value, primaryFont, sizeBody, Math.round(sizeBody * 1.2), quoteFont, symbolFont, gapMedium, weight);
         records.push(record);
         if (record.width > maxWidth) maxWidth = record.width;
     }
@@ -204,30 +241,30 @@ function CSB_render(comp, doc, preserveScroll) {
             for (itemIndex = 0; itemIndex < (block.items || []).length; itemIndex++) {
                 item = block.items[itemIndex];
                 if (!item.visible) continue;
-                addTextRecord(item.subtype || "body", item.id, String(item.text || ""), item.formatting || { bold:(item.subtype === "header" || item.subtype === "subheader") });
+                addTextRecord(item.subtype || "body", item.id, String(item.text || ""), item.formatting || { weight:(item.subtype === "header" || item.subtype === "subheader") ? "regular" : "light" });
             }
         } else if (block.type === "audio") {
             text = CSB_audioText(block.fields || {}, Math.max(28, Math.floor((comp.width - margin * 2) / (sizeCredit * 0.66))));
             if (!text) continue;
-            record = CSB_makeTextLayer(comp, "Credit " + block.id, text, primaryFont, sizeCredit, Math.round(sizeCredit * 1.24), quoteFont, symbolFont, gapMedium, false);
+            record = CSB_makeTextLayer(comp, "Credit " + block.id, text, primaryFont, sizeCredit, Math.round(sizeCredit * 1.24), quoteFont, symbolFont, gapMedium, "light");
             records.push(record);
             if (record.width > maxWidth) maxWidth = record.width;
         } else if (block.type === "image") {
             text = CSB_imageText(block.fields || {}, Math.max(28, Math.floor((comp.width - margin * 2) / (sizeCredit * 0.66))));
             if (!text) continue;
-            record = CSB_makeTextLayer(comp, "Image Credit " + block.id, text, primaryFont, sizeCredit, Math.round(sizeCredit * 1.24), quoteFont, symbolFont, gapMedium, false);
+            record = CSB_makeTextLayer(comp, "Image Credit " + block.id, text, primaryFont, sizeCredit, Math.round(sizeCredit * 1.24), quoteFont, symbolFont, gapMedium, "light");
             records.push(record);
             if (record.width > maxWidth) maxWidth = record.width;
         } else if (block.type === "video") {
             text = CSB_videoText(block.fields || {}, Math.max(28, Math.floor((comp.width - margin * 2) / (sizeCredit * 0.66))));
             if (!text) continue;
-            record = CSB_makeTextLayer(comp, "Video Credit " + block.id, text, primaryFont, sizeCredit, Math.round(sizeCredit * 1.24), quoteFont, symbolFont, gapMedium, false);
+            record = CSB_makeTextLayer(comp, "Video Credit " + block.id, text, primaryFont, sizeCredit, Math.round(sizeCredit * 1.24), quoteFont, symbolFont, gapMedium, "light");
             records.push(record);
             if (record.width > maxWidth) maxWidth = record.width;
         } else if (block.type === "written") {
             text = CSB_writtenText(block.fields || {}, Math.max(28, Math.floor((comp.width - margin * 2) / (sizeCredit * 0.66))));
             if (!text) continue;
-            record = CSB_makeTextLayer(comp, "Written Work Credit " + block.id, text, primaryFont, sizeCredit, Math.round(sizeCredit * 1.24), quoteFont, symbolFont, gapMedium, false);
+            record = CSB_makeTextLayer(comp, "Written Work Credit " + block.id, text, primaryFont, sizeCredit, Math.round(sizeCredit * 1.24), quoteFont, symbolFont, gapMedium, "light");
             records.push(record);
             if (record.width > maxWidth) maxWidth = record.width;
         }
@@ -316,6 +353,7 @@ function CSB_build(encodedJson) {
     app.beginUndoGroup("Build Credits");
     try {
         var doc = CSB_parse(CSB_decodePayload(encodedJson));
+        CSB_assertRequiredFonts();
         var build = doc.build || {};
         comp = app.project.items.addComp(build.name || "Credits_01", build.width || 1920, build.height || 1080, 1, 7, build.fps || 25);
         CSB_render(comp, doc);
@@ -334,6 +372,7 @@ function CSB_update(encodedJson, managedCompId) {
     app.beginUndoGroup("Update Credits");
     try {
         var doc = CSB_parse(CSB_decodePayload(encodedJson));
+        CSB_assertRequiredFonts();
         var build = doc.build || {};
         comp.width = build.width || comp.width;
         comp.height = build.height || comp.height;
