@@ -271,7 +271,7 @@ dialog{position:fixed!important;top:0!important;bottom:auto!important;margin:cla
 /* 0.11.1 RC2 release corrections */
 #loadSelectedBtn .lucide-corner-down-right{width:20px!important;height:20px!important}
 #newCreditsBtn .new-credit-plus{width:21px!important;height:21px!important;stroke-width:2.75!important}
-/* 0.11.2 DEV typography UI */
+/* 0.11.2 typography UI */
 .settings-advanced{margin-top:14px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .settings-advanced>summary{cursor:pointer;padding:10px 2px;color:var(--sub);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;list-style:none}
 .settings-advanced>summary::-webkit-details-marker{display:none}

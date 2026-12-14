@@ -4,11 +4,11 @@ Credit Screen Builder is a CEP extension for Adobe After Effects for building, e
 
 ## Current release
 
-**0.11.1** — current signed production release. Development work for 0.11.2 is maintained on `dev/0.11.2`.
+**0.11.2** — current signed production release.
 
 ## Install
 
-1. Download `CreditScreenBuilder-0.11.1-windows.zxp` or `CreditScreenBuilder-0.11.1-macos.zxp` from the GitHub Releases page.
+1. Download `CreditScreenBuilder-0.11.2-windows.zxp` or `CreditScreenBuilder-0.11.2-macos.zxp` from the GitHub Releases page.
 2. Install the signed ZXP using Adobe Creative Cloud's Unified Plugin Installer Agent (UPIA) or a compatible ZXP installer.
 3. Restart Adobe After Effects.
 4. Open **Credit Screen Builder** from the Extensions menu.
@@ -37,4 +37,4 @@ In-app update checking will use this manifest in a subsequent release.
 MIT License. See `LICENSE`.
 
 ## Typography
-0.11.2 DEV uses Google Sans Flex Light, Regular and Medium. The required font must be installed and visible to After Effects before Build or Update.
+0.11.2 uses Google Sans Flex Light, Regular and Medium. The required font must be installed and visible to After Effects before Build or Update.
