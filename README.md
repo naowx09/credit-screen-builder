@@ -19,26 +19,12 @@ Instead of laying out and maintaining credit text by hand, you build a structure
 ## Install
 
 1. Quit After Effects.
-2. Download the latest `CreditScreenBuilder-*.zxp` from the [Releases page](https://github.com/naowx09/credit-screen-builder/releases/latest).
-3. Double-click the downloaded package to install it.
-4. Open After Effects, then choose **Window → Extensions → Credit Screen Builder**.
+2. Install [ZXP Installer](https://aescripts.com/learn/zxp-installer/) from aescripts.
+3. Download the latest `CreditScreenBuilder-*.zxp` from the [Releases page](https://github.com/naowx09/credit-screen-builder/releases/latest).
+4. Drag the downloaded `.zxp` file into ZXP Installer to install it.
+5. Open After Effects, then choose **Window → Extensions → Credit Screen Builder**.
 
-The same single package works on both Windows and macOS.
-
-The package is signed with a local self-signed certificate (`CN=CreditScreenBuilder`), not an Adobe-trusted certificate. If After Effects refuses to load it, enable CEP debug mode, restart After Effects, and try again:
-
-```sh
-defaults write com.adobe.CSXS.11 PlayerDebugMode 1
-defaults write com.adobe.CSXS.12 PlayerDebugMode 1
-```
-
-On older CEP versions, use `com.adobe.CSXS.9` or `com.adobe.CSXS.10` instead.
-
-On macOS, if double-clicking does not install the package, use Adobe's Unified Plugin Installer Agent:
-
-```sh
-"/Library/Application Support/Adobe/Adobe Desktop Common/RemoteComponents/UPI/UnifiedPluginInstallerAgent/UnifiedPluginInstallerAgent.app/Contents/MacOS/UnifiedPluginInstallerAgent" --install "/path/to/CreditScreenBuilder-0.12.0.zxp"
-```
+The same package works on both Windows and macOS. If the extension doesn't appear straight away, restart After Effects.
 
 ## Quick start
 
