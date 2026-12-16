@@ -26,7 +26,7 @@ Credit Screen Builder is a CEP extension for Adobe After Effects for building, e
 - Star Wars-inspired interface with the Soloist 1 wordmark and two themes selectable in Settings → Appearance:
   - **Bright Space** (default) — lifted warm slate, soft gold accent
   - **Deep Space** — high-contrast alternate with white text, crawl-yellow accent, blue headers and vivid type icons
-- Three-dot document menu for New Credit, Load Credit…, Load JSON… and Save JSON…
+- Three-dot document menu for New Credit, Load Credit…, Save JSON… and Load JSON…
 - Settings dialog with Software version, Check for Updates, update status and verified installation
 - Soft-gold header highlight when a document is created or loaded
 - Instant, animation-free navigation with consistent 52px cards across workspace and Text Group views

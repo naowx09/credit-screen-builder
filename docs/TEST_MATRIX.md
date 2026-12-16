@@ -10,7 +10,7 @@
 - Workspace header is flat with status dot and meta; no arrow or plus buttons remain.
 - Workspace cards and Text Group item cards are both 52px (same title/subtitle position); entering/leaving Text Group or credit editors does not jump card heights. Header rows are 52px in workspace, editor and Text Group.
 - Navigating between workspace, credit editor and Text Group has no slide animation, jerk or transient horizontal scrollbar.
-- Three-dot document menu opens and closes (click, outside click, Escape) and all four items work: New Credit, Load Credit…, Load JSON…, Save JSON….
+- Three-dot document menu opens and closes (click, outside click, Escape) and all four items work in order: New Credit, Load Credit…, Save JSON…, Load JSON….
 - Topbar sliders button opens Settings; Version, Check for Updates, up-to-date and update-available states work; the yellow dot appears on the button only when an update is available.
 - Editor and Text Group headers use the borderless chevron and return correctly.
 - New Credits, Load Credit and Load JSON trigger the soft-gold header flash; reduced-motion preference disables the animation.
