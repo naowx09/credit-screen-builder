@@ -18,6 +18,8 @@
 - Existing managed document updates only its linked composition.
 - Duplicated composition loads and updates independently.
 - Text Group and representative credit types edit correctly in Composer and Form views.
-- Preset, Preview, drag/reorder and custom tooltips work.
+- Preset, Preview and custom tooltips work.
+- Dragging credit blocks and text items shows the floating follower and "Drop here" placeholder at 52px; the dragged source card leaves layout cleanly with no invisible gap, and drop reorders correctly.
+- Expanded Text Group item has proper space below its header divider; the Weight select sits inside its toolbar above the textarea without overlap.
 - JSON Save / Load works.
 - Restart After Effects and confirm persistence.

@@ -536,8 +536,8 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent-line)!importan
 #textGroupView .text-item-action,#textGroupView .text-item-chevron{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:26px!important;height:26px!important;min-width:26px!important;padding:0!important;border:0!important;border-radius:6px!important;background:transparent!important;color:var(--muted)!important;box-shadow:none!important}
 #textGroupView .text-item-action:hover,#textGroupView .text-item-chevron:hover{background:var(--hover)!important;color:var(--text)!important}
 #textGroupView .text-item-action .lucide,#textGroupView .text-item-chevron .lucide{width:14px!important;height:14px!important}
-#textGroupView .text-item-body{padding:0 10px 10px!important}
-#textGroupView .text-item-body label{margin-bottom:8px}
+#textGroupView .text-item-body{padding:10px 10px 10px!important}
+#textGroupView .text-item-body>label{margin-bottom:8px}
 
 /* ---------- Dialogs + Settings/Software ---------- */
 dialog{max-width:calc(100vw - 20px);padding:0!important;border:1px solid var(--line-strong)!important;border-radius:11px!important;background:var(--elev)!important;color:var(--text)!important;box-shadow:0 26px 60px rgba(0,0,0,.65)}
@@ -595,7 +595,7 @@ dialog::backdrop{background:var(--backdrop)!important}
 .settings-typography{margin-top:0;padding:0 0 6px}
 .weight-control{display:flex;align-items:center;gap:7px;width:100%;margin:0;color:var(--sub);font-size:var(--fs-small);font-weight:500}
 .weight-control>span{flex:0 0 auto}
-.weight-control .weight-select{width:auto;min-width:92px;height:26px;margin:0;padding:2px 24px 2px 7px;border-radius:6px;font-size:var(--fs-small)}
+.weight-control .weight-select{width:auto;min-width:92px;height:24px;margin:0;padding:2px 24px 2px 7px;border-radius:6px;font-size:var(--fs-small)}
 .font-help{color:var(--muted);font-size:var(--fs-small);line-height:1.45}
 .modal p{color:var(--sub);font-size:var(--fs-body);line-height:1.45}
 .alert-title{display:flex;align-items:center;gap:8px;margin-bottom:6px}
@@ -673,6 +673,16 @@ dialog::backdrop{background:var(--backdrop)!important}
 
 /* Navigation swaps instantly: no slide animation */
 .view-enter{animation:none!important;transform:none!important}
+
+/* ---------- Drag/reorder: source leaves flow; follower + placeholder match 52px cards ---------- */
+#blockList>.block.drag-source,
+#textGroupView .text-item.drag-source{display:none!important;visibility:hidden!important;opacity:0!important}
+.block-placeholder,.text-item-placeholder{height:52px!important;min-height:52px!important;margin:0!important;border:1px dashed var(--accent-line)!important;border-radius:9px!important;background:var(--soft)!important;color:var(--accent)!important;font-size:var(--fs-body)!important;font-weight:600!important;line-height:1.35!important}
+.drag-follower,.drag-follower-text{min-height:52px!important;padding:7px 6px 7px 8px!important;border:1px solid var(--accent)!important;border-radius:9px!important;background:var(--surface)!important;color:var(--text)!important;box-shadow:0 12px 28px rgba(0,0,0,.45)!important;gap:0!important}
+.drag-follower .block-main,.drag-follower .text-item-main{display:flex!important;flex-direction:column!important;justify-content:center!important;gap:1px!important;min-width:0!important;flex:1 1 auto!important;align-self:stretch!important;overflow:hidden!important;padding:0 2px!important;background:transparent!important;border-radius:0!important;cursor:default!important}
+.drag-follower .block-title,.drag-follower .text-item-title{display:block!important;color:var(--text)!important;font-size:var(--fs-body)!important;font-weight:500!important;line-height:1.3!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.drag-follower .block-sub,.drag-follower .text-item-sub{display:block!important;color:var(--muted)!important;font-size:var(--fs-small)!important;line-height:1.3!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.drag-follower .block-type,.drag-follower .text-item-icon{display:none!important}
 
 @media (prefers-reduced-motion:reduce){
   .doc-toolbar.loaded-flash{animation:none!important}
