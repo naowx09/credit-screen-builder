@@ -1,13 +1,23 @@
 # Production smoke test
 
-- Signed ZXP verifies successfully.
-- ZXP installs successfully using Adobe UPIA.
-- After Effects opens Credit Screen Builder and shows Version 0.11.0.
+- Single signed ZXP verifies successfully.
+- ZXP installs successfully using Adobe UPIA on macOS and Windows.
+- After Effects opens Credit Screen Builder and shows Version 0.12.0.
+- Soloist 1 wordmark renders in the topbar and on the splash screen; no logo tile remains.
+- Default theme is Bright Space (warm slate, soft gold accent, per-type accents).
+- Settings → Appearance → Theme switches live between Bright Space and Deep Space; the choice persists after closing the dialog and after restarting the panel/AE.
+- Deep Space shows blue headers/kickers, white text, bright crawl-yellow accent and vivid type icons, and swaps to the brighter wordmark (`assets/wordmark-hc.svg`).
+- Workspace header is flat with status dot and meta; no arrow or plus buttons remain.
+- Workspace cards and Text Group item cards are both 52px (same title/subtitle position); entering/leaving Text Group or credit editors does not jump card heights. Header rows are 52px in workspace, editor and Text Group.
+- Navigating between workspace, credit editor and Text Group has no slide animation, jerk or transient horizontal scrollbar.
+- Three-dot document menu opens and closes (click, outside click, Escape) and all four items work: New Credit, Load Credit…, Load JSON…, Save JSON….
+- Topbar sliders button opens Settings; Version, Check for Updates, up-to-date and update-available states work; the yellow dot appears on the button only when an update is available.
+- Editor and Text Group headers use the borderless chevron and return correctly.
+- New Credits, Load Credit and Load JSON trigger the soft-gold header flash; reduced-motion preference disables the animation.
 - New document builds successfully.
 - Existing managed document updates only its linked composition.
 - Duplicated composition loads and updates independently.
-- Text Group and representative credit types edit correctly.
-- Preset, Composer/Form, Preview, drag/reorder and custom tooltips work.
+- Text Group and representative credit types edit correctly in Composer and Form views.
+- Preset, Preview, drag/reorder and custom tooltips work.
 - JSON Save / Load works.
 - Restart After Effects and confirm persistence.
-- Repeat supported-path validation on macOS before claiming cross-platform release support.
