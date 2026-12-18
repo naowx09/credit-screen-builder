@@ -1,6 +1,6 @@
 var CSB_META = "CSB_META_V5:";
 var CSB_PREFIX = "[CSB] ";
-var CSB_VERSION = "0.14.0";
+var CSB_VERSION = "0.15.0";
 var CSB_FONT_LIGHT = "GoogleSansFlex-Light";
 var CSB_FONT_REGULAR = "GoogleSansFlex-Regular";
 var CSB_FONT_MEDIUM = "GoogleSansFlex-Medium";
@@ -397,6 +397,53 @@ function CSB_loadSelected() {
         var comp = app.project.activeItem;
         if (!(comp && comp instanceof CompItem && String(comp.comment).indexOf(CSB_META) === 0)) throw new Error("Select a managed Credit Screen Builder composition first.");
         return CSB_ok({ document:CSB_parse(String(comp.comment).substring(CSB_META.length)), id:comp.id, name:comp.name });
+    } catch (err) { return CSB_error(err.message || err); }
+}
+
+function CSB_creditCompInfo(comp) {
+    if (!(comp && comp instanceof CompItem)) return null;
+    try {
+        var comment = String(comp.comment || "");
+        if (comment.indexOf(CSB_META) !== 0) return null;
+        var doc = CSB_parse(comment.substring(CSB_META.length));
+        var build = doc.build || {};
+        return { id:comp.id, name:comp.name, blocks:(doc.blocks || []).length, width:Number(build.width) || 1920, height:Number(build.height) || 1080, fps:Number(build.fps) || 25 };
+    } catch (err) { return null; }
+}
+
+function CSB_listCreditComps() {
+    try {
+        var comps = [];
+        var activeId = null;
+        var i, item, info;
+        for (i = 1; i <= app.project.numItems; i++) {
+            item = app.project.item(i);
+            info = CSB_creditCompInfo(item);
+            if (info) comps.push(info);
+        }
+        var activeInfo = CSB_creditCompInfo(app.project.activeItem);
+        if (activeInfo) activeId = activeInfo.id;
+        comps.sort(function(a, b) {
+            var an = String(a.name).toLowerCase(), bn = String(b.name).toLowerCase();
+            return an < bn ? -1 : (an > bn ? 1 : 0);
+        });
+        return CSB_ok({ activeId:activeId, comps:comps });
+    } catch (err) { return CSB_error(err.message || err); }
+}
+
+function CSB_loadComp(id) {
+    try {
+        var comp = CSB_findCompById(id);
+        if (!(comp && comp instanceof CompItem && String(comp.comment || "").indexOf(CSB_META) === 0)) throw new Error("That Credit Screen Builder composition no longer exists.");
+        var doc = CSB_parse(String(comp.comment).substring(CSB_META.length));
+        var i, item;
+        for (i = 1; i <= app.project.numItems; i++) {
+            item = app.project.item(i);
+            if (item) { try { item.selected = false; } catch (ignoreSelection) {} }
+        }
+        try { comp.selected = true; } catch (ignoreSelect) {}
+        try { comp.openInViewer(); } catch (ignoreOpen) {}
+        return CSB_ok({ document:doc, id:comp.id, name:comp.name });
     } catch (err) { return CSB_error(err.message || err); }
 }
 

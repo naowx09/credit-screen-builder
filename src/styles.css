@@ -411,7 +411,8 @@ dialog{position:fixed!important;top:0!important;bottom:auto!important;margin:cla
 html,body{height:100%}
 body{margin:0!important;padding:0!important;overflow-x:hidden;background:var(--bg)!important;color:var(--text)!important;font:400 var(--fs-body)/1.35 var(--font)!important;-webkit-font-smoothing:antialiased}
 [hidden]{display:none!important}
-.app{position:relative;display:flex;flex-direction:column;min-width:300px;min-height:100vh;overflow-x:hidden;padding:0!important;background:radial-gradient(130% 90% at 50% -10%,var(--app-glow) 0%,var(--bg) 58%);color:var(--text);font-family:var(--font);font-size:var(--fs-body);line-height:1.35;box-sizing:border-box}
+/* overflow-x:clip (not hidden) keeps .app from becoming a scroll container, so position:sticky action bars stick to the panel viewport. */
+.app{position:relative;display:flex;flex-direction:column;min-width:300px;min-height:100vh;overflow-x:clip;padding:0!important;background:radial-gradient(130% 90% at 50% -10%,var(--app-glow) 0%,var(--bg) 58%);color:var(--text);font-family:var(--font);font-size:var(--fs-body);line-height:1.35;box-sizing:border-box}
 .app *,.app *::before,.app *::after{box-sizing:border-box}
 button,input,select,textarea{font-family:var(--font)!important}
 h1,h2,h3,p{margin-top:0}
@@ -575,7 +576,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent-line)!importan
 #editorForm .editor-section{margin-top:10px!important;padding:0!important;border:0!important;background:transparent!important}
 #editorForm .editor-section>h3{margin:0 0 9px;padding-bottom:6px;border-bottom:1px solid var(--line);color:var(--sub);font-size:var(--fs-small)!important;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
 #editorForm .editor-toolbar .audio-mode-toggle{margin-bottom:8px}
-#editor>#editorDoneBtn,#textGroupView>#textGroupDone{margin-top:auto!important;height:36px!important;min-height:36px!important;flex:0 0 auto}
+#editor .view-actions>#editorDoneBtn,#textGroupView .view-actions>#textGroupDone{margin:0!important;height:36px!important;min-height:36px!important;width:100%!important;flex:0 0 auto}
 #editorForm{padding-bottom:12px}
 #editor .token-composer{margin-top:7px;padding:11px;border:1px solid var(--line);border-radius:9px;background:var(--inset);font-size:var(--fs-body);line-height:1.5}
 .token-field{border-radius:14px!important}
@@ -1038,3 +1039,28 @@ dialog::backdrop{background:var(--backdrop)!important}
 :root[data-theme="deep"] .update-install:focus-visible{background:transparent!important;border:1px solid #ffe81f!important;color:#ffe81f!important}
 :root[data-theme="deep"] .update-install:hover,
 :root[data-theme="deep"] .update-install:focus-visible{background:rgba(255,232,31,.10)!important;border-color:#fff16b!important;color:#fff16b!important}
+
+/* ---------- Load Credits chooser dialog ---------- */
+.load-credit-list{display:flex;flex-direction:column;gap:6px;max-height:min(286px,calc(100vh - 250px));overflow-y:auto;margin:10px 0 2px;padding:2px}
+.load-credit-count{color:var(--muted);font-size:var(--fs-small);font-weight:500;letter-spacing:0}
+.load-credit-item{width:100%!important;margin:0!important;text-align:left}
+.load-credit-item .picker-copy strong{display:block}
+.load-credit-item.selected{border-color:var(--accent)!important;background:var(--soft)!important;box-shadow:0 0 0 1px var(--accent-line)!important;transform:none!important}
+.load-credit-badge{margin-left:auto;flex:0 0 auto;padding:1px 7px;border-radius:999px;background:var(--soft);color:var(--accent);font-size:9px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;line-height:1.5}
+.load-credit-empty{margin:12px 2px 2px;color:var(--muted);font-size:var(--fs-body);line-height:1.5}
+:root[data-theme="blueprint"] .load-credit-item.selected{background:rgba(31,111,168,.10)!important;box-shadow:0 0 0 1px rgba(31,111,168,.45)!important}
+:root[data-theme="win95"] .load-credit-item.selected,
+:root[data-theme="win95"] .load-credit-item.selected:hover{background:#000080!important;color:#FFFFFF!important;border:0!important;box-shadow:inset -1px -1px 0 #000,inset 1px 1px 0 #fff,inset -2px -2px 0 #808080,inset 2px 2px 0 #dfdfdf!important}
+:root[data-theme="win95"] .load-credit-item.selected .picker-copy strong,
+:root[data-theme="win95"] .load-credit-item.selected .picker-copy small{color:#FFFFFF!important}
+:root[data-theme="win95"] .load-credit-badge{border-radius:0!important;background:#FFFFFF!important;color:#000080!important}
+
+/* ---------- Content-first primary action: sits under the last entry, sticks to the bottom only while scrolling ---------- */
+#workspace .document-actions,
+#editor .view-actions,
+#textGroupView .view-actions{position:sticky;bottom:0;z-index:30;margin-top:0!important;margin-bottom:-12px!important;padding:8px 0 12px!important;flex:0 0 auto;background:var(--bg)}
+#workspace .document-actions::before,
+#editor .view-actions::before,
+#textGroupView .view-actions::before{content:"";position:absolute;left:0;right:0;top:-14px;height:14px;background:linear-gradient(to top,var(--bg),transparent);pointer-events:none}
+body.credit-drag-active #workspace .document-actions,
+body.text-drag-active #textGroupView .view-actions{pointer-events:none!important}

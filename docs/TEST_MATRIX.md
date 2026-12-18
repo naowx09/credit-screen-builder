@@ -2,7 +2,7 @@
 
 - Single signed ZXP verifies successfully.
 - ZXP installs successfully using Adobe UPIA on macOS and Windows.
-- After Effects opens Credit Screen Builder and shows Version 0.14.0.
+- After Effects opens Credit Screen Builder and shows Version 0.15.0.
 - Soloist 1 wordmark renders in the topbar and on the splash screen; no logo tile remains.
 - Default theme is Bright Space (warm slate, soft gold accent, per-type accents).
 - Settings → Appearance → Theme lists Bright Space, Blueprint Paper, Deep Space and Windows 95; all four switch live and the choice persists after closing the dialog and after restarting the panel/AE.
@@ -10,9 +10,11 @@
 - Blueprint Paper shows a warm drafting-paper canvas with faint blueprint grid, ink-blue headers/kickers and primary buttons with cream text, deep navy body text, darkened coloured-pencil type accents, soft shadows/overlays, dark select chevrons and the blueprint-blue wordmark (`assets/wordmark-blueprint.svg`); no dark-theme shadows or overlays leak through.
 - Windows 95 shows a silver `#C0C0C0` window face, navy `#000080` title bar with the white wordmark (`assets/wordmark-win95-white.svg`), navy headings/kickers/primary buttons/menu selection, white sunken inputs and composers, raised/sunken 3D bevels, square corners, Tahoma text, bright 95-style type accents, 36px raised grey bevel tiles holding pixel-doubled 32px classic Windows 95 icons for the five block types (`assets/win95/`), and the navy wordmark (`assets/wordmark-win95-navy.svg`) on the grey splash; cards stay 52px, the type scale stays 15/12/10/9, and utility glyphs (chevrons, copy, delete, sliders, composition tile, document menu) stay clean dark marks.
 - Workspace header is flat with status dot and meta; no arrow or plus buttons remain.
+- Build/Update Credits sits directly under the last block (no empty gap on short lists) and sticks to the bottom of the panel only while a long list scrolls; the same sticky in-flow Done bar applies in credit editors and Text Group, and drag/reorder passes through it.
 - Workspace cards and Text Group item cards are both 52px (same title/subtitle position); entering/leaving Text Group or credit editors does not jump card heights. Header rows are 52px in workspace, editor and Text Group.
 - Navigating between workspace, credit editor and Text Group has no slide animation, jerk or transient horizontal scrollbar.
 - Three-dot document menu opens and closes (click, outside click, Escape) and all four items work in order: New Credit, Load Credit…, Save JSON…, Load JSON….
+- Load Credit… with another credit comp active in AE loads it directly; with no credit comp active or the already-loaded comp active it opens the **Load Credits** chooser (comp name, `blocks · format · fps`, Loaded badge, Load disabled until a row is selected, Cancel closes; empty state when the project has no credit comps). Choosing a comp and pressing Load switches to it and selects/opens it in AE; with unsaved changes the Keep Editing / Discard & Load prompt appears once after pressing Load.
 - Topbar sliders button opens Settings; Version, Check for Updates, up-to-date and update-available states work; the yellow dot appears on the button only when an update is available.
 - Editor and Text Group headers use the borderless chevron and return correctly.
 - New Credits, Load Credit and Load JSON trigger the soft-gold header flash; reduced-motion preference disables the animation.
@@ -20,6 +22,7 @@
 - Existing managed document updates only its linked composition.
 - Duplicated composition loads and updates independently.
 - Text Group and representative credit types edit correctly in Composer and Form views.
+- Back in a credit editor or Text Group with changed values shows the short Unsaved changes prompt ("Discard changes to this credit?" / "…to this Text Group?") with Keep editing / Discard; Done keeps changes; Discard reverts only that editor/group session and leaves other unsaved changes alone; Back with no changes returns without a prompt.
 - Preset, Preview and custom tooltips work.
 - Dragging credit blocks and text items shows the floating follower and "Drop here" placeholder at 52px; the dragged source card leaves layout cleanly with no invisible gap, and drop reorders correctly.
 - Expanded Text Group item has proper space below its header divider; the Weight select sits inside its toolbar above the textarea without overlap.
