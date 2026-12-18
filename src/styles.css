@@ -322,6 +322,9 @@ dialog{position:fixed!important;top:0!important;bottom:auto!important;margin:cla
   --muted-dot:#68717c;--sep:#6a7480;
   --flash-strong:rgba(232,201,92,.16);--flash-ring-strong:rgba(232,201,92,.45);
   --flash-soft:rgba(232,201,92,.08);--flash-ring-soft:rgba(232,201,92,.2);--flash-clear:rgba(232,201,92,0);
+  --shadow-menu:0 16px 38px rgba(0,0,0,.58);--shadow-dialog:0 26px 60px rgba(0,0,0,.65);
+  --shadow-toast:0 10px 26px rgba(0,0,0,.4);--shadow-tooltip:0 8px 20px rgba(0,0,0,.45);
+  --shadow-peek:0 22px 50px rgba(0,0,0,.55);--shadow-follower:0 12px 28px rgba(0,0,0,.45);
   --radius:9px;--radius-sm:7px;
 }
 /* Deep Space — optional high-contrast alternate */
@@ -347,6 +350,34 @@ dialog{position:fixed!important;top:0!important;bottom:auto!important;margin:cla
   --muted-dot:#4a586b;--sep:#5d6d82;
   --flash-strong:rgba(255,232,31,.20);--flash-ring-strong:rgba(255,232,31,.60);
   --flash-soft:rgba(255,232,31,.10);--flash-ring-soft:rgba(255,232,31,.26);--flash-clear:rgba(255,232,31,0);
+}
+/* Blueprint Paper — optional light utility theme (drafting paper + ink blue) */
+:root[data-theme="blueprint"]{
+  color-scheme:light;
+  --bg:#E9E4D6;--elev:#F4EFE2;--surface:#F8F4E8;--surface-2:#E4EAEE;--hover:#E3E7E8;--inset:#F0EBDE;
+  --line:#C3CCD4;--line-strong:#9FB0BC;--line-hover:#7F96A6;
+  --text:#1B2A36;--sub:#405262;--muted:#607382;--header:#175E8D;--header-soft:#2A75A6;
+  --accent:#1F6FA8;--accent2:#2B82BE;--soft:rgba(31,111,168,.12);--on-accent:#FBF8EE;--accent-line:rgba(31,111,168,.45);
+  --accent-bg:rgba(31,111,168,.08);--accent-ring:rgba(31,111,168,.45);--focus-ring:rgba(31,111,168,.22);
+  --danger:#B23A32;--danger-bg:rgba(178,58,50,.10);--danger-line:rgba(178,58,50,.42);--danger-text:#8A2A24;
+  --danger-hover-bg:rgba(178,58,50,.16);--danger-hover-line:rgba(178,58,50,.6);--danger-hover-text:#6F211C;--danger-soft:rgba(178,58,50,.07);
+  --success:#1F7F58;--ok-line:rgba(31,127,88,.38);--ok-bg:rgba(31,127,88,.10);
+  --text-type:#6A4BC7;--credit-type:#B23C9A;
+  --type-text:#6A4BC7;--type-text-soft:rgba(106,75,199,.13);--type-text-line:rgba(106,75,199,.44);
+  --type-audio:#B23C9A;--type-audio-soft:rgba(178,60,154,.13);--type-audio-line:rgba(178,60,154,.44);
+  --type-image:#0E8578;--type-image-soft:rgba(14,133,120,.13);--type-image-line:rgba(14,133,120,.44);
+  --type-video:#2B63C9;--type-video-soft:rgba(43,99,201,.13);--type-video-line:rgba(43,99,201,.44);
+  --type-written:#B05A1E;--type-written-soft:rgba(176,90,30,.13);--type-written-line:rgba(176,90,30,.44);
+  --type-neutral:#5F7383;--type-neutral-soft:rgba(95,115,131,.12);
+  --app-glow:#F2EDE0;--grid-line:rgba(31,111,168,.06);--topbar-bg:rgba(244,239,226,.96);--backdrop:rgba(34,46,56,.36);--selection:rgba(31,111,168,.22);
+  --wordmark-glow:rgba(31,111,168,.14);
+  --toast-bg:#F8E4E1;--toast-line:rgba(178,58,50,.55);--toast-text:#7E2A24;
+  --muted-dot:#93A3AE;--sep:#7E909C;
+  --flash-strong:rgba(31,111,168,.16);--flash-ring-strong:rgba(31,111,168,.45);
+  --flash-soft:rgba(31,111,168,.08);--flash-ring-soft:rgba(31,111,168,.2);--flash-clear:rgba(31,111,168,0);
+  --shadow-menu:0 14px 32px rgba(31,44,56,.16);--shadow-dialog:0 22px 48px rgba(31,44,56,.2);
+  --shadow-toast:0 10px 24px rgba(31,44,56,.16);--shadow-tooltip:0 8px 18px rgba(31,44,56,.16);
+  --shadow-peek:0 18px 42px rgba(31,44,56,.18);--shadow-follower:0 10px 24px rgba(31,44,56,.18);
 }
 html,body{height:100%}
 body{margin:0!important;padding:0!important;overflow-x:hidden;background:var(--bg)!important;color:var(--text)!important;font:400 var(--fs-body)/1.35 var(--font)!important;-webkit-font-smoothing:antialiased}
@@ -423,7 +454,7 @@ button:focus-visible{outline:2px solid var(--accent)!important;outline-offset:2p
 .doc-menu-btn:hover,.doc-menu-btn:focus-visible{background:var(--hover)!important;border-color:var(--line)!important;color:var(--text)!important}
 .doc-menu-btn[aria-expanded="true"]{background:var(--hover)!important;border-color:var(--line)!important;color:var(--text)!important}
 .doc-menu-btn .lucide{width:16px!important;height:16px!important}
-.menu{position:absolute;top:54px;right:4px;z-index:60;min-width:194px;padding:4px;border:1px solid var(--line-strong);border-radius:8px;background:var(--elev);box-shadow:0 16px 38px rgba(0,0,0,.58);text-align:left}
+.menu{position:absolute;top:54px;right:4px;z-index:60;min-width:194px;padding:4px;border:1px solid var(--line-strong);border-radius:8px;background:var(--elev);box-shadow:var(--shadow-menu);text-align:left}
 .menu[hidden]{display:none!important}
 .menu-item{display:flex;align-items:center;gap:8px;width:100%;height:30px;padding:0 8px;border:0;border-radius:5px;background:transparent;color:var(--sub);font-size:var(--fs-body);font-weight:400;line-height:1;text-align:left;white-space:nowrap}
 .menu-item .lucide{width:14px;height:14px;flex:0 0 14px;color:var(--sub)}
@@ -540,7 +571,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent-line)!importan
 #textGroupView .text-item-body>label{margin-bottom:8px}
 
 /* ---------- Dialogs + Settings/Software ---------- */
-dialog{max-width:calc(100vw - 20px);padding:0!important;border:1px solid var(--line-strong)!important;border-radius:11px!important;background:var(--elev)!important;color:var(--text)!important;box-shadow:0 26px 60px rgba(0,0,0,.65)}
+dialog{max-width:calc(100vw - 20px);padding:0!important;border:1px solid var(--line-strong)!important;border-radius:11px!important;background:var(--elev)!important;color:var(--text)!important;box-shadow:var(--shadow-dialog)}
 dialog::backdrop{background:var(--backdrop)!important}
 .modal{width:340px;max-width:100%;padding:14px!important;border:0!important;border-radius:11px!important;background:var(--elev)!important}
 .modal.small{width:320px}
@@ -604,11 +635,11 @@ dialog::backdrop{background:var(--backdrop)!important}
 .dialog-message{color:var(--sub);font-size:var(--fs-body);line-height:1.45}
 
 /* Error toast, tooltips, peek */
-.error-toast{position:absolute;left:12px;right:12px;top:54px;z-index:70;padding:9px 34px 9px 10px;border:1px solid var(--toast-line);border-radius:8px;background:var(--toast-bg);color:var(--toast-text);box-shadow:0 10px 26px rgba(0,0,0,.4)}
+.error-toast{position:absolute;left:12px;right:12px;top:54px;z-index:70;padding:9px 34px 9px 10px;border:1px solid var(--toast-line);border-radius:8px;background:var(--toast-bg);color:var(--toast-text);box-shadow:var(--shadow-toast)}
 .error-toast span{font-size:var(--fs-body);line-height:1.4}
-.csb-tooltip{border-radius:6px;border-color:var(--line-strong);background:var(--elev);color:var(--text);font:500 var(--fs-small)/1.35 var(--font);box-shadow:0 8px 20px rgba(0,0,0,.45)}
+.csb-tooltip{border-radius:6px;border-color:var(--line-strong);background:var(--elev);color:var(--text);font:500 var(--fs-small)/1.35 var(--font);box-shadow:var(--shadow-tooltip)}
 .audio-peek{background:var(--backdrop)}
-.audio-peek-card{border-radius:10px;border-color:var(--line-strong);background:var(--elev);box-shadow:0 22px 50px rgba(0,0,0,.55)}
+.audio-peek-card{border-radius:10px;border-color:var(--line-strong);background:var(--elev);box-shadow:var(--shadow-peek)}
 .audio-peek-label{color:var(--muted);font-size:var(--fs-micro);font-weight:700;letter-spacing:.1em;text-transform:uppercase}
 .audio-peek-text{color:var(--text);font-size:var(--fs-body);line-height:1.55}
 
@@ -637,25 +668,43 @@ dialog::backdrop{background:var(--backdrop)!important}
 .theme-select{width:156px!important;flex:0 0 156px;height:32px!important;margin:0!important}
 .theme-help{margin:0 0 2px;padding:0 2px;color:var(--muted);font-size:var(--fs-small);line-height:1.45}
 
-/* Deep Space high-contrast: Star Wars blue headers, kickers and section labels */
+/* Deep Space + Blueprint Paper: themed headers, kickers and section labels */
 :root[data-theme="deep"] #docTitle,
+:root[data-theme="blueprint"] #docTitle,
 :root[data-theme="deep"] #editor .edit-title h2,
+:root[data-theme="blueprint"] #editor .edit-title h2,
 :root[data-theme="deep"] #textGroupView .edit-title h2,
+:root[data-theme="blueprint"] #textGroupView .edit-title h2,
 :root[data-theme="deep"] .editor-identity-row .edit-title h2,
+:root[data-theme="blueprint"] .editor-identity-row .edit-title h2,
 :root[data-theme="deep"] #editorTitle,
+:root[data-theme="blueprint"] #editorTitle,
 :root[data-theme="deep"] #textGroupTitle,
+:root[data-theme="blueprint"] #textGroupTitle,
 :root[data-theme="deep"] .modal h2,
+:root[data-theme="blueprint"] .modal h2,
 :root[data-theme="deep"] .modal-head h2,
+:root[data-theme="blueprint"] .modal-head h2,
 :root[data-theme="deep"] .advanced-modal-head h2,
-:root[data-theme="deep"] #settingsTitle{color:var(--header)!important}
+:root[data-theme="blueprint"] .advanced-modal-head h2,
+:root[data-theme="deep"] #settingsTitle,
+:root[data-theme="blueprint"] #settingsTitle{color:var(--header)!important}
 :root[data-theme="deep"] .kicker,
+:root[data-theme="blueprint"] .kicker,
 :root[data-theme="deep"] #editor .edit-title .kicker,
+:root[data-theme="blueprint"] #editor .edit-title .kicker,
 :root[data-theme="deep"] #textGroupView .edit-title .kicker,
+:root[data-theme="blueprint"] #textGroupView .edit-title .kicker,
 :root[data-theme="deep"] .advanced-label,
+:root[data-theme="blueprint"] .advanced-label,
 :root[data-theme="deep"] .modal-section h3,
+:root[data-theme="blueprint"] .modal-section h3,
 :root[data-theme="deep"] .settings-advanced>summary,
+:root[data-theme="blueprint"] .settings-advanced>summary,
 :root[data-theme="deep"] .picker-heading,
-:root[data-theme="deep"] .audio-peek-label{color:var(--header-soft)!important}
+:root[data-theme="blueprint"] .picker-heading,
+:root[data-theme="deep"] .audio-peek-label,
+:root[data-theme="blueprint"] .audio-peek-label{color:var(--header-soft)!important}
 
 /* Theme-aware picker + composer tokens (overrides legacy hard-coded rules) */
 #addDialog .picker-icon.type-text,#addDialog .picker-symbol.type-text{color:var(--type-text)!important;background:var(--type-text-soft)!important}
@@ -678,11 +727,15 @@ dialog::backdrop{background:var(--backdrop)!important}
 #blockList>.block.drag-source,
 #textGroupView .text-item.drag-source{display:none!important;visibility:hidden!important;opacity:0!important}
 .block-placeholder,.text-item-placeholder{height:52px!important;min-height:52px!important;margin:0!important;border:1px dashed var(--accent-line)!important;border-radius:9px!important;background:var(--soft)!important;color:var(--accent)!important;font-size:var(--fs-body)!important;font-weight:600!important;line-height:1.35!important}
-.drag-follower,.drag-follower-text{min-height:52px!important;padding:7px 6px 7px 8px!important;border:1px solid var(--accent)!important;border-radius:9px!important;background:var(--surface)!important;color:var(--text)!important;box-shadow:0 12px 28px rgba(0,0,0,.45)!important;gap:0!important}
+.drag-follower,.drag-follower-text{min-height:52px!important;padding:7px 6px 7px 8px!important;border:1px solid var(--accent)!important;border-radius:9px!important;background:var(--surface)!important;color:var(--text)!important;box-shadow:var(--shadow-follower)!important;gap:0!important}
 .drag-follower .block-main,.drag-follower .text-item-main{display:flex!important;flex-direction:column!important;justify-content:center!important;gap:1px!important;min-width:0!important;flex:1 1 auto!important;align-self:stretch!important;overflow:hidden!important;padding:0 2px!important;background:transparent!important;border-radius:0!important;cursor:default!important}
 .drag-follower .block-title,.drag-follower .text-item-title{display:block!important;color:var(--text)!important;font-size:var(--fs-body)!important;font-weight:500!important;line-height:1.3!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .drag-follower .block-sub,.drag-follower .text-item-sub{display:block!important;color:var(--muted)!important;font-size:var(--fs-small)!important;line-height:1.3!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .drag-follower .block-type,.drag-follower .text-item-icon{display:none!important}
+
+/* ---------- Blueprint Paper light-theme specifics ---------- */
+:root[data-theme="blueprint"] .app{background-color:var(--bg);background-image:linear-gradient(var(--grid-line) 1px,transparent 1px),linear-gradient(90deg,var(--grid-line) 1px,transparent 1px),radial-gradient(130% 90% at 50% -10%,var(--app-glow) 0%,rgba(242,237,224,0) 60%);background-size:24px 24px,24px 24px,100% 100%}
+:root[data-theme="blueprint"] select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23607382' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")!important}
 
 @media (prefers-reduced-motion:reduce){
   .doc-toolbar.loaded-flash{animation:none!important}

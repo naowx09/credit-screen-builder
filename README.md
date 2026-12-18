@@ -13,7 +13,7 @@ Instead of laying out and maintaining credit text by hand, you build a structure
 - **Presets and typography** — start quickly with presets; credit compositions use Google Sans Flex.
 - **Reorder, duplicate and delete** — drag credit blocks and text items into place, duplicate them, or remove what you don't need.
 - **JSON Save / Load** — back up or move a credit document as a JSON file from the three-dot document menu.
-- **Two themes** — Bright Space (default) and high-contrast Deep Space, switchable in Settings → Appearance.
+- **Three themes** — Bright Space (default), Blueprint Paper (a light drafting-paper utility theme) and high-contrast Deep Space, switchable in Settings → Appearance.
 - **In-app updates** — check for updates from Settings; verified packages install from the panel.
 
 ## Install
@@ -53,7 +53,7 @@ Updates are never forced: nothing installs until you choose Update. You can also
 ## Credits
 
 - **Google Sans Flex** — required typography for credit compositions, bundled under the SIL Open Font License (`src/assets/fonts/OFL.txt`).
-- **Wordmark** — Soloist 1 (Regular) by Iconian Fonts — Daniel Zadorozny ([iconian.com](http://www.iconian.com/)). Converted to SVG outlines; the font file is not bundled. Soloist is free for non-commercial use; commercial use requires a licence from Iconian Fonts.
+- **Wordmark** — Soloist 1 (Regular) by Iconian Fonts — Daniel Zadorozny ([iconian.com](http://www.iconian.com/)). Converted to SVG outlines in theme variants (warm gold, blueprint ink and bright crawl gold); the font file is not bundled. Soloist is free for non-commercial use; commercial use requires a licence from Iconian Fonts.
 
 ## Development
 

@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.13.0 - 2026-12-18
+- Added a third **Settings → Appearance → Theme** option: **Blueprint Paper**, a light utility theme built for comfortable credit work — warm drafting-paper canvas (`#E9E4D6`) with a faint 24px blueprint grid, ink-blue headers/kickers (`#175E8D` / `#2A75A6`) and primary buttons (`#1F6FA8`) with cream text, deep navy body text, darkened coloured-pencil type accents, soft light-theme shadows and backdrops, light native controls (`color-scheme: light`), dark select chevrons and a blueprint-blue wordmark variant (`assets/wordmark-blueprint.svg`). Bright Space remains the default theme; theme choice still applies instantly and persists in `csb.theme`.
+
 ## 0.12.0 - 2026-12-16
 - Replaced the icon + title lockup with a Soloist 1 (Regular) outlined wordmark in the topbar and on the splash screen.
 - Introduced a Star Wars-inspired warm-dark theme system with two themes:

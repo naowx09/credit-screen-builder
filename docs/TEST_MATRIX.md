@@ -2,11 +2,12 @@
 
 - Single signed ZXP verifies successfully.
 - ZXP installs successfully using Adobe UPIA on macOS and Windows.
-- After Effects opens Credit Screen Builder and shows Version 0.12.0.
+- After Effects opens Credit Screen Builder and shows Version 0.13.0.
 - Soloist 1 wordmark renders in the topbar and on the splash screen; no logo tile remains.
 - Default theme is Bright Space (warm slate, soft gold accent, per-type accents).
-- Settings → Appearance → Theme switches live between Bright Space and Deep Space; the choice persists after closing the dialog and after restarting the panel/AE.
+- Settings → Appearance → Theme lists Bright Space, Blueprint Paper and Deep Space; all three switch live and the choice persists after closing the dialog and after restarting the panel/AE.
 - Deep Space shows blue headers/kickers, white text, bright crawl-yellow accent and vivid type icons, and swaps to the brighter wordmark (`assets/wordmark-hc.svg`).
+- Blueprint Paper shows a warm drafting-paper canvas with faint blueprint grid, ink-blue headers/kickers and primary buttons with cream text, deep navy body text, darkened coloured-pencil type accents, soft shadows/overlays, dark select chevrons and the blueprint-blue wordmark (`assets/wordmark-blueprint.svg`); no dark-theme shadows or overlays leak through.
 - Workspace header is flat with status dot and meta; no arrow or plus buttons remain.
 - Workspace cards and Text Group item cards are both 52px (same title/subtitle position); entering/leaving Text Group or credit editors does not jump card heights. Header rows are 52px in workspace, editor and Text Group.
 - Navigating between workspace, credit editor and Text Group has no slide animation, jerk or transient horizontal scrollbar.
