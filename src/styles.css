@@ -379,6 +379,35 @@ dialog{position:fixed!important;top:0!important;bottom:auto!important;margin:cla
   --shadow-toast:0 10px 24px rgba(31,44,56,.16);--shadow-tooltip:0 8px 18px rgba(31,44,56,.16);
   --shadow-peek:0 18px 42px rgba(31,44,56,.18);--shadow-follower:0 10px 24px rgba(31,44,56,.18);
 }
+/* Windows 95 — optional retro grey + navy title-bar theme */
+:root[data-theme="win95"]{
+  color-scheme:light;
+  --font:Tahoma,"MS Sans Serif",Geneva,Verdana,sans-serif;
+  --bg:#C0C0C0;--elev:#C0C0C0;--surface:#C0C0C0;--surface-2:#C0C0C0;--hover:#D2D2D2;--inset:#FFFFFF;
+  --line:#808080;--line-strong:#000000;--line-hover:#404040;
+  --text:#000000;--sub:#1F1F1F;--muted:#4F4F4F;--header:#000080;--header-soft:#000080;
+  --accent:#000080;--accent2:#0000A8;--soft:rgba(0,0,128,.12);--on-accent:#FFFFFF;--accent-line:#000080;
+  --accent-bg:rgba(0,0,128,.08);--accent-ring:rgba(0,0,128,.55);--focus-ring:rgba(0,0,128,.22);
+  --danger:#A40000;--danger-bg:rgba(164,0,0,.08);--danger-line:#A40000;--danger-text:#A40000;
+  --danger-hover-bg:rgba(164,0,0,.16);--danger-hover-line:#A40000;--danger-hover-text:#7A0000;--danger-soft:rgba(164,0,0,.08);
+  --success:#007A3D;--ok-line:rgba(0,122,61,.55);--ok-bg:rgba(0,122,61,.10);
+  --text-type:#9333EA;--credit-type:#E0218A;
+  --type-text:#9333EA;--type-text-soft:rgba(147,51,234,.16);--type-text-line:rgba(147,51,234,.55);
+  --type-audio:#E0218A;--type-audio-soft:rgba(224,33,138,.16);--type-audio-line:rgba(224,33,138,.55);
+  --type-image:#0097A7;--type-image-soft:rgba(0,151,167,.16);--type-image-line:rgba(0,151,167,.55);
+  --type-video:#1F5FFF;--type-video-soft:rgba(31,95,255,.16);--type-video-line:rgba(31,95,255,.55);
+  --type-written:#E08200;--type-written-soft:rgba(224,130,0,.18);--type-written-line:rgba(224,130,0,.6);
+  --type-neutral:#1F1F1F;--type-neutral-soft:rgba(0,0,0,.06);
+  --app-glow:#C0C0C0;--topbar-bg:#000080;--backdrop:rgba(0,0,0,.34);--selection:#000080;
+  --wordmark-glow:rgba(0,0,0,0);
+  --toast-bg:#FFFFE1;--toast-line:#000000;--toast-text:#000000;--muted-dot:#808080;--sep:#505050;
+  --flash-strong:rgba(0,0,128,.20);--flash-ring-strong:rgba(0,0,128,.60);
+  --flash-soft:rgba(0,0,128,.10);--flash-ring-soft:rgba(0,0,128,.26);--flash-clear:rgba(0,0,128,0);
+  --shadow-menu:4px 4px 0 rgba(0,0,0,.28);--shadow-dialog:4px 4px 0 rgba(0,0,0,.32);
+  --shadow-toast:4px 4px 0 rgba(0,0,0,.28);--shadow-tooltip:4px 4px 0 rgba(0,0,0,.28);
+  --shadow-peek:4px 4px 0 rgba(0,0,0,.32);--shadow-follower:4px 4px 0 rgba(0,0,0,.28);
+  --radius:0px;--radius-sm:0px;
+}
 html,body{height:100%}
 body{margin:0!important;padding:0!important;overflow-x:hidden;background:var(--bg)!important;color:var(--text)!important;font:400 var(--fs-body)/1.35 var(--font)!important;-webkit-font-smoothing:antialiased}
 [hidden]{display:none!important}
@@ -740,3 +769,272 @@ dialog::backdrop{background:var(--backdrop)!important}
 @media (prefers-reduced-motion:reduce){
   .doc-toolbar.loaded-flash{animation:none!important}
 }
+
+/* ---------- Windows 95 retro specifics ---------- */
+:root[data-theme="win95"] *,:root[data-theme="win95"] *::before,:root[data-theme="win95"] *::after{border-radius:0!important}
+/* Square every corner even where the theme layer sets a radius with !important on an ID selector. */
+:root[data-theme="win95"] #advancedBtn,
+:root[data-theme="win95"] #splash .splash-actions .wide,
+:root[data-theme="win95"] #docToolbar .composition-card-icon,
+:root[data-theme="win95"] #docToolbar .composition-edit-btn,
+:root[data-theme="win95"] #docToolbar .doc-meta .composition-status::before,
+:root[data-theme="win95"] #blockList>.block,
+:root[data-theme="win95"] .block-type,
+:root[data-theme="win95"] .doc-menu-btn,
+:root[data-theme="win95"] .insert-add.final-add,
+:root[data-theme="win95"] .final-add,
+:root[data-theme="win95"] #workspace .document-actions .primary,
+:root[data-theme="win95"] #editor .editor-identity-row>.flat-back,
+:root[data-theme="win95"] #textGroupView .editor-identity-row>.flat-back,
+:root[data-theme="win95"] .editor-type-icon,
+:root[data-theme="win95"] #editor .editor-type-icon,
+:root[data-theme="win95"] #textGroupView .text-group-identity-tile,
+:root[data-theme="win95"] #editor .editor-action-dock>.audio-mode-toggle,
+:root[data-theme="win95"] #textGroupView .edit-title>.editor-head-action,
+:root[data-theme="win95"] .credit-editor-card>.editor-toolbar>.audio-mode-toggle,
+:root[data-theme="win95"] input,
+:root[data-theme="win95"] select,
+:root[data-theme="win95"] textarea,
+:root[data-theme="win95"] .token-field,
+:root[data-theme="win95"] .add-optional,
+:root[data-theme="win95"] .credit-editor-card,
+:root[data-theme="win95"] #textGroupView .text-item,
+:root[data-theme="win95"] #textGroupView .text-item-icon,
+:root[data-theme="win95"] #textGroupView .text-item-action,
+:root[data-theme="win95"] #textGroupView .text-item-chevron,
+:root[data-theme="win95"] dialog,
+:root[data-theme="win95"] .modal,
+:root[data-theme="win95"] .software-action,
+:root[data-theme="win95"] .update-status,
+:root[data-theme="win95"] .block-placeholder,
+:root[data-theme="win95"] .text-item-placeholder,
+:root[data-theme="win95"] .drag-follower,
+:root[data-theme="win95"] .drag-follower-text{border-radius:0!important}
+:root[data-theme="win95"] ::selection{background:#000080!important;color:#FFFFFF!important}
+:root[data-theme="win95"] .app{background:#C0C0C0!important;background-image:none!important;box-shadow:inset -1px -1px 0 #000,inset 1px 1px 0 #fff,inset -2px -2px 0 #808080,inset 2px 2px 0 #dfdfdf}
+
+/* navy title bar */
+:root[data-theme="win95"] .topbar{background:#000080!important;border-bottom:2px solid #000080!important;padding:0 6px 0 10px!important}
+:root[data-theme="win95"] .topbar>.topbar-wordmark{color:#FFFFFF!important}
+:root[data-theme="win95"] .topbar-wordmark img{filter:none!important}
+:root[data-theme="win95"] #advancedBtn{flex:0 0 24px!important;width:24px!important;height:22px!important;min-width:24px!important;min-height:22px!important;padding:0!important;border:0!important;background:#C0C0C0!important;color:#000!important;box-shadow:inset -1px -1px 0 #000,inset 1px 1px 0 #fff,inset -2px -2px 0 #808080,inset 2px 2px 0 #dfdfdf!important}
+:root[data-theme="win95"] #advancedBtn:hover,:root[data-theme="win95"] #advancedBtn:focus-visible{background:#D2D2D2!important;border:0!important;color:#000!important}
+:root[data-theme="win95"] #advancedBtn:active{box-shadow:inset 1px 1px 0 #000,inset -1px -1px 0 #fff,inset 2px 2px 0 #808080,inset -2px -2px 0 #dfdfdf!important}
+:root[data-theme="win95"] #advancedBtn .lucide{width:14px!important;height:14px!important;color:#000!important}
+:root[data-theme="win95"] #advancedBtn.has-update::after{background:#FFFF00;box-shadow:0 0 0 1px #000}
+
+/* splash */
+:root[data-theme="win95"] .splash-wordmark{filter:none!important}
+:root[data-theme="win95"] #splash .splash-brand p{color:#1F1F1F!important}
+:root[data-theme="win95"] .splash-version{color:#4F4F4F!important}
+
+/* headings, kickers and section labels */
+:root[data-theme="win95"] #docTitle,
+:root[data-theme="win95"] #editor .edit-title h2,
+:root[data-theme="win95"] #textGroupView .edit-title h2,
+:root[data-theme="win95"] .editor-identity-row .edit-title h2,
+:root[data-theme="win95"] #editorTitle,
+:root[data-theme="win95"] #textGroupTitle,
+:root[data-theme="win95"] .modal h2,
+:root[data-theme="win95"] .modal-head h2,
+:root[data-theme="win95"] .advanced-modal-head h2,
+:root[data-theme="win95"] #settingsTitle{color:#000080!important}
+:root[data-theme="win95"] .kicker,
+:root[data-theme="win95"] #editor .edit-title .kicker,
+:root[data-theme="win95"] #textGroupView .edit-title .kicker,
+:root[data-theme="win95"] .advanced-label,
+:root[data-theme="win95"] .modal-section h3,
+:root[data-theme="win95"] #editorForm .editor-section>h3,
+:root[data-theme="win95"] .settings-advanced>summary,
+:root[data-theme="win95"] .picker-heading,
+:root[data-theme="win95"] .audio-peek-label{color:#000080!important}
+
+/* raised bevel buttons */
+:root[data-theme="win95"] .primary,
+:root[data-theme="win95"] .secondary,
+:root[data-theme="win95"] .danger,
+:root[data-theme="win95"] .software-action{border:0!important;box-shadow:inset -1px -1px 0 #000,inset 1px 1px 0 #fff,inset -2px -2px 0 #808080,inset 2px 2px 0 #dfdfdf!important;font-weight:600!important}
+:root[data-theme="win95"] .primary{background:#000080!important;color:#FFFFFF!important}
+:root[data-theme="win95"] .primary:hover:not(:disabled){background:#0000A8!important;color:#FFFFFF!important}
+:root[data-theme="win95"] .secondary,
+:root[data-theme="win95"] .software-action{background:#C0C0C0!important;color:#000000!important;font-weight:500!important}
+:root[data-theme="win95"] .secondary:hover:not(:disabled),
+:root[data-theme="win95"] .software-action:hover,
+:root[data-theme="win95"] .software-action:focus-visible{background:#D2D2D2!important;border:0!important;color:#000000!important}
+:root[data-theme="win95"] .danger{background:#C0C0C0!important;color:#A40000!important}
+:root[data-theme="win95"] .danger:hover:not(:disabled){background:#D2D2D2!important;border:0!important;color:#7A0000!important}
+:root[data-theme="win95"] .primary:active:not(:disabled),
+:root[data-theme="win95"] .secondary:active:not(:disabled),
+:root[data-theme="win95"] .danger:active:not(:disabled),
+:root[data-theme="win95"] .software-action:active{box-shadow:inset 1px 1px 0 #000,inset -1px -1px 0 #fff,inset 2px 2px 0 #808080,inset -2px -2px 0 #dfdfdf!important}
+:root[data-theme="win95"] .update-install,
+:root[data-theme="win95"] .update-install:hover,
+:root[data-theme="win95"] .update-install:focus-visible{background:#000080!important;border:0!important;color:#FFFFFF!important}
+:root[data-theme="win95"] .update-install:hover,
+:root[data-theme="win95"] .update-install:focus-visible{background:#0000A8!important}
+
+/* document menu with navy selection */
+:root[data-theme="win95"] .doc-menu-btn{flex:0 0 28px!important;width:28px!important;height:24px!important;min-width:28px!important;min-height:24px!important;border:0!important;background:#C0C0C0!important;color:#000!important;box-shadow:inset -1px -1px 0 #000,inset 1px 1px 0 #fff,inset -2px -2px 0 #808080,inset 2px 2px 0 #dfdfdf!important}
+:root[data-theme="win95"] .doc-menu-btn:hover,:root[data-theme="win95"] .doc-menu-btn:focus-visible{background:#D2D2D2!important;border:0!important;color:#000!important}
+:root[data-theme="win95"] .doc-menu-btn[aria-expanded="true"]{background:#C0C0C0!important;color:#000!important;box-shadow:inset 1px 1px 0 #000,inset -1px -1px 0 #fff,inset 2px 2px 0 #808080,inset -2px -2px 0 #dfdfdf!important}
+:root[data-theme="win95"] .doc-menu-btn .lucide{width:14px!important;height:14px!important;color:#000!important}
+:root[data-theme="win95"] .menu{background:#C0C0C0!important;border:0!important;box-shadow:inset -1px -1px 0 #000,inset 1px 1px 0 #fff,inset -2px -2px 0 #808080,inset 2px 2px 0 #dfdfdf,4px 4px 0 rgba(0,0,0,.28)!important}
+:root[data-theme="win95"] .menu-item{color:#000!important;font-weight:500}
+:root[data-theme="win95"] .menu-item .lucide{color:#000!important}
+:root[data-theme="win95"] .menu-item:hover,:root[data-theme="win95"] .menu-item:focus-visible{background:#000080!important;color:#FFFFFF!important}
+:root[data-theme="win95"] .menu-item:hover .lucide,:root[data-theme="win95"] .menu-item:focus-visible .lucide{color:#FFFFFF!important}
+:root[data-theme="win95"] .menu-item.accent{color:#000080!important}
+:root[data-theme="win95"] .menu-item.accent .lucide{color:#000080!important}
+:root[data-theme="win95"] .menu-item.accent:hover,:root[data-theme="win95"] .menu-item.accent:focus-visible{background:#000080!important;color:#FFFFFF!important}
+:root[data-theme="win95"] .menu-item.accent:hover .lucide,:root[data-theme="win95"] .menu-item.accent:focus-visible .lucide{color:#FFFFFF!important}
+:root[data-theme="win95"] .menu-sep{height:2px!important;background:#808080!important;box-shadow:0 1px 0 #FFFFFF}
+
+/* cards + retro icon tiles: 36 px raised grey bevel buttons holding 32 px pixel-doubled classic icons */
+:root[data-theme="win95"] #blockList>.block{border:0!important;background:#C0C0C0!important;box-shadow:inset -1px -1px 0 #000,inset 1px 1px 0 #fff,inset -2px -2px 0 #808080,inset 2px 2px 0 #dfdfdf!important}
+:root[data-theme="win95"] #blockList>.block.muted{opacity:.48}
+:root[data-theme="win95"] .block-type,
+:root[data-theme="win95"] .editor-type-icon,
+:root[data-theme="win95"] #editor .editor-type-icon,
+:root[data-theme="win95"] #textGroupView .text-group-identity-tile,
+:root[data-theme="win95"] #textGroupView .text-item-icon,
+:root[data-theme="win95"] .picker-icon,
+:root[data-theme="win95"] #addDialog .picker-icon,
+:root[data-theme="win95"] #addDialog .picker[data-category] .picker-icon,
+:root[data-theme="win95"] #addDialog .picker-symbol,
+:root[data-theme="win95"] #docToolbar .composition-card-icon{display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 36px!important;width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important;padding:0!important;border:0!important;border-radius:0!important;background-color:#C0C0C0!important;background-image:var(--w95-icon,none)!important;background-repeat:no-repeat!important;background-position:center!important;background-size:32px 32px!important;color:#000080!important;box-shadow:inset -1px -1px 0 #000,inset 1px 1px 0 #fff,inset -2px -2px 0 #808080,inset 2px 2px 0 #dfdfdf!important;image-rendering:pixelated}
+:root[data-theme="win95"] .block-type:hover{filter:none!important}
+/* Paint - Text "A" — Text Group */
+:root[data-theme="win95"] .block-type.type-text,
+:root[data-theme="win95"] .editor-type-icon.type-text,
+:root[data-theme="win95"] .picker-icon[data-picker-icon="textGroup"],
+:root[data-theme="win95"] #addDialog .picker[data-category="textGroup"] .picker-icon,
+:root[data-theme="win95"] #addDialog .picker-icon[data-picker-icon="textGroup"],
+:root[data-theme="win95"] #textGroupView .text-group-identity-tile{--w95-icon:url("assets/win95/text.png")}
+/* Loudspeaker — Audio Credit */
+:root[data-theme="win95"] .block-type.type-audio,
+:root[data-theme="win95"] .editor-type-icon.type-audio,
+:root[data-theme="win95"] .picker-icon[data-picker-icon="audio"],
+:root[data-theme="win95"] #addDialog .picker[data-category="audio"] .picker-icon,
+:root[data-theme="win95"] #addDialog .picker-icon[data-picker-icon="audio"],
+:root[data-theme="win95"] #addDialog .picker-icon.type-audio{--w95-icon:url("assets/win95/audio.png")}
+/* Imaging — Image Credit */
+:root[data-theme="win95"] .block-type.type-image,
+:root[data-theme="win95"] .editor-type-icon.type-image,
+:root[data-theme="win95"] .picker-icon.type-image,
+:root[data-theme="win95"] #addDialog .picker[data-category="image"] .picker-icon,
+:root[data-theme="win95"] #addDialog .picker-icon.type-image{--w95-icon:url("assets/win95/image.png")}
+/* Camcorder — Video Credit */
+:root[data-theme="win95"] .block-type.type-video,
+:root[data-theme="win95"] .editor-type-icon.type-video,
+:root[data-theme="win95"] .picker-icon.type-video,
+:root[data-theme="win95"] #addDialog .picker[data-category="video"] .picker-icon,
+:root[data-theme="win95"] #addDialog .picker-icon.type-video{--w95-icon:url("assets/win95/video.png")}
+/* Wordpad — Written Work Credit */
+:root[data-theme="win95"] .block-type.type-written,
+:root[data-theme="win95"] .editor-type-icon.type-written,
+:root[data-theme="win95"] .picker-icon.type-written,
+:root[data-theme="win95"] #addDialog .picker[data-category="written"] .picker-icon,
+:root[data-theme="win95"] #addDialog .picker-icon.type-written{--w95-icon:url("assets/win95/written.png")}
+/* Classic icons replace the Lucide glyphs only on the five block tiles; utility glyphs stay clean marks. */
+:root[data-theme="win95"] .block-type>.lucide,
+:root[data-theme="win95"] .editor-type-icon>.lucide,
+:root[data-theme="win95"] #textGroupView .text-group-identity-tile .lucide,
+:root[data-theme="win95"] .picker-icon>.lucide{display:none!important}
+:root[data-theme="win95"] #textGroupView .text-item-icon .lucide{width:16px!important;height:16px!important;color:#000080!important;stroke:currentColor!important}
+:root[data-theme="win95"] #docToolbar .composition-card-icon .lucide{width:16px!important;height:16px!important;color:#000080!important}
+
+/* add-credit buttons */
+:root[data-theme="win95"] .insert-add.final-add,
+:root[data-theme="win95"] .final-add{width:34px!important;height:34px!important;min-width:34px!important;border:0!important;background:#C0C0C0!important;color:#000!important;box-shadow:inset -1px -1px 0 #000,inset 1px 1px 0 #fff,inset -2px -2px 0 #808080,inset 2px 2px 0 #dfdfdf!important}
+:root[data-theme="win95"] .insert-add.final-add:hover,
+:root[data-theme="win95"] .final-add:hover,
+:root[data-theme="win95"] .insert-add.final-add:focus-visible{background:#D2D2D2!important;border:0!important;color:#000!important}
+:root[data-theme="win95"] .insert-zone>.insert-add{border:0!important;background:#C0C0C0!important;color:#000!important;box-shadow:inset -1px -1px 0 #000,inset 1px 1px 0 #fff,inset -2px -2px 0 #808080,inset 2px 2px 0 #dfdfdf!important}
+
+/* editor + text group headers and bevel controls */
+:root[data-theme="win95"] #editor .editor-identity-row>.flat-back,
+:root[data-theme="win95"] #textGroupView .editor-identity-row>.flat-back,
+:root[data-theme="win95"] #editor .editor-action-dock>.audio-mode-toggle,
+:root[data-theme="win95"] #textGroupView .edit-title>.editor-head-action,
+:root[data-theme="win95"] .audio-mode-toggle{background:#C0C0C0!important;color:#000!important;border:0!important;box-shadow:inset -1px -1px 0 #000,inset 1px 1px 0 #fff,inset -2px -2px 0 #808080,inset 2px 2px 0 #dfdfdf!important}
+:root[data-theme="win95"] #editor .editor-identity-row>.flat-back:hover,
+:root[data-theme="win95"] #editor .editor-identity-row>.flat-back:focus-visible,
+:root[data-theme="win95"] #textGroupView .editor-identity-row>.flat-back:hover,
+:root[data-theme="win95"] #textGroupView .editor-identity-row>.flat-back:focus-visible,
+:root[data-theme="win95"] #editor .editor-action-dock>.audio-mode-toggle:hover,
+:root[data-theme="win95"] #editor .editor-action-dock>.audio-mode-toggle:focus-visible,
+:root[data-theme="win95"] #textGroupView .edit-title>.editor-head-action:hover,
+:root[data-theme="win95"] #textGroupView .edit-title>.editor-head-action:focus-visible,
+:root[data-theme="win95"] .audio-mode-toggle:hover{background:#D2D2D2!important;border:0!important;color:#000!important}
+:root[data-theme="win95"] #editor .editor-action-dock>.audio-mode-toggle.mode-active,
+:root[data-theme="win95"] .audio-mode-toggle.mode-active{background:#C0C0C0!important;color:#000080!important;border:0!important;box-shadow:inset 1px 1px 0 #000,inset -1px -1px 0 #fff,inset 2px 2px 0 #808080,inset -2px -2px 0 #dfdfdf!important}
+
+/* form cards, fields, tokens */
+:root[data-theme="win95"] .credit-editor-card{border:0!important;background:#C0C0C0!important;box-shadow:inset -1px -1px 0 #000,inset 1px 1px 0 #fff,inset -2px -2px 0 #808080,inset 2px 2px 0 #dfdfdf!important}
+:root[data-theme="win95"] input,
+:root[data-theme="win95"] select,
+:root[data-theme="win95"] textarea{border:0!important;border-color:transparent!important;background-color:#FFFFFF!important;color:#000000!important;box-shadow:inset 1px 1px 0 #808080,inset -1px -1px 0 #FFFFFF,inset 2px 2px 0 #000000,inset -2px -2px 0 #DFDFDF!important}
+:root[data-theme="win95"] select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23000000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 9px center!important;background-color:#FFFFFF!important;padding-right:28px!important}
+:root[data-theme="win95"] input:focus,
+:root[data-theme="win95"] select:focus,
+:root[data-theme="win95"] textarea:focus{border:0!important;outline:none!important;box-shadow:inset 1px 1px 0 #808080,inset -1px -1px 0 #FFFFFF,inset 2px 2px 0 #000000,inset -2px -2px 0 #DFDFDF!important}
+:root[data-theme="win95"] input::placeholder,
+:root[data-theme="win95"] textarea::placeholder{color:#808080!important}
+:root[data-theme="win95"] .token-input{background:transparent!important;border:0!important;box-shadow:none!important;height:27px!important}
+:root[data-theme="win95"] .token-input:focus{box-shadow:none!important}
+:root[data-theme="win95"] .link-token .token-input::placeholder{color:#808080!important}
+:root[data-theme="win95"] #editor .token-composer{border:0!important;border-radius:0!important;background:#FFFFFF!important;box-shadow:inset 1px 1px 0 #808080,inset -1px -1px 0 #FFFFFF,inset 2px 2px 0 #000000,inset -2px -2px 0 #DFDFDF!important}
+:root[data-theme="win95"] .token-grammar{color:#1F1F1F!important}
+:root[data-theme="win95"] .add-optional{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:30px!important;height:30px!important;padding:0 12px!important;border:0!important;background:#C0C0C0!important;color:#000000!important;font-weight:500!important;box-shadow:inset -1px -1px 0 #000,inset 1px 1px 0 #fff,inset -2px -2px 0 #808080,inset 2px 2px 0 #dfdfdf!important}
+:root[data-theme="win95"] .add-optional:hover{background:#D2D2D2!important;color:#000000!important}
+:root[data-theme="win95"] .remove-optional{color:#4F4F4F!important}
+
+/* text group list */
+:root[data-theme="win95"] #textGroupView .text-item{border:0!important;min-height:52px!important;background:#C0C0C0!important;box-shadow:inset -1px -1px 0 #000,inset 1px 1px 0 #fff,inset -2px -2px 0 #808080,inset 2px 2px 0 #dfdfdf!important}
+:root[data-theme="win95"] #textGroupView .text-item-head{padding:6px 6px 6px 4px!important}
+:root[data-theme="win95"] #textGroupView .text-item-body{background:transparent!important}
+
+/* dialogs, fields, pickers */
+:root[data-theme="win95"] dialog{border:1px solid #000000!important;background:#C0C0C0!important;box-shadow:inset -1px -1px 0 #808080,inset 1px 1px 0 #FFFFFF,4px 4px 0 rgba(0,0,0,.38)!important}
+:root[data-theme="win95"] dialog::backdrop{background:rgba(0,0,0,.45)!important}
+:root[data-theme="win95"] .modal{border:0!important;background:#C0C0C0!important;box-shadow:none!important}
+:root[data-theme="win95"] .text-delete-overlay{background:rgba(0,0,0,.45)!important}
+:root[data-theme="win95"] .text-delete-card{border:1px solid #000000!important;background:#C0C0C0!important;box-shadow:inset -1px -1px 0 #808080,inset 1px 1px 0 #FFFFFF,4px 4px 0 rgba(0,0,0,.38)!important}
+:root[data-theme="win95"] .modal-head>.icon-button,
+:root[data-theme="win95"] .advanced-modal-head #advancedClose{display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 24px!important;width:24px!important;height:22px!important;min-width:24px!important;min-height:22px!important;padding:0!important;border:0!important;background:#C0C0C0!important;color:#000!important;box-shadow:inset -1px -1px 0 #000,inset 1px 1px 0 #fff,inset -2px -2px 0 #808080,inset 2px 2px 0 #dfdfdf!important}
+:root[data-theme="win95"] .modal-head>.icon-button:hover,
+:root[data-theme="win95"] .advanced-modal-head #advancedClose:hover{background:#D2D2D2!important;color:#000!important}
+:root[data-theme="win95"] .modal-head>.icon-button .lucide,
+:root[data-theme="win95"] .advanced-modal-head #advancedClose .lucide{width:12px!important;height:12px!important;color:#000!important}
+:root[data-theme="win95"] .advanced-divider{height:2px!important;background:#808080!important;box-shadow:0 1px 0 #FFFFFF}
+:root[data-theme="win95"] .theme-help,
+:root[data-theme="win95"] .modal p{color:#303030!important}
+:root[data-theme="win95"] .update-status{border:0!important;background:#FFFFFF!important;box-shadow:inset 1px 1px 0 #808080,inset -1px -1px 0 #FFFFFF,inset 2px 2px 0 #000000,inset -2px -2px 0 #DFDFDF!important}
+:root[data-theme="win95"] .update-status-copy strong{color:#000000!important}
+:root[data-theme="win95"] .update-status-copy span{color:#303030!important}
+:root[data-theme="win95"] .picker,
+:root[data-theme="win95"] #addDialog .picker{border:0!important;background:#C0C0C0!important;padding:7px 8px!important;box-shadow:inset -1px -1px 0 #000,inset 1px 1px 0 #fff,inset -2px -2px 0 #808080,inset 2px 2px 0 #dfdfdf!important}
+:root[data-theme="win95"] .picker:hover,
+:root[data-theme="win95"] .picker:focus-visible,
+:root[data-theme="win95"] #addDialog .picker:hover,
+:root[data-theme="win95"] #addDialog .picker:focus-visible{border:0!important;background:#D2D2D2!important;transform:none!important;box-shadow:inset -1px -1px 0 #000,inset 1px 1px 0 #fff,inset -2px -2px 0 #808080,inset 2px 2px 0 #dfdfdf!important}
+:root[data-theme="win95"] .picker-copy strong{color:#000000!important}
+:root[data-theme="win95"] .picker-copy small{color:#3A3A3A!important}
+:root[data-theme="win95"] .picker-chevron{color:#000000!important}
+
+/* tooltip, error toast, peek */
+:root[data-theme="win95"] .csb-tooltip{background:#FFFFE1!important;border:1px solid #000000!important;color:#000000!important;box-shadow:2px 2px 0 rgba(0,0,0,.28)!important}
+:root[data-theme="win95"] .error-toast{border:1px solid #000000!important;background:#FFFFE1!important;color:#000000!important}
+:root[data-theme="win95"] .audio-peek-card{border:0!important;background:#C0C0C0!important;box-shadow:inset -1px -1px 0 #000,inset 1px 1px 0 #fff,inset -2px -2px 0 #808080,inset 2px 2px 0 #dfdfdf,4px 4px 0 rgba(0,0,0,.28)!important}
+:root[data-theme="win95"] .block-placeholder,
+:root[data-theme="win95"] .text-item-placeholder{border:1px dashed #000080!important;background:rgba(0,0,128,.10)!important;color:#000080!important}
+:root[data-theme="win95"] .drag-follower,
+:root[data-theme="win95"] .drag-follower-text{border:1px solid #000080!important;background:#C0C0C0!important;box-shadow:4px 4px 0 rgba(0,0,0,.28)!important}
+
+/* ---------- Deep Space outline primary buttons ---------- */
+:root[data-theme="deep"] .primary{background:transparent!important;border:1px solid #ffe81f!important;color:#ffe81f!important}
+:root[data-theme="deep"] .primary:hover:not(:disabled){background:rgba(255,232,31,.10)!important;border-color:#fff16b!important;color:#fff16b!important}
+:root[data-theme="deep"] .update-install,
+:root[data-theme="deep"] .update-install:focus-visible{background:transparent!important;border:1px solid #ffe81f!important;color:#ffe81f!important}
+:root[data-theme="deep"] .update-install:hover,
+:root[data-theme="deep"] .update-install:focus-visible{background:rgba(255,232,31,.10)!important;border-color:#fff16b!important;color:#fff16b!important}

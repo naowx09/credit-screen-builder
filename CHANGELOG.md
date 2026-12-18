@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.14.0 - 2026-12-18
+- Added a fourth **Settings → Appearance → Theme** option: **Windows 95**, a retro grey-and-navy theme — classic silver window face (`#C0C0C0`), navy `#000080` title bar/topbar with the white wordmark variant, navy headings/kickers and primary buttons, white sunken inputs and composers, raised/sunken 3D bevels (`#FFFFFF` / `#808080` / `#000000`), square corners, Tahoma font stack, navy document-menu selection, pale-yellow tooltip/error toast, grey raised dialog boxes, 36 px bevel icon tiles holding pixel-doubled 32 px classic Windows 95 block icons (Paint-Text "A", Loudspeaker, Imaging, Camcorder, Wordpad), bright 95-style type accents and the navy wordmark variant on the grey splash screen. Bright Space remains the default; theme choice still applies instantly and persists in `csb.theme`.
+- Deep Space now uses a crawl-gold **outline** wordmark (`assets/wordmark-hc-outline.svg` — the Soloist outlines stroked with `fill:none`, `stroke:#ffe81f`, `stroke-width:60`, `stroke-linejoin:round`) in the topbar and on the splash screen; the previous filled variant `assets/wordmark-hc.svg` remains in assets as a fallback.
+- Deep Space primary buttons (New Credits, Build/Update Credits, Done, Create, Keep Editing, Update, Install Font) are now softer **outline crawl-gold buttons** — transparent fill, 1 px `#ffe81f` border and `#ffe81f` text, with a soft 10% yellow hover tint and brighter `#fff16b` border/text — instead of solid yellow slabs.
+- Wordmarks are now resolved per location (topbar/splash) so a theme can pair two variants; Bright Space and Blueprint Paper keep their single wordmark and Windows 95 pairs white topbar + navy splash.
+- Block cards, Text Group cards and the type scale (15 / 12 / 10 / 9) are unchanged in every theme; the Windows 95 icons are used for the five block types while utility glyphs stay clean dark marks.
+
 ## 0.13.0 - 2026-12-18
 - Added a third **Settings → Appearance → Theme** option: **Blueprint Paper**, a light utility theme built for comfortable credit work — warm drafting-paper canvas (`#E9E4D6`) with a faint 24px blueprint grid, ink-blue headers/kickers (`#175E8D` / `#2A75A6`) and primary buttons (`#1F6FA8`) with cream text, deep navy body text, darkened coloured-pencil type accents, soft light-theme shadows and backdrops, light native controls (`color-scheme: light`), dark select chevrons and a blueprint-blue wordmark variant (`assets/wordmark-blueprint.svg`). Bright Space remains the default theme; theme choice still applies instantly and persists in `csb.theme`.
 

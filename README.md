@@ -13,7 +13,7 @@ Instead of laying out and maintaining credit text by hand, you build a structure
 - **Presets and typography** — start quickly with presets; credit compositions use Google Sans Flex.
 - **Reorder, duplicate and delete** — drag credit blocks and text items into place, duplicate them, or remove what you don't need.
 - **JSON Save / Load** — back up or move a credit document as a JSON file from the three-dot document menu.
-- **Three themes** — Bright Space (default), Blueprint Paper (a light drafting-paper utility theme) and high-contrast Deep Space, switchable in Settings → Appearance.
+- **Four themes** — Bright Space (default), Blueprint Paper (a light drafting-paper utility theme), high-contrast Deep Space and Windows 95 (a retro grey-and-navy bevel theme with classic block icons), switchable in Settings → Appearance.
 - **In-app updates** — check for updates from Settings; verified packages install from the panel.
 
 ## Install
@@ -53,7 +53,8 @@ Updates are never forced: nothing installs until you choose Update. You can also
 ## Credits
 
 - **Google Sans Flex** — required typography for credit compositions, bundled under the SIL Open Font License (`src/assets/fonts/OFL.txt`).
-- **Wordmark** — Soloist 1 (Regular) by Iconian Fonts — Daniel Zadorozny ([iconian.com](http://www.iconian.com/)). Converted to SVG outlines in theme variants (warm gold, blueprint ink and bright crawl gold); the font file is not bundled. Soloist is free for non-commercial use; commercial use requires a licence from Iconian Fonts.
+- **Wordmark** — Soloist 1 (Regular) by Iconian Fonts — Daniel Zadorozny ([iconian.com](http://www.iconian.com/)). Converted to SVG outlines in theme variants (warm gold, blueprint ink, bright crawl gold, and Windows 95 white and navy); the font file is not bundled. Soloist is free for non-commercial use; commercial use requires a licence from Iconian Fonts.
+- **Windows 95 theme icons** — the five Windows 95/98 block icons (Paint-Text, Loudspeaker, Imaging, Camcorder, Wordpad) are classic Microsoft artwork and remain © Microsoft Corporation. They are included for this project's internal-use distribution only; replace them with in-house artwork before any broader public or commercial redistribution.
 
 ## Development
 
