@@ -1956,3 +1956,42 @@ body.text-drag-active #textGroupView .view-actions{pointer-events:none!important
 :root[data-theme="deep"] #tourDialog::backdrop{background:rgba(0,0,0,.76)!important}
 :root[data-theme="win95"] #tourDialog::backdrop{background:rgba(0,0,0,.52)!important}
 :root[data-theme="minecraft"] #tourDialog::backdrop{background:rgba(0,0,0,.72)!important}
+
+/* ---------- Update Ready / Update Failed modals (0.18.0) ---------- */
+.update-modal{width:330px!important;max-width:100%!important}
+.update-modal-body{display:grid;gap:10px}
+.update-modal-message{margin:0;color:var(--sub);font-size:var(--fs-body,12px);line-height:1.55;overflow-wrap:anywhere}
+.update-modal-hint{margin:0;color:var(--muted);font-size:var(--fs-small,10px);line-height:1.45}
+.update-file{margin:0;padding:8px 9px;border:1px solid var(--line);border-radius:6px;background:var(--inset);display:flex;flex-direction:column;gap:4px;color:var(--sub);font-size:var(--fs-small,10px);line-height:1.4}
+.update-file span{color:var(--muted);font-size:var(--fs-micro,9px);font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.update-file code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:10px;color:var(--sub);word-break:break-all;user-select:text;-webkit-user-select:text;white-space:normal}
+.update-modal-foot{display:flex;align-items:center;justify-content:flex-end;gap:6px;margin-top:12px;flex-wrap:wrap}
+.update-modal-foot button{min-height:32px!important;height:32px!important;padding:0 10px!important;font-size:10px!important;border-radius:7px!important;white-space:nowrap}
+.update-modal-foot .update-foot-left{margin-right:auto}
+#updateReadyDialog,#updateFailedDialog{margin:84px auto auto!important}
+.error-toast.toast-success{border-color:var(--ok-line,rgba(90,210,191,.55));background:var(--toast-bg,var(--elev));color:var(--text)}
+.error-toast.toast-info{border-color:var(--line-strong);background:var(--toast-bg,var(--elev));color:var(--text)}
+:root[data-theme="minecraft"] .update-file{border-radius:0!important;border:2px solid #0D0D0D!important;background:#3B3B3B!important;color:#FFFFFF!important}
+:root[data-theme="minecraft"] .update-file span{color:#F0F0F0!important;text-shadow:1px 1px 0 rgba(0,0,0,.85)!important}
+:root[data-theme="minecraft"] .update-file code{color:#FFFFFF!important;font-family:var(--font)!important;text-shadow:1px 1px 0 rgba(0,0,0,.85)!important}
+:root[data-theme="minecraft"] .update-modal-foot button{border-radius:0!important;font-family:var(--font)!important;font-weight:400!important}
+:root[data-theme="minecraft"] .update-modal-message,:root[data-theme="minecraft"] .update-modal-hint{font-weight:400!important;text-shadow:1px 1px 0 rgba(0,0,0,.85)!important}
+
+/* ---------- Top update notification bar (0.18.0) ---------- */
+.update-bar{display:flex;align-items:center;gap:8px;min-height:32px;margin:0 0 8px;padding:5px 8px 5px 10px;border:1px solid var(--ok-line,rgba(111,220,176,.42));border-radius:8px;background:var(--ok-bg,rgba(111,220,176,.11));color:var(--text);font-size:var(--fs-small,10px);line-height:1.25;box-sizing:border-box}
+.update-bar[hidden]{display:none!important}
+.update-bar-dot{width:6px;height:6px;border-radius:50%;background:var(--success,var(--accent));flex:0 0 auto}
+.update-bar-text{min-width:0;flex:1 1 auto;font-weight:600;color:var(--text)}
+.update-bar-action{flex:0 0 auto;padding:3px 5px!important;border:0!important;border-radius:5px!important;background:transparent!important;color:var(--success,var(--accent))!important;font-family:inherit;font-size:var(--fs-small,10px)!important;font-weight:700!important;line-height:1.15!important;white-space:nowrap}
+.update-bar-action:hover:not(:disabled){text-decoration:underline;text-underline-offset:2px}
+.update-bar-action:disabled{opacity:.65;cursor:default}
+.update-bar-dismiss{display:inline-flex;align-items:center;justify-content:center;flex:0 0 22px;width:22px;height:22px;padding:0!important;border:0!important;border-radius:5px!important;background:transparent!important;color:var(--muted)!important}
+.update-bar-dismiss .lucide{width:13px;height:13px}
+.update-bar-dismiss:hover:not(:disabled){background:var(--hover)!important;color:var(--text)!important}
+.update-bar-dismiss:disabled{opacity:.45;cursor:default}
+:root[data-theme="minecraft"] .update-bar{border:2px solid #0D0D0D!important;border-radius:0!important;background:#8A8A8A!important;box-shadow:inset 1px 1px 0 #C6C6C6,inset -1px -1px 0 #4A4A4A!important;font-family:var(--font)!important}
+:root[data-theme="minecraft"] .update-bar-dot{background:#FFC92E!important;border:1px solid #0D0D0D!important;box-shadow:none!important;width:8px;height:8px;border-radius:0!important}
+:root[data-theme="minecraft"] .update-bar-text{color:#FFFFFF!important;font-weight:400!important;text-shadow:1px 1px 0 rgba(0,0,0,.88)!important}
+:root[data-theme="minecraft"] .update-bar-action{color:#FFE87A!important;font-weight:400!important;text-shadow:1px 1px 0 rgba(0,0,0,.9)!important}
+:root[data-theme="minecraft"] .update-bar-dismiss{color:#FFFFFF!important}
+:root[data-theme="minecraft"] .update-bar-dismiss:hover:not(:disabled){background:#777777!important}

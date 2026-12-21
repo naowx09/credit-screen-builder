@@ -15,7 +15,7 @@ Instead of laying out and maintaining credit text by hand, you build a structure
 - **JSON Save / Load** — back up or move a credit document as a JSON file from the three-dot document menu.
 - **Five themes** - Bright Space (default), Blueprint Paper (a light drafting-paper utility theme), high-contrast Deep Space, Windows 95 (a retro grey-and-navy bevel theme with classic block icons) and Minecraft (dark dirt background, flat grey GUI, Minecraft-style font, pixel wordmark and official icons), switchable in the Settings menu → Appearance → Theme.
 - **Quick Tour** - an 8-step illustrated walkthrough opens once on first launch and can be replayed anytime from **Settings → Quick Tour**.
-- **In-app updates** - check for updates from the Settings menu; verified packages install from the panel.
+- **In-app updates** - check for updates from the Settings menu; the signed package is downloaded, SHA-256 verified and saved to Downloads, then opened in the installer from the **Update Ready** dialog.
 
 ## Install
 
@@ -47,9 +47,11 @@ The same package works on both Windows and macOS. If the extension doesn't appea
 
 ## Updates
 
-Credit Screen Builder checks the public GitHub release feed when the panel opens. If a newer version is available, a yellow dot appears on the topbar sliders button. Open **Settings → Check for Updates** to see the available version, read **What's New**, or choose **Update** — the signed package is downloaded from GitHub, checked against its SHA-256, and installed with Adobe's UPIA.
+Credit Screen Builder checks the public GitHub release feed when the panel opens. If a newer version is available, a green update bar appears below the topbar with **Download update** and a dismiss **×**, and a yellow dot marks the topbar sliders button. You can also open **Settings → Check for Updates** to see the available version, read **What's New**, or choose **Update**.
 
-Updates are never forced: nothing installs until you choose Update. You can also download the latest package from the [Releases page](https://github.com/naowx09/credit-screen-builder/releases/latest) and install it normally.
+Choosing **Update** re-checks the release feed, downloads the signed package over HTTPS, verifies its SHA-256 before saving anything, and saves the verified `.zxp` to your Downloads folder (or the system temp folder if Downloads is unavailable). An **Update Ready** dialog then offers **Open Installer**, **Show in Folder** and **Release Page**. Open the installer, then fully quit and reopen After Effects to finish updating - nothing is installed silently, and your current version keeps working until you install. If the download or checksum check fails, an **Update Failed** dialog lets you **Try Again** or visit the release page; nothing is saved on failure. After a verified download you can close the dialog and later reopen **Check for Updates** - it shows **Update ready** with **Install update**, which reopens the ready dialog without downloading again. If the downloaded `.zxp` was moved or deleted from Downloads in the meantime, the panel notices and falls back to **Update available** (**Download update**); choosing **Install update**, **Open Installer** or **Show in Folder** on a missing file opens **Update Failed** with **Try Again** to re-download (and **Release Page** / **Close**).
+
+Updates are never forced: you can also download the latest package from the [Releases page](https://github.com/naowx09/credit-screen-builder/releases/latest) and install it normally.
 
 ## Credits
 
