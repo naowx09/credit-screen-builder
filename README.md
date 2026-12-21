@@ -13,8 +13,9 @@ Instead of laying out and maintaining credit text by hand, you build a structure
 - **Presets and typography** — start quickly with presets; credit compositions use Google Sans Flex.
 - **Reorder, duplicate and delete** — drag credit blocks and text items into place, duplicate them, or remove what you don't need.
 - **JSON Save / Load** — back up or move a credit document as a JSON file from the three-dot document menu.
-- **Five themes** — Bright Space (default), Blueprint Paper (a light drafting-paper utility theme), high-contrast Deep Space, Windows 95 (a retro grey-and-navy bevel theme with classic block icons) and Minecraft (dark dirt background, flat grey GUI, Minecraft-style font, pixel wordmark and official icons), switchable in the Settings menu → Appearance → Theme.
-- **In-app updates** — check for updates from the Settings menu; verified packages install from the panel.
+- **Five themes** - Bright Space (default), Blueprint Paper (a light drafting-paper utility theme), high-contrast Deep Space, Windows 95 (a retro grey-and-navy bevel theme with classic block icons) and Minecraft (dark dirt background, flat grey GUI, Minecraft-style font, pixel wordmark and official icons), switchable in the Settings menu → Appearance → Theme.
+- **Quick Tour** - an 8-step illustrated walkthrough opens once on first launch and can be replayed anytime from **Settings → Quick Tour**.
+- **In-app updates** - check for updates from the Settings menu; verified packages install from the panel.
 
 ## Install
 
@@ -35,7 +36,7 @@ The same package works on both Windows and macOS. If the extension doesn't appea
 5. Click a credit card to edit it. Switch between Composer and Form views, hold Preview to check it, and drag cards to reorder them.
 6. Pick a preset from the bookmark button when you want a head start.
 7. Press **Build Credits** to create the After Effects composition. After edits, press **Update Credits** to refresh the same composition.
-8. Open the sliders button at the top right for **Settings**: switch themes under Appearance, or check for updates under Software.
+8. Open the sliders button at the top right for **Settings**: switch themes under Appearance, check for updates, or replay the **Quick Tour**.
 
 ## Requirements
 

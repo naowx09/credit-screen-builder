@@ -1798,3 +1798,161 @@ body.text-drag-active #textGroupView .view-actions{pointer-events:none!important
 :root[data-theme="minecraft"] .attrib-manual-row{gap:7px!important}
 :root[data-theme="minecraft"] #audioAttribDialog .attrib-manual-row input#audioAttribLink{height:34px!important;font-size:11px!important;padding:0 9px!important}
 :root[data-theme="minecraft"] .attrib-lookup-btn{height:34px!important;min-height:34px!important;padding:0 12px!important}
+
+/* ---------- Quick Tour wizard (0.17.0) ---------- */
+#tourDialog{width:356px!important;max-width:calc(100% - 20px)!important;margin:64px auto auto!important;padding:0!important;max-height:calc(100vh - 80px);overflow:auto;background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:9px}
+#tourDialog .qt-modal{padding:14px 14px 12px;box-sizing:border-box}
+.qt-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:10px}
+.qt-heading{min-width:0;flex:1 1 auto}
+.qt-kicker{display:block;margin:0 0 3px;color:var(--muted);font-size:9px;font-weight:700;letter-spacing:.09em;line-height:1.3;text-transform:uppercase}
+.qt-heading h2{margin:0!important;font-size:var(--fs-title,14px)!important;line-height:1.25!important;font-weight:600!important;color:var(--header,var(--text))!important;white-space:normal!important}
+.qt-close{flex:0 0 30px!important;width:30px!important;height:30px!important;border-radius:7px!important}
+.qt-close .lucide{width:16px!important;height:16px!important}
+.qt-art{display:flex;align-items:center;justify-content:center;min-height:104px;margin:2px 0 12px;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--inset);overflow:hidden;box-sizing:border-box}
+.qt-copy{margin:0 0 12px!important;color:var(--sub)!important;font-size:var(--fs-body,12px)!important;line-height:1.5!important}
+.qt-dots{display:flex;align-items:center;justify-content:center;gap:6px;margin:0 0 12px}
+.qt-dots span{width:6px;height:6px;border-radius:99px;background:var(--line);display:block}
+.qt-dots span.on{width:18px;background:var(--accent)}
+.qt-actions{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.qt-nav{display:flex;align-items:center;gap:6px;margin-left:auto}
+.qt-actions button{height:32px!important;min-width:68px!important;padding:0 12px!important;border-radius:var(--radius-sm,6px)!important}
+#tourDialog .qt-actions .primary{font-weight:600}
+/* Illustration pieces (mirror the panel's real controls) */
+.qt{width:100%;display:flex;flex-direction:column;color:var(--text);font-family:inherit;line-height:1.2}
+.qt *{box-sizing:border-box}
+.qt .lucide{flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.qt-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:34px;padding:0 16px;border:1px solid transparent;border-radius:8px;font-family:inherit;font-size:11px;font-weight:700;line-height:1;white-space:nowrap}
+.qt-btn.qt-sm{height:30px;padding:0 11px;border-radius:7px;font-size:10px}
+.qt-primary{background:var(--accent);border-color:var(--accent2);color:var(--on-accent,#1a1d23);font-weight:700}
+.qt-secondary{background:var(--surface);border-color:var(--line-strong,var(--line));color:var(--text)}
+.qt-iconbtn{display:inline-flex;align-items:center;justify-content:center;flex:0 0 34px;width:34px;height:34px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--sub)}
+.qt-iconbtn .lucide{width:17px;height:17px}
+.qt-ringed{box-shadow:0 0 0 2px var(--accent);color:var(--text)}
+.qt-arrowdown{display:inline-flex;align-items:center;justify-content:center;color:var(--muted)}
+.qt-arrowdown .lucide{width:15px;height:15px;stroke-width:2}
+.qt-card{width:100%;border:1px solid var(--line);border-radius:10px;background:var(--surface);box-shadow:0 8px 20px rgba(0,0,0,.28);padding:10px}
+.qt-card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px}
+.qt-card-title{margin:0;font-size:10.5px;font-weight:700;letter-spacing:.01em;color:var(--header,var(--text));line-height:1.2}
+.qt-x{display:inline-flex;align-items:center;justify-content:center;color:var(--muted)}
+.qt-x .lucide{width:13px;height:13px}
+.qt-card-actions{display:flex;align-items:center;justify-content:flex-end;gap:6px;margin-top:8px}
+.qt-card-actions .qt-btn{min-width:64px}
+/* Step 1 */
+.qt-welcome{align-items:center;gap:10px;padding:2px 0}
+.qt-welcome .qt-btn{width:224px;height:36px}
+/* Step 2: credit-type cards in one column */
+.qt-list{gap:6px}
+.qt-type{display:flex;align-items:center;gap:9px;min-height:40px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--text);line-height:1.1}
+.qt-type-copy{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 auto}
+.qt-type-copy strong{font-size:10.5px;font-weight:600;line-height:1.15;color:var(--text);white-space:nowrap}
+.qt-type-copy small{font-size:8.5px;line-height:1.2;color:var(--muted);white-space:nowrap}
+.qt-chev{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;color:var(--muted)}
+.qt-chev .lucide{width:13px;height:13px}
+.qt-sprite{display:inline-flex;align-items:center;justify-content:center;flex:0 0 26px;width:26px;height:26px;border:1px solid var(--type-line);border-radius:6px;background:var(--type-soft);color:var(--type-color);font-size:11px;font-weight:700;line-height:1}
+.qt-sprite .lucide{width:14px;height:14px}
+.qt-sprite.s-text{--type-color:var(--type-text);--type-soft:var(--type-text-soft);--type-line:var(--type-text-line)}
+.qt-sprite.s-audio{--type-color:var(--type-audio);--type-soft:var(--type-audio-soft);--type-line:var(--type-audio-line)}
+.qt-sprite.s-image{--type-color:var(--type-image);--type-soft:var(--type-image-soft);--type-line:var(--type-image-line)}
+.qt-sprite.s-video{--type-color:var(--type-video);--type-soft:var(--type-video-soft);--type-line:var(--type-video-line)}
+.qt-sprite.s-written{--type-color:var(--type-written);--type-soft:var(--type-written-soft);--type-line:var(--type-written-line)}
+.qt-sprite.qt-h2{--type-color:var(--type-audio);--type-soft:var(--type-audio-soft);--type-line:var(--type-audio-line);font-size:10px}
+/* Step 3: reorder / duplicate / delete */
+.qt-credits{gap:8px;padding:0 2px}
+.qt-credit{display:flex;align-items:center;gap:7px;padding:7px 8px;border:1px solid var(--line);border-radius:9px;background:var(--surface);box-shadow:0 4px 10px rgba(0,0,0,.12)}
+.qt-credit.qt-drag{border-color:var(--accent);background:var(--surface-2,var(--surface));box-shadow:0 10px 22px rgba(0,0,0,.32);transform:translateX(5px)}
+.qt-grip{display:inline-flex;align-items:center;justify-content:center;flex:0 0 16px;width:16px;height:26px;color:var(--muted)}
+.qt-grip .lucide{width:14px;height:14px;fill:currentColor;stroke:none}
+.qt-grip.qt-grip-ring{color:var(--accent);box-shadow:0 0 0 2px var(--accent);border-radius:5px}
+.qt-credit-copy{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 auto}
+.qt-credit-copy strong{font-size:10.5px;font-weight:600;line-height:1.15;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qt-credit-copy small{font-size:8.5px;line-height:1.2;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qt-credit-act{display:inline-flex;align-items:center;justify-content:center;flex:0 0 24px;width:24px;height:24px;color:var(--muted)}
+.qt-credit-act .lucide{width:13px;height:13px}
+/* Steps 4 & 5: stacked control -> arrow -> modal card */
+.qt-down{align-items:center;gap:5px}
+.qt-preset-card,.qt-attrib-card{flex:none}
+.qt-preset{display:flex;align-items:center;gap:8px;padding:7px 8px;border:1px solid var(--line);border-radius:8px;background:var(--surface-2,var(--surface))}
+.qt-preset + .qt-preset{margin-top:6px}
+.qt-preset-copy{display:flex;flex-direction:column;gap:2px;min-width:0}
+.qt-preset-copy strong{font-size:10.5px;font-weight:600;line-height:1.15;color:var(--text);white-space:nowrap}
+.qt-preset-copy small{font-size:8.5px;line-height:1.2;color:var(--muted);white-space:nowrap}
+.qt-title-row{display:flex;align-items:center;justify-content:center;gap:6px}
+.qt-token{display:inline-flex;align-items:center;height:29px;padding:0 11px;border:1px solid rgba(107,174,255,.28);border-radius:15px;background:rgba(107,174,255,.14);color:var(--text);font-size:10.5px;font-weight:600;line-height:1}
+.qt-token::before{content:"\201C";margin-right:3px;color:var(--type-video);font-weight:700}
+.qt-token::after{content:"\201D";margin-left:3px;color:var(--type-video);font-weight:700}
+.qt-attrib .qt-iconbtn{flex-basis:30px;width:30px;height:30px;color:var(--accent)}
+.qt-attrib .qt-iconbtn .lucide{width:15px;height:15px}
+.qt-attrib-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.qt-attrib-title{font-size:11px;font-weight:700;color:var(--header,var(--text));line-height:1.2}
+.qt-select{display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 8px;border:1px solid var(--line);border-radius:7px;background:var(--surface-2,var(--surface));color:var(--sub);font-size:9.5px;font-weight:500;line-height:1}
+.qt-select .lucide{width:12px;height:12px}
+.qt-search-row{display:flex;align-items:center;gap:6px;margin-bottom:7px}
+.qt-input{display:flex;align-items:center;flex:1 1 auto;min-width:0;height:30px;padding:0 9px;border:1px solid var(--line-strong,var(--line));border-radius:7px;background:var(--inset);color:var(--muted);font-size:9.5px;line-height:1;white-space:nowrap;overflow:hidden}
+.qt-result{display:flex;align-items:center;gap:8px;padding:6px 7px 6px 9px;border:1px solid var(--accent);border-radius:8px;background:var(--soft)}
+.qt-badge{flex:0 0 auto;padding:3px 5px;border:1px solid var(--accent-line,rgba(227,196,85,.45));border-radius:4px;background:var(--accent-bg,rgba(227,196,85,.12));color:var(--accent);font-size:7.5px;font-weight:800;letter-spacing:.06em;line-height:1}
+.qt-result-copy{display:flex;flex-direction:column;gap:2px;flex:1 1 auto;min-width:0}
+.qt-result-copy strong{font-size:10.5px;font-weight:600;line-height:1.15;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qt-result-copy small{font-size:8.5px;line-height:1.2;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qt-open{display:inline-flex;align-items:center;justify-content:center;flex:0 0 24px;width:24px;height:24px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--sub)}
+.qt-open .lucide{width:12px;height:12px}
+.qt-attrib-actions{display:flex;align-items:center;justify-content:flex-end;gap:6px;margin-top:8px}
+.qt-attrib-actions .qt-btn{min-width:64px}
+/* Step 6: clean AE Project panel image */
+.qt-ae-shot{display:block;width:302px;max-width:100%;height:auto;border-radius:2px;box-shadow:0 8px 18px rgba(0,0,0,.35)}
+/* Step 7: Update Credits */
+.qt-update-single{align-items:center}
+.qt-update-single .qt-btn{width:224px;height:38px}
+/* Step 8: settings screenshot */
+.qt-shot{display:block;width:220px;max-width:100%;height:auto;border-radius:9px}
+/* Minecraft theme: mirror the real grey bevel controls */
+:root[data-theme="minecraft"] #tourDialog .qt-heading h2{font-weight:400!important;text-shadow:1px 1px 0 rgba(0,0,0,.95)!important}
+:root[data-theme="minecraft"] #tourDialog .qt-kicker{color:#F0F0F0!important;font-weight:400!important;letter-spacing:.04em!important;text-shadow:1px 1px 0 rgba(0,0,0,.85)!important}
+:root[data-theme="minecraft"] #tourDialog .qt-art{background:#3B3B3B!important;border:2px solid #0D0D0D!important;border-radius:0!important;box-shadow:inset 2px 2px 0 #1E1E1E,inset -2px -2px 0 #5E5E5E!important}
+:root[data-theme="minecraft"] #tourDialog .qt-copy{font-size:13px!important;line-height:1.45!important;color:#F2F2F2!important;text-shadow:1px 1px 0 rgba(0,0,0,.85)!important}
+:root[data-theme="minecraft"] #tourDialog .qt-dots span{background:#4A4A4A!important;border-radius:0!important}
+:root[data-theme="minecraft"] #tourDialog .qt-dots span.on{background:#5D9B38!important}
+:root[data-theme="minecraft"] #tourDialog .qt-actions button{border-radius:0!important}
+:root[data-theme="minecraft"] #tourDialog .qt-btn{border-radius:0!important;font-weight:400!important;text-shadow:1px 1px 0 rgba(0,0,0,.85)!important}
+:root[data-theme="minecraft"] #tourDialog .qt-btn.qt-primary{background:#5D9B38!important;border:2px solid #101B0A!important;color:#FFFFFF!important;text-shadow:1px 1px 0 #2B4D18!important;box-shadow:inset 2px 2px 0 #8FE05A,inset -2px -2px 0 #3C6B20,0 2px 0 rgba(0,0,0,.45)!important}
+:root[data-theme="minecraft"] #tourDialog .qt-btn.qt-secondary{background:#8A8A8A!important;border:2px solid #0D0D0D!important;color:#FFFFFF!important;box-shadow:inset 2px 2px 0 #C6C6C6,inset -2px -2px 0 #4A4A4A,0 2px 0 rgba(0,0,0,.45)!important}
+:root[data-theme="minecraft"] #tourDialog .qt-card,:root[data-theme="minecraft"] #tourDialog .qt-type{background:#8A8A8A!important;border:2px solid #0D0D0D!important;border-radius:0!important;box-shadow:inset 2px 2px 0 #C6C6C6,inset -2px -2px 0 #4A4A4A!important}
+:root[data-theme="minecraft"] #tourDialog .qt-card-title,:root[data-theme="minecraft"] #tourDialog .qt-type-copy strong{color:#FFFFFF!important;font-weight:400!important;text-shadow:1px 1px 0 rgba(0,0,0,.88)!important}
+:root[data-theme="minecraft"] #tourDialog .qt-type-copy small{color:#F0F0F0!important;text-shadow:1px 1px 0 rgba(0,0,0,.8)!important}
+:root[data-theme="minecraft"] #tourDialog .qt-chev,:root[data-theme="minecraft"] #tourDialog .qt-x{color:#FFFFFF!important}
+:root[data-theme="minecraft"] #tourDialog .qt-sprite,:root[data-theme="minecraft"] #tourDialog .qt-sprite.qt-h2{border:2px solid #0D0D0D!important;border-radius:0!important;background-color:#2B2B2B!important;background-repeat:no-repeat!important;background-position:center!important;background-size:20px 20px!important;box-shadow:inset 1px 1px 0 #555555,inset -1px -1px 0 #111111!important;text-shadow:1px 1px 0 rgba(0,0,0,.85)!important;font-weight:400!important}
+:root[data-theme="minecraft"] #tourDialog .qt-sprite .lucide{display:none!important}
+:root[data-theme="minecraft"] #tourDialog .qt-sprite.s-text{background-image:url('assets/minecraft/text.png')!important}
+:root[data-theme="minecraft"] #tourDialog .qt-sprite.s-audio{background-image:url('assets/minecraft/audio.png')!important}
+:root[data-theme="minecraft"] #tourDialog .qt-sprite.s-image{background-image:url('assets/minecraft/image.png')!important}
+:root[data-theme="minecraft"] #tourDialog .qt-sprite.s-video{background-image:url('assets/minecraft/video.png')!important}
+:root[data-theme="minecraft"] #tourDialog .qt-sprite.s-written{background-image:url('assets/minecraft/written.png')!important}
+:root[data-theme="minecraft"] #tourDialog .qt-sprite.qt-h2{color:#FFFFFF!important;font-size:11px!important;background-image:none!important}
+:root[data-theme="minecraft"] #tourDialog .qt-iconbtn{border:2px solid #0D0D0D!important;border-radius:0!important;background:#8A8A8A!important;color:#FFFFFF!important;box-shadow:inset 2px 2px 0 #C6C6C6,inset -2px -2px 0 #4A4A4A!important}
+:root[data-theme="minecraft"] #tourDialog .qt-ringed{box-shadow:0 0 0 2px #FFC92E,inset 2px 2px 0 #C6C6C6,inset -2px -2px 0 #4A4A4A!important}
+:root[data-theme="minecraft"] #tourDialog .qt-arrowdown{color:#D4D4D4}
+:root[data-theme="minecraft"] #tourDialog .qt-credit{background:#8A8A8A!important;border:2px solid #0D0D0D!important;border-radius:0!important;box-shadow:inset 2px 2px 0 #C6C6C6,inset -2px -2px 0 #4A4A4A!important}
+:root[data-theme="minecraft"] #tourDialog .qt-credit.qt-drag{background:#777777!important;border-color:#FFC92E!important}
+:root[data-theme="minecraft"] #tourDialog .qt-grip{color:#EDEDED!important}
+:root[data-theme="minecraft"] #tourDialog .qt-grip.qt-grip-ring{color:#FFC92E!important;border-radius:0!important;box-shadow:0 0 0 2px #FFC92E!important}
+:root[data-theme="minecraft"] #tourDialog .qt-credit-copy strong{color:#FFFFFF!important;font-weight:400!important;text-shadow:1px 1px 0 rgba(0,0,0,.88)!important}
+:root[data-theme="minecraft"] #tourDialog .qt-credit-copy small{color:#F0F0F0!important;text-shadow:1px 1px 0 rgba(0,0,0,.8)!important}
+:root[data-theme="minecraft"] #tourDialog .qt-credit-act{color:#FFFFFF!important}
+:root[data-theme="minecraft"] #tourDialog .qt-preset{background:#6E6E6E!important;border:2px solid #0D0D0D!important;border-radius:0!important;box-shadow:inset 1px 1px 0 #9A9A9A,inset -1px -1px 0 #3E3E3E!important}
+:root[data-theme="minecraft"] #tourDialog .qt-preset-copy strong{color:#FFFFFF!important;font-weight:400!important;text-shadow:1px 1px 0 rgba(0,0,0,.88)!important}
+:root[data-theme="minecraft"] #tourDialog .qt-preset-copy small{white-space:normal!important;font-size:8.5px!important;line-height:1.25!important;color:#F0F0F0!important;text-shadow:1px 1px 0 rgba(0,0,0,.8)!important}
+:root[data-theme="minecraft"] #tourDialog .qt-token{border:2px solid #FFFFFF!important;border-radius:0!important;background:#111111!important;color:#FFFFFF!important;font-weight:400!important;text-shadow:1px 1px 0 rgba(0,0,0,.85)!important}
+:root[data-theme="minecraft"] #tourDialog .qt-token::before,:root[data-theme="minecraft"] #tourDialog .qt-token::after{color:#FF7665!important}
+:root[data-theme="minecraft"] #tourDialog .qt-attrib-title{color:#FFFFFF!important;font-weight:400!important;text-shadow:1px 1px 0 rgba(0,0,0,.88)!important}
+:root[data-theme="minecraft"] #tourDialog .qt-select{border:2px solid #0D0D0D!important;border-radius:0!important;background:#8A8A8A!important;color:#FFFFFF!important;box-shadow:inset 1px 1px 0 #C6C6C6,inset -1px -1px 0 #4A4A4A!important;font-weight:400!important}
+:root[data-theme="minecraft"] #tourDialog .qt-input{border:2px solid #FFFFFF!important;border-radius:0!important;background:#111111!important;color:#D8D8D8!important}
+:root[data-theme="minecraft"] #tourDialog .qt-result{background:#62774F!important;border:2px solid #5D9B38!important;border-radius:0!important;box-shadow:inset 2px 2px 0 rgba(255,255,255,.18),inset -2px -2px 0 rgba(0,0,0,.25)!important}
+:root[data-theme="minecraft"] #tourDialog .qt-badge{border:1px solid #0D0D0D!important;border-radius:0!important;background:#2B2416!important;color:#FFC92E!important;font-weight:400!important;text-shadow:1px 1px 0 rgba(0,0,0,.9)!important}
+:root[data-theme="minecraft"] #tourDialog .qt-result-copy strong{color:#FFFFFF!important;font-weight:400!important;text-shadow:1px 1px 0 rgba(0,0,0,.85)!important}
+:root[data-theme="minecraft"] #tourDialog .qt-result-copy small{color:#F0F0F0!important;text-shadow:1px 1px 0 rgba(0,0,0,.8)!important}
+:root[data-theme="minecraft"] #tourDialog .qt-open{border:2px solid #0D0D0D!important;border-radius:0!important;background:#8A8A8A!important;color:#FFFFFF!important;box-shadow:inset 1px 1px 0 #C6C6C6,inset -1px -1px 0 #4A4A4A!important}
+/* Quick Tour focuses on the wizard: stronger per-theme backdrop dim */
+#tourDialog::backdrop{background:rgba(0,0,0,.66)!important}
+:root[data-theme="blueprint"] #tourDialog::backdrop{background:rgba(12,20,28,.58)!important}
+:root[data-theme="deep"] #tourDialog::backdrop{background:rgba(0,0,0,.76)!important}
+:root[data-theme="win95"] #tourDialog::backdrop{background:rgba(0,0,0,.52)!important}
+:root[data-theme="minecraft"] #tourDialog::backdrop{background:rgba(0,0,0,.72)!important}

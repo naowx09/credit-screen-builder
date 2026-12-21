@@ -14,7 +14,7 @@ function tooltipNormalizeAll(){Array.prototype.forEach.call(document.querySelect
 tooltipNormalizeAll();
 var tooltipObserver=new MutationObserver(function(records){records.forEach(function(rec){if(rec.type==='attributes'&&rec.attributeName==='title')tooltipPromote(rec.target);Array.prototype.forEach.call(rec.addedNodes||[],function(n){tooltipPromote(n)})})});tooltipObserver.observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['title']});
 document.addEventListener('mouseover',function(ev){var t=tooltipTriggerFrom(ev.target);if(t)tooltipShow(t,false)},true);document.addEventListener('mouseout',function(ev){var t=tooltipTriggerFrom(ev.target);if(t&&(!ev.relatedTarget||!t.contains(ev.relatedTarget)))tooltipLeave(t)},true);document.addEventListener('focusin',function(ev){var t=tooltipTriggerFrom(ev.target);if(t)tooltipShow(t,true)},true);document.addEventListener('focusout',function(ev){var t=tooltipTriggerFrom(ev.target);if(t)tooltipLeave(t)},true);document.addEventListener('keydown',function(ev){if(ev.key==='Escape')tooltipHide(true)},true);document.addEventListener('click',function(){tooltipHide(true)},true);window.addEventListener('blur',function(){tooltipHide(true)});window.addEventListener('resize',function(){if(tooltipState.trigger&&!tooltipEl().hidden)tooltipPosition(tooltipState.trigger)});
-var CSB_RELEASE_VERSION='0.16.0',CSB_UPDATE_MANIFEST='https://raw.githubusercontent.com/naowx09/credit-screen-builder/main/release/latest.json',updateManifest=null,updateCheckRunning=false,automaticUpdateChecked=false;
+var CSB_RELEASE_VERSION='0.17.0',CSB_UPDATE_MANIFEST='https://raw.githubusercontent.com/naowx09/credit-screen-builder/main/release/latest.json',updateManifest=null,updateCheckRunning=false,automaticUpdateChecked=false;
 var CSB_THEME_KEY='csb.theme',CSB_THEME_DEFAULT='bright',CSB_WORDMARK={bright:{topbar:'assets/wordmark.svg',splash:'assets/wordmark.svg'},blueprint:{topbar:'assets/wordmark-blueprint.svg',splash:'assets/wordmark-blueprint.svg'},deep:{topbar:'assets/wordmark-hc-outline.svg',splash:'assets/wordmark-hc-outline.svg'},win95:{topbar:'assets/wordmark-win95-white.svg',splash:'assets/wordmark-win95-navy.svg'},minecraft:{topbar:'assets/minecraft/wordmark-minecraft.png',splash:'assets/minecraft/wordmark-minecraft.png'}};
 function csbNormalizeTheme(value){return value==='deep'?'deep':value==='blueprint'?'blueprint':value==='win95'?'win95':value==='minecraft'?'minecraft':'bright'}
 function csbWordmarkSrc(theme,where){var entry=CSB_WORDMARK[csbNormalizeTheme(theme)]||CSB_WORDMARK[CSB_THEME_DEFAULT],loc=where==='splash'?'splash':'topbar';return (entry&&(entry[loc]||entry.topbar))||'assets/wordmark.svg'}
@@ -75,7 +75,7 @@ function findUpia(mods){var candidates=updatePlatformKey()==='windows'?[mods.pat
 function beginVerifiedUpdate(){if(dirty){setUpdateStatus('Unsaved changes','Apply or discard your Credit changes before updating Credit Screen Builder.','error',true);updateInstallAvailability();return}var asset=updateAssetForManifest(updateManifest);if(!asset||!asset.url||!asset.sha256){setUpdateStatus('Update unavailable','This release does not contain a verified package for this operating system.','error',false);return}var mods;try{mods=nodeModules()}catch(err){setUpdateStatus('Updater unavailable',err.message,'error',false);return}var upia=findUpia(mods);if(!upia){setUpdateStatus('Adobe installer not found','Update Creative Cloud Desktop, then try again.','error',false);return}var extension=/\.zxp(?:\?|$)/i.test(asset.url)?'.zxp':'.zxp',dest=mods.path.join(mods.os.tmpdir(),'CreditScreenBuilder-'+String(updateManifest.version||'update')+'-'+updatePlatformKey()+extension),btn=$('installUpdateBtn');btn.disabled=true;setUpdateStatus('Downloading update…','Downloading the signed '+updatePlatformKey()+' package from GitHub.','checking',false);downloadUpdateFile(asset.url,dest,mods,0,function(downloadErr){if(downloadErr){btn.disabled=false;setUpdateStatus('Download failed',downloadErr.message,'error',true);updateInstallAvailability();return}setUpdateStatus('Verifying update…','Checking SHA-256 before installation.','checking',false);sha256File(dest,mods,function(hashErr,actual){if(hashErr){btn.disabled=false;setUpdateStatus('Verification failed',hashErr.message,'error',true);updateInstallAvailability();return}var expected=String(asset.sha256||'').replace(/^sha256:/i,'').toLowerCase();if(actual!==expected){btn.disabled=false;try{mods.fs.unlinkSync(dest)}catch(e){}setUpdateStatus('Verification failed','SHA-256 mismatch. Nothing was installed.','error',true);updateInstallAvailability();return}setUpdateStatus('Installing update…','Adobe Unified Plugin Installer Agent is installing the verified package.','checking',false);var args=updatePlatformKey()==='windows'?['/install',dest]:['--install',dest],proc;try{proc=mods.child.spawn(upia,args,{windowsHide:true})}catch(spawnErr){btn.disabled=false;setUpdateStatus('Installation failed',spawnErr.message,'error',true);updateInstallAvailability();return}var stderr='';proc.stderr.on('data',function(d){stderr+=String(d)});proc.on('error',function(err){btn.disabled=false;setUpdateStatus('Installation failed',err.message,'error',true);updateInstallAvailability()});proc.on('close',function(code){btn.disabled=false;if(code===0){setUpdateStatus('Update installed','Restart After Effects to finish updating Credit Screen Builder.','current',false)}else{setUpdateStatus('Installation failed',stderr.trim()||('Adobe installer exited with code '+code+'.'),'error',true);updateInstallAvailability()}})})})}
 function openUpdateNotes(){var url=updateManifest&&updateManifest.releaseUrl?updateManifest.releaseUrl:'https://github.com/naowx09/credit-screen-builder/releases';try{openExternalUrl(url)}catch(e){fail(e)}}
 function silentStartupUpdateCheck(){if(automaticUpdateChecked)return;automaticUpdateChecked=true;setTimeout(function(){checkForUpdates(true)},1600)}
-function baseDoc(){return{schema:5,app:'Credit Screen Builder',version:'0.16.0',primaryFont:'GoogleSansFlex-Light',quoteFont:'GoogleSansFlex-Light',symbolFont:'',blocks:[],build:{name:'Credits_01',width:1920,height:1080,fps:25,mode:'Auto',duration:5}}}
+function baseDoc(){return{schema:5,app:'Credit Screen Builder',version:'0.17.0',primaryFont:'GoogleSansFlex-Light',quoteFont:'GoogleSansFlex-Light',symbolFont:'',blocks:[],build:{name:'Credits_01',width:1920,height:1080,fps:25,mode:'Auto',duration:5}}}
 function defaultTextFormatting(subtype){return{weight:subtype==='header'||subtype==='subheader'?'regular':'light'}}
 function ensureTextFormatting(item){var defaults=defaultTextFormatting(item.subtype||'body');if(!item.formatting)item.formatting=defaults;if(item.formatting.weight!=='light'&&item.formatting.weight!=='regular'&&item.formatting.weight!=='medium')item.formatting.weight=item.formatting.bold===true?'regular':item.formatting.bold===false?'light':defaults.weight;if(item.formatting.bold!==undefined)delete item.formatting.bold;return item.formatting}
 function newTextItem(subtype,text){subtype=subtype||'body';return{id:nextId++,subtype:subtype,visible:true,text:text||'',formatting:defaultTextFormatting(subtype)}}
@@ -599,4 +599,107 @@ document.addEventListener('contextmenu',function(ev){
 },true);
 $('audioAttribResults').addEventListener('scroll',attribCloseRowMenu);
 window.addEventListener('resize',attribCloseRowMenu);
+
+// ============================================================
+// QUICK TOUR (0.17.0) — first-launch walkthrough, replayable from Settings
+// ============================================================
+var CSB_TOUR_KEY='csb.tourSeen',tourStep=0,tourBound=false;
+var TOUR_ICON={
+  arrowDown:'<svg class="lucide" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>',
+  search:'<svg class="lucide" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>',
+  music:'<svg class="lucide" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>',
+  image:'<svg class="lucide" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>',
+  video:'<svg class="lucide" viewBox="0 0 24 24"><path d="m22 8-6 4 6 4V8Z"/><rect width="14" height="12" x="2" y="6" rx="2"/></svg>',
+  external:'<svg class="lucide" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>'
+};
+function csbTourSeen(){try{return window.localStorage.getItem(CSB_TOUR_KEY)==='1'}catch(e){return false}}
+function csbMarkTourSeen(){try{window.localStorage.setItem(CSB_TOUR_KEY,'1')}catch(e){}}
+function tourTypeRow(cls,icon,title,sub){return '<div class="qt-type"><span class="qt-sprite '+cls+'">'+icon+'</span><span class="qt-type-copy"><strong>'+title+'</strong><small>'+sub+'</small></span><span class="qt-chev">'+I.chevronRight+'</span></div>';}
+function tourSettingsMenuSrc(){
+  var t=document.documentElement.getAttribute('data-theme');
+  if(t!=='blueprint'&&t!=='deep'&&t!=='win95'&&t!=='minecraft')t='bright';
+  return 'assets/tour/settings-menu-'+t+'.png';
+}
+function tourSteps(){return [
+  {
+    title:'Welcome to Credit Screen Builder',
+    copy:'Start with <strong>New Credits</strong> to set the name, format, frame rate, mode and scroll duration. On <strong>Auto</strong>, credits that run too long get a scroll automatically. Or open an existing one with <strong>Load Credits.</strong>',
+    art:'<div class="qt qt-welcome"><span class="qt-btn qt-primary">New Credits</span><span class="qt-btn qt-secondary">Load Credits…</span></div>'
+  },
+  {
+    title:'Add and edit credits',
+    copy:'Tap <strong>+</strong> to add a credit, then choose Text, Audio, Image, Video or Written. Tap any card to edit it.',
+    art:'<div class="qt qt-list">'+tourTypeRow('s-text',I.textGroup,'Text Group','Headings and supporting text')+tourTypeRow('s-audio',TOUR_ICON.music,'Audio Credit','Music, sound effects and audio assets')+tourTypeRow('s-image',TOUR_ICON.image,'Image Credit','Photographs, illustrations and diagrams')+tourTypeRow('s-video',TOUR_ICON.video,'Video Credit','Stock footage and video sources')+tourTypeRow('s-written',I.pencil,'Written Work Credit','Books, articles and licensed text sources')+'</div>'
+  },
+  {
+    title:'Reorder, duplicate or delete',
+    copy:'Drag a card by its handle to move it, or use the duplicate and delete buttons on any card.',
+    art:'<div class="qt qt-credits"><div class="qt-credit qt-drag"><span class="qt-grip qt-grip-ring">'+I.grip+'</span><span class="qt-sprite s-audio">'+TOUR_ICON.music+'</span><span class="qt-credit-copy"><strong>Main Theme</strong><small>Jordan Reyes</small></span><span class="qt-credit-act">'+I.copy+'</span><span class="qt-credit-act">'+I.trash+'</span></div><div class="qt-credit"><span class="qt-grip">'+I.grip+'</span><span class="qt-sprite s-image">'+TOUR_ICON.image+'</span><span class="qt-credit-copy"><strong>Archival photograph</strong><small>Division Archive</small></span><span class="qt-credit-act">'+I.copy+'</span><span class="qt-credit-act">'+I.trash+'</span></div></div>'
+  },
+  {
+    title:'Start from a preset',
+    copy:'Tap the <strong>bookmark</strong> button in an editor to add a ready-made preset.',
+    art:'<div class="qt qt-down"><span class="qt-iconbtn qt-ringed">'+I.bookmark+'</span><span class="qt-arrowdown">'+TOUR_ICON.arrowDown+'</span><div class="qt-card qt-preset-card"><div class="qt-card-head"><span class="qt-card-title">Apply preset</span><span class="qt-x">'+I.x+'</span></div><div class="qt-preset"><span class="qt-sprite s-text">'+I.textGroup+'</span><span class="qt-preset-copy"><strong>Acknowledgements</strong><small>Copyright, H1 and acknowledgement text</small></span></div><div class="qt-preset"><span class="qt-sprite qt-h2">H₂</span><span class="qt-preset-copy"><strong>Audio</strong><small>Audio section heading</small></span></div><div class="qt-card-actions"><span class="qt-btn qt-secondary qt-sm">Cancel</span></div></div></div>'
+  },
+  {
+    title:'Find attribution',
+    copy:'Tap the <strong>magnifier</strong> beside Track title, pick a result, then press <strong>Apply</strong> to auto-fill the credit.',
+    art:'<div class="qt qt-attrib qt-down"><div class="qt-title-row"><span class="qt-token">Morning Light</span><span class="qt-iconbtn qt-magnify qt-ringed">'+TOUR_ICON.search+'</span></div><span class="qt-arrowdown">'+TOUR_ICON.arrowDown+'</span><div class="qt-card qt-attrib-card"><div class="qt-attrib-head"><span class="qt-attrib-title">Match attribution</span><span class="qt-select">Source '+I.chevronDown+'</span></div><div class="qt-search-row"><span class="qt-input">Title or MP3 filename</span><span class="qt-btn qt-primary qt-sm">Search</span></div><div class="qt-result"><span class="qt-badge">MUSIC</span><span class="qt-result-copy"><strong>Morning Light</strong><small>Studio Name · Music · 2:10</small></span><span class="qt-open">'+TOUR_ICON.external+'</span></div><div class="qt-attrib-actions"><span class="qt-btn qt-secondary qt-sm">Cancel</span><span class="qt-btn qt-primary qt-sm">Apply</span></div></div></div>'
+  },
+  {
+    title:'Build Credits',
+    copy:'Press <strong>Build Credits</strong> to create the composition, saved in a <strong>Credits</strong> folder in your After Effects project.',
+    art:'<div class="qt qt-down"><span class="qt-btn qt-primary">Build Credits</span><span class="qt-arrowdown">'+TOUR_ICON.arrowDown+'</span><img class="qt-ae-shot" src="assets/tour/project-panel.png" alt=""></div>'
+  },
+  {
+    title:'Update Credits',
+    copy:'Once you have finished editing, press <strong>Update Credits</strong> to rebuild the composition with your changes.',
+    art:'<div class="qt qt-update-single"><span class="qt-btn qt-primary">Update Credits</span></div>'
+  },
+  {
+    title:'Make it yours',
+    copy:'Open <strong>Settings</strong> for <strong>Appearance</strong> and <strong>Check for Updates</strong>. Replay this tour from here anytime.',
+    art:'<img class="qt-shot" src="'+tourSettingsMenuSrc()+'" alt="">'
+  }
+];}
+function renderQuickTour(){
+  var dlg=$('tourDialog');if(!dlg)return;
+  var steps=tourSteps(),i=tourStep,last=i===steps.length-1,s=steps[i];
+  var dots='';for(var k=0;k<steps.length;k++)dots+='<span'+(k===i?' class="on"':'')+'></span>';
+  var skip=last?'<span></span>':'<button type="button" class="secondary" data-tour-action="skip">Skip</button>';
+  var back=i>0?'<button type="button" class="secondary" data-tour-action="back">Back</button>':'';
+  var nextLabel=last?'Done':'Next';
+  dlg.innerHTML='<div class="qt-modal"><div class="qt-head"><div class="qt-heading"><span class="qt-kicker">Quick tour · Step '+(i+1)+' of '+steps.length+'</span><h2 id="tourTitle">'+s.title+'</h2></div><button type="button" class="icon-button qt-close" data-tour-action="close" aria-label="Close quick tour">'+I.x+'</button></div><div class="qt-art">'+s.art+'</div><p class="qt-copy">'+s.copy+'</p><div class="qt-dots" aria-hidden="true">'+dots+'</div><div class="qt-actions">'+skip+'<div class="qt-nav">'+back+'<button type="button" class="primary qt-next" data-tour-action="next">'+nextLabel+'</button></div></div></div>';
+}
+function openQuickTour(){
+  var dlg=$('tourDialog');if(!dlg)return;
+  tourStep=0;renderQuickTour();
+  if(!dlg.open){dlg.showModal();}
+  var n=dlg.querySelector('.qt-next');if(n){try{n.focus()}catch(e){}}
+}
+function closeQuickTour(){
+  var dlg=$('tourDialog');csbMarkTourSeen();
+  if(dlg&&dlg.open)dlg.close();
+}
+function initQuickTour(){
+  var dlg=$('tourDialog');if(!dlg||tourBound)return;tourBound=true;
+  dlg.addEventListener('click',function(ev){
+    var btn=ev.target&&ev.target.closest?ev.target.closest('[data-tour-action]'):null;if(!btn)return;
+    var act=btn.getAttribute('data-tour-action'),steps=tourSteps();
+    if(act==='next'){
+      if(tourStep>=steps.length-1){closeQuickTour();return;}
+      tourStep++;renderQuickTour();
+      var n=dlg.querySelector('.qt-next');if(n){try{n.focus()}catch(e){}}
+    }else if(act==='back'){
+      if(tourStep<=0)return;
+      tourStep--;renderQuickTour();
+      var b=dlg.querySelector('[data-tour-action="back"]')||dlg.querySelector('.qt-next');if(b){try{b.focus()}catch(e){}}
+    }else if(act==='skip'||act==='close'){closeQuickTour();}
+  });
+  dlg.addEventListener('close',function(){csbMarkTourSeen();});
+  dlg.addEventListener('cancel',function(){csbMarkTourSeen();});
+}
+if($('settingsMenuTour')){$('settingsMenuTour').onclick=function(ev){ev.stopPropagation();closeSettingsMenu(false);openQuickTour();};}
+initQuickTour();
+if(!csbTourSeen())openQuickTour();
 })();
