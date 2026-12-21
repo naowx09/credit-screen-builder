@@ -1040,6 +1040,52 @@ dialog::backdrop{background:var(--backdrop)!important}
 :root[data-theme="deep"] .update-install:hover,
 :root[data-theme="deep"] .update-install:focus-visible{background:rgba(255,232,31,.10)!important;border-color:#fff16b!important;color:#fff16b!important}
 
+/* ---------- Audio Credit: Find attribution on Pixabay ---------- */
+.audio-attrib-btn{display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 29px!important;width:29px!important;height:29px!important;min-width:29px!important;padding:0!important;border:1px solid var(--line)!important;border-radius:8px!important;background:var(--surface)!important;color:var(--accent)!important;box-shadow:none!important;cursor:pointer}
+.audio-attrib-btn:hover{background:var(--hover)!important;border-color:var(--line-hover)!important;color:var(--accent2)!important}
+.audio-attrib-btn .lucide{width:15px!important;height:15px!important}
+.title-lookup-wrap{position:relative;display:block}
+.title-lookup-wrap>input{padding-right:38px!important}
+/* Centre by offset (not transform): the base button:hover rule forces transform:none!important, which made a transform-centred button jump on hover. */
+.title-lookup-wrap>.audio-attrib-btn{position:absolute!important;right:4px!important;top:calc(50% - 13px)!important;margin:0!important;transform:none!important;width:26px!important;height:26px!important;min-width:26px!important;flex-basis:26px!important}
+.attrib-modal{position:relative!important;width:356px!important;max-width:100%!important}
+.attrib-modal h2{margin-bottom:10px!important}
+.attrib-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px!important}
+.attrib-head h2{margin:0!important}
+.attrib-source-select{width:auto!important;min-width:102px!important;height:28px!important;padding:0 26px 0 8px!important;margin:0!important;font-size:var(--fs-small)!important;line-height:1!important}
+.attrib-search-row{display:flex;gap:6px;align-items:center;margin-bottom:6px}
+.attrib-search-row input{flex:1 1 auto;width:auto!important;margin:0!important;height:32px!important}
+.attrib-search-btn{flex:0 0 auto!important;width:auto!important;height:32px!important;min-height:32px!important;padding:0 12px!important;border-radius:8px!important;font-size:var(--fs-small)!important}
+.attrib-status{min-height:15px;margin:0 2px 7px;color:var(--muted);font-size:var(--fs-small);line-height:1.4}
+.attrib-status.error{color:var(--danger-text)}
+.attrib-results{display:flex;flex-direction:column;gap:6px;max-height:min(186px,calc(100vh - 330px));overflow-y:auto;padding:2px}
+.attrib-row{width:100%!important;margin:0!important;min-height:50px!important;padding:7px 8px!important;text-align:left;cursor:pointer}
+.attrib-row:focus-visible{outline:2px solid var(--accent)!important;outline-offset:2px!important}
+.attrib-row.selected{border-color:var(--accent)!important;background:var(--soft)!important;box-shadow:0 0 0 1px var(--accent-line)!important;transform:none!important}
+.attrib-kind{margin-left:auto;flex:0 0 auto;padding:1px 7px;border-radius:999px;background:var(--soft);color:var(--accent);font-size:9px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;line-height:1.5}
+.attrib-open-btn{display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 26px!important;width:26px!important;height:26px!important;min-width:26px!important;padding:0!important;margin:0 0 0 4px!important;border:1px solid var(--line)!important;border-radius:7px!important;background:transparent!important;color:var(--muted)!important;box-shadow:none!important;cursor:pointer}
+.attrib-open-btn:hover{background:var(--hover)!important;border-color:var(--line-hover)!important;color:var(--text)!important}
+.attrib-open-btn .lucide{width:14px!important;height:14px!important}
+.attrib-context-menu{position:absolute!important;left:auto;right:auto!important;z-index:95;min-width:194px}
+.attrib-context-menu .menu-item{width:100%}
+.attrib-manual{margin-top:10px;padding-top:9px;border-top:1px solid var(--line)}
+.attrib-manual-label{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;color:var(--muted);font-size:var(--fs-small)}
+.attrib-links{white-space:nowrap}
+.attrib-link{padding:0!important;border:0!important;background:transparent!important;color:var(--accent)!important;font-size:var(--fs-small)!important;font-weight:600!important;cursor:pointer}
+.attrib-link:hover{color:var(--accent2)!important}
+.attrib-manual-row{display:flex;gap:6px;align-items:center}
+.attrib-manual-row input{flex:1 1 auto;width:auto!important;margin:0!important;height:32px!important}
+.attrib-lookup-btn{flex:0 0 auto!important;width:auto!important;height:32px!important;min-height:32px!important;padding:0 11px!important;border-radius:8px!important;font-size:var(--fs-small)!important}
+:root[data-theme="blueprint"] .attrib-row.selected{background:rgba(31,111,168,.10)!important;box-shadow:0 0 0 1px rgba(31,111,168,.45)!important}
+:root[data-theme="win95"] .audio-attrib-btn{border:0!important;border-radius:0!important;background:#C0C0C0!important;color:#000080!important;box-shadow:inset -1px -1px 0 #000,inset 1px 1px 0 #fff,inset -2px -2px 0 #808080,inset 2px 2px 0 #dfdfdf!important}
+:root[data-theme="win95"] .audio-attrib-btn:hover:not(:disabled){background:#D2D2D2!important;color:#000080!important}
+:root[data-theme="win95"] .attrib-row.selected,:root[data-theme="win95"] .attrib-row.selected:hover{background:#000080!important;color:#FFFFFF!important;border:0!important;box-shadow:inset -1px -1px 0 #000,inset 1px 1px 0 #fff,inset -2px -2px 0 #808080,inset 2px 2px 0 #dfdfdf!important}
+:root[data-theme="win95"] .attrib-row.selected .picker-copy strong,:root[data-theme="win95"] .attrib-row.selected .picker-copy small{color:#FFFFFF!important}
+:root[data-theme="win95"] .attrib-kind{border-radius:0!important;background:#FFFFFF!important;color:#000080!important}
+:root[data-theme="win95"] .attrib-open-btn,
+:root[data-theme="win95"] .attrib-row.selected .attrib-open-btn{width:26px!important;height:26px!important;border:0!important;border-radius:0!important;background:#C0C0C0!important;color:#000080!important;box-shadow:inset -1px -1px 0 #000,inset 1px 1px 0 #fff,inset -2px -2px 0 #808080,inset 2px 2px 0 #dfdfdf!important}
+:root[data-theme="win95"] .attrib-open-btn:hover{background:#D2D2D2!important;color:#000080!important}
+
 /* ---------- Load Credits chooser dialog ---------- */
 .load-credit-list{display:flex;flex-direction:column;gap:6px;max-height:min(286px,calc(100vh - 250px));overflow-y:auto;margin:10px 0 2px;padding:2px}
 .load-credit-count{color:var(--muted);font-size:var(--fs-small);font-weight:500;letter-spacing:0}
@@ -1064,3 +1110,691 @@ dialog::backdrop{background:var(--backdrop)!important}
 #textGroupView .view-actions::before{content:"";position:absolute;left:0;right:0;top:-14px;height:14px;background:linear-gradient(to top,var(--bg),transparent);pointer-events:none}
 body.credit-drag-active #workspace .document-actions,
 body.text-drag-active #textGroupView .view-actions{pointer-events:none!important}
+
+/* ---------- Settings dropdown menu + focused dialogs ---------- */
+.settings-menu{top:42px!important;right:9px!important;min-width:206px!important;z-index:70!important;padding:5px!important}
+.settings-menu .menu-item{height:32px!important;padding:0 9px!important;gap:9px!important;font-size:var(--fs-body)!important}
+#advancedBtn[aria-expanded="true"]{background:var(--hover)!important;border-color:var(--line)!important;color:var(--text)!important}
+#appearanceDialog,#updatesDialog{margin:84px auto auto!important}
+.advanced-modal-head #appearanceClose,.advanced-modal-head #updatesClose{flex:0 0 30px;width:30px;height:30px;margin:0;border-radius:7px;color:var(--sub)}
+.advanced-modal-head #appearanceClose:hover,.advanced-modal-head #updatesClose:hover{background:var(--hover);color:var(--text)}
+:root[data-theme="win95"] .settings-menu{top:38px!important;right:8px!important}
+:root[data-theme="win95"] #advancedBtn[aria-expanded="true"]{background:#D2D2D2!important;border:0!important;color:#000!important}
+:root[data-theme="win95"] .advanced-modal-head #appearanceClose,
+:root[data-theme="win95"] .advanced-modal-head #updatesClose{display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 24px!important;width:24px!important;height:22px!important;min-width:24px!important;min-height:22px!important;padding:0!important;border:0!important;background:#C0C0C0!important;color:#000!important;box-shadow:inset -1px -1px 0 #000,inset 1px 1px 0 #fff,inset -2px -2px 0 #808080,inset 2px 2px 0 #dfdfdf!important}
+:root[data-theme="win95"] .advanced-modal-head #appearanceClose:hover,
+:root[data-theme="win95"] .advanced-modal-head #updatesClose:hover{background:#D2D2D2!important;color:#000!important}
+:root[data-theme="win95"] .advanced-modal-head #appearanceClose .lucide,
+:root[data-theme="win95"] .advanced-modal-head #updatesClose .lucide{width:12px!important;height:12px!important;color:#000!important}
+
+
+/* ============================================================
+   Minecraft theme (data-theme="minecraft")
+   Dark dirt background, flat #8A8A8A grey panels/buttons, FOV #3B3B3B
+   darker insets, Minecraft Font (OFL), official icons, yellow-orange
+   wordmark. Fonts/icons/dirt under assets/minecraft/.
+   ============================================================ */
+/* ============================================================
+   Credit Screen Builder — Minecraft theme (v5 mockup)
+   Dark dirt background + darker grey panels (FOV-style charcoal),
+   classic medium-grey bevel buttons, black text fields with white borders,
+   icons sitting directly on panels, green primary action buttons.
+   ============================================================ */
+@font-face{font-family:'Minecraft';src:url('assets/minecraft/Minecraft.otf') format('opentype');font-weight:400;font-style:normal;font-display:swap}
+
+:root[data-theme="minecraft"]{
+  color-scheme:dark;
+  --font:'Minecraft','Courier New',monospace;
+  --font-pixel:'Minecraft','Courier New',monospace;
+  --fs-title:16px;--fs-body:13px;--fs-small:11px;--fs-micro:10px;
+  --bg:#3A2B1F;--elev:#8A8A8A;--surface:#8A8A8A;--surface-2:#7E7E7E;--hover:#9A9A9A;--inset:#3B3B3B;
+  --line:#C6C6C6;--line-strong:#0D0D0D;--line-hover:#FFFFFF;
+  --text:#FFFFFF;--sub:#F0F0F0;--muted:#D4D4D4;--header:#FFFFFF;--header-soft:#F0F0F0;
+  --accent:#5D9B38;--accent2:#6CB242;--soft:rgba(93,155,56,.22);--on-accent:#FFFFFF;--accent-line:rgba(143,224,90,.55);
+  --accent-bg:rgba(93,155,56,.16);--accent-ring:rgba(93,155,56,.8);--focus-ring:rgba(255,255,255,.22);
+  --danger:#A63A2F;--danger-bg:rgba(166,58,47,.22);--danger-line:#F05B4F;--danger-text:#FFE2DD;
+  --danger-hover-bg:rgba(166,58,47,.32);--danger-hover-line:#FF8A7D;--danger-hover-text:#FFFFFF;--danger-soft:rgba(166,58,47,.14);
+  --success:#2F9D62;--ok-line:rgba(110,224,139,.55);--ok-bg:rgba(110,224,139,.14);
+  --text-type:#C58BFF;--credit-type:#FFD24A;
+  --type-text:#C58BFF;--type-text-soft:rgba(197,139,255,.18);--type-text-line:rgba(197,139,255,.55);
+  --type-audio:#FFD24A;--type-audio-soft:rgba(255,210,74,.18);--type-audio-line:rgba(255,210,74,.55);
+  --type-image:#5DE4E0;--type-image-soft:rgba(93,228,224,.18);--type-image-line:rgba(93,228,224,.55);
+  --type-video:#FF7665;--type-video-soft:rgba(255,118,101,.18);--type-video-line:rgba(255,118,101,.55);
+  --type-written:#93DF5E;--type-written-soft:rgba(147,223,94,.18);--type-written-line:rgba(147,223,94,.55);
+  --type-neutral:#F2F2F2;--type-neutral-soft:rgba(242,242,242,.16);
+  --app-glow:#2f2319;--topbar-bg:transparent;--backdrop:rgba(0,0,0,.64);--selection:rgba(93,155,56,.4);
+  --wordmark-glow:rgba(0,0,0,0);
+  --toast-bg:#3B1D19;--toast-line:#F05B4F;--toast-text:#FFE3DD;
+  --muted-dot:#8A8A8A;--sep:#777777;
+  --flash-strong:rgba(255,255,255,.22);--flash-ring-strong:#FFFFFF;
+  --flash-soft:rgba(255,255,255,.12);--flash-ring-soft:rgba(255,255,255,.42);--flash-clear:rgba(255,255,255,0);
+  --shadow-menu:3px 3px 0 rgba(0,0,0,.55);--shadow-dialog:5px 5px 0 rgba(0,0,0,.5);
+  --shadow-toast:3px 3px 0 rgba(0,0,0,.45);--shadow-tooltip:3px 3px 0 rgba(0,0,0,.55);
+  --shadow-peek:5px 5px 0 rgba(0,0,0,.5);--shadow-follower:3px 3px 0 rgba(0,0,0,.45);
+  --radius:0px;--radius-sm:0px;
+}
+
+:root[data-theme="minecraft"] *,
+:root[data-theme="minecraft"] *::before,
+:root[data-theme="minecraft"] *::after{transition:none!important}
+
+:root[data-theme="minecraft"] .app,
+:root[data-theme="minecraft"] button,
+:root[data-theme="minecraft"] input,
+:root[data-theme="minecraft"] select,
+:root[data-theme="minecraft"] textarea{text-shadow:1px 1px 0 rgba(0,0,0,.78)}
+
+/* ---------- dark dirt background + topbar ---------- */
+:root[data-theme="minecraft"] body{background:#241a12!important}
+:root[data-theme="minecraft"] .app{
+  background-color:#3A2B1F!important;
+  background-image:linear-gradient(rgba(9,6,4,.58),rgba(9,6,4,.58)),url('assets/minecraft/dirt.png')!important;
+  background-size:auto,64px 64px!important;
+  background-repeat:no-repeat,repeat!important;
+  image-rendering:pixelated;
+}
+:root[data-theme="minecraft"] .topbar{
+  background:rgba(20,14,9,.58)!important;
+  border-bottom:2px solid #1A120C!important;
+  box-shadow:0 2px 0 rgba(0,0,0,.28)!important;
+}
+:root[data-theme="minecraft"] .topbar-wordmark img{width:304px!important;max-width:100%!important;height:auto!important;filter:none!important;image-rendering:auto!important}
+:root[data-theme="minecraft"] .splash-wordmark{filter:none!important;width:304px!important;height:auto!important;image-rendering:auto!important}
+:root[data-theme="minecraft"] #advancedBtn{color:#FFE8A8!important;border:2px solid transparent!important;border-radius:0!important}
+:root[data-theme="minecraft"] #advancedBtn:hover,
+:root[data-theme="minecraft"] #advancedBtn:focus-visible,
+:root[data-theme="minecraft"] #advancedBtn[aria-expanded="true"]{
+  background:rgba(0,0,0,.34)!important;border-color:#150e08!important;color:#FFD65C!important;
+  box-shadow:inset 1px 1px 0 rgba(255,255,255,.10)!important;
+}
+:root[data-theme="minecraft"] #advancedBtn.has-update::after{background:#FFE01F;box-shadow:0 0 0 1px #1A0F08,0 0 0 2px #FFE01F}
+
+/* ---------- splash ---------- */
+:root[data-theme="minecraft"] #splash{
+  background:transparent!important;background-image:none!important;padding-bottom:46px!important;
+  image-rendering:auto;
+}
+:root[data-theme="minecraft"] #splash::after{display:none!important;content:none!important}
+:root[data-theme="minecraft"] #splash .splash-brand{
+  background:transparent!important;border:0!important;padding:0!important;max-width:342px!important;box-shadow:none!important;
+}
+:root[data-theme="minecraft"] #splash .splash-brand p{color:#F6F0DC!important;font-size:14px!important;line-height:1.5!important;text-shadow:1px 1px 0 #140d08,2px 2px 0 rgba(0,0,0,.4)!important}
+:root[data-theme="minecraft"] #splash .splash-version{color:#F6F0DC!important;bottom:16px!important;text-shadow:1px 1px 0 #140d08,2px 2px 0 rgba(0,0,0,.55);letter-spacing:.06em;font-family:var(--font-pixel)!important;font-size:9px!important}
+
+/* ---------- darker grey header plates ---------- */
+:root[data-theme="minecraft"] #docToolbar{
+  background-color:#8A8A8A!important;border:2px solid #0D0D0D!important;border-radius:0!important;image-rendering:pixelated;
+  margin:8px 0 8px!important;padding:0 7px 0 8px!important;
+  box-shadow:inset 2px 2px 0 #D6D6D6,inset -2px -2px 0 #4A4A4A,3px 3px 0 rgba(0,0,0,.45)!important;
+}
+:root[data-theme="minecraft"] #editor>.editor-identity-row,
+:root[data-theme="minecraft"] #textGroupView>.editor-identity-row{
+  height:52px!important;background-color:#8A8A8A!important;border:2px solid #0D0D0D!important;border-radius:0!important;image-rendering:pixelated;
+  padding:0 6px!important;margin-bottom:8px!important;
+  box-shadow:inset 2px 2px 0 #D6D6D6,inset -2px -2px 0 #4A4A4A,3px 3px 0 rgba(0,0,0,.45)!important;
+}
+:root[data-theme="minecraft"] #docToolbar .doc-menu-btn{color:#F2F2F2!important;border-radius:0!important}
+:root[data-theme="minecraft"] #docToolbar .doc-menu-btn:hover,
+:root[data-theme="minecraft"] #docToolbar .doc-menu-btn[aria-expanded="true"]{background:#6F6F6F!important;color:#FFFFFF!important}
+
+/* ---------- typography ---------- */
+:root[data-theme="minecraft"] h2,
+:root[data-theme="minecraft"] h3,
+:root[data-theme="minecraft"] .kicker,
+:root[data-theme="minecraft"] .advanced-label,
+:root[data-theme="minecraft"] .theme-row-label,
+:root[data-theme="minecraft"] .add-dialog-title,
+:root[data-theme="minecraft"] .editor-identity-row .edit-title h2{
+  font-family:var(--font-pixel)!important;
+  font-weight:400!important;
+  letter-spacing:0!important;
+  text-shadow:1px 1px 0 rgba(0,0,0,.7);
+}
+:root[data-theme="minecraft"] h2,
+:root[data-theme="minecraft"] #docTitle,
+:root[data-theme="minecraft"] .modal-head h2,
+:root[data-theme="minecraft"] .advanced-modal-head h2,
+:root[data-theme="minecraft"] .modal h2,
+:root[data-theme="minecraft"] #settingsTitle,
+:root[data-theme="minecraft"] .editor-identity-row .edit-title h2{color:#FFFFFF!important}
+:root[data-theme="minecraft"] .kicker{color:var(--type-neutral)!important;text-shadow:1px 1px 0 #111111}
+:root[data-theme="minecraft"] .kicker.type-text{color:var(--type-text)!important}
+:root[data-theme="minecraft"] .kicker.type-audio{color:var(--type-audio)!important}
+:root[data-theme="minecraft"] .kicker.type-image{color:var(--type-image)!important}
+:root[data-theme="minecraft"] .kicker.type-video{color:var(--type-video)!important}
+:root[data-theme="minecraft"] .kicker.type-written{color:var(--type-written)!important}
+:root[data-theme="minecraft"] .doc-meta,.theme-help,.font-help,.software-version-row span,.update-status span,.attribution-status{font-family:var(--font)!important}
+
+/* ---------- buttons ---------- */
+:root[data-theme="minecraft"] button,
+:root[data-theme="minecraft"] .wide,
+:root[data-theme="minecraft"] #splash .splash-actions .wide,
+:root[data-theme="minecraft"] #workspace .document-actions .primary,
+:root[data-theme="minecraft"] #editor .view-actions>#editorDoneBtn,
+:root[data-theme="minecraft"] #textGroupView .view-actions>#textGroupDone{border-radius:0!important}
+:root[data-theme="minecraft"] button:not(.icon-button):not(.block-type):not(.block-action):not(.text-item-action):not(.text-item-chevron):not(.block-main):not(.menu-item):not(.doc-menu-btn):not(.audio-mode-toggle):not(.flat-back):not(.insert-add):not(.picker):not(.attrib-open-btn):not(.attrib-link),
+:root[data-theme="minecraft"] .menu-item,
+:root[data-theme="minecraft"] .advanced-label{
+  font-family:var(--font-pixel)!important;
+  letter-spacing:0!important;
+}
+:root[data-theme="minecraft"] .primary,
+:root[data-theme="minecraft"] .secondary,
+:root[data-theme="minecraft"] .danger,
+:root[data-theme="minecraft"] .compact,
+:root[data-theme="minecraft"] .modal-actions button,
+:root[data-theme="minecraft"] .update-install,
+:root[data-theme="minecraft"] .update-notes,
+:root[data-theme="minecraft"] .software-action{
+  border-radius:0!important;
+  font-family:var(--font-pixel)!important;
+  font-weight:400!important;
+  letter-spacing:0!important;
+  text-shadow:1px 1px 0 rgba(47,47,47,.9);
+  transition:none!important;
+}
+:root[data-theme="minecraft"] .primary,
+:root[data-theme="minecraft"] .update-install{
+  background:#5D9B38!important;
+  border:2px solid #101B0A!important;
+  color:#FFFFFF!important;
+  text-shadow:1px 1px 0 #2B4D18!important;
+  box-shadow:inset 2px 2px 0 #8FE05A,inset -2px -2px 0 #3C6B20,0 2px 0 rgba(0,0,0,.45)!important;
+}
+:root[data-theme="minecraft"] .primary:hover:not(:disabled),
+:root[data-theme="minecraft"] .update-install:hover:not(:disabled),:root[data-theme="minecraft"] .update-install:focus-visible{
+  background:#6CB242!important;border-color:#101B0A!important;color:#FFFFFF!important;
+  box-shadow:inset 2px 2px 0 #A5E871,inset -2px -2px 0 #407524,0 2px 0 rgba(0,0,0,.45)!important;
+}
+:root[data-theme="minecraft"] .secondary,
+:root[data-theme="minecraft"] .compact,
+:root[data-theme="minecraft"] .update-notes,
+:root[data-theme="minecraft"] .software-action:not(.update-install){
+  background-color:#8A8A8A!important;
+  border:2px solid #0D0D0D!important;image-rendering:pixelated;
+  color:#FFFFFF!important;
+  box-shadow:inset 2px 2px 0 #E0E0E0,inset -2px -2px 0 #454545,0 2px 0 rgba(0,0,0,.45)!important;
+}
+:root[data-theme="minecraft"] .secondary:hover:not(:disabled),
+:root[data-theme="minecraft"] .compact:hover:not(:disabled),
+:root[data-theme="minecraft"] .update-notes:hover:not(:disabled){
+  background-color:#9A9A9A!important;border-color:#0D0D0D!important;color:#FFFFFF!important;
+  box-shadow:inset 2px 2px 0 #F0F0F0,inset -2px -2px 0 #565656,0 2px 0 rgba(0,0,0,.45)!important;
+}
+:root[data-theme="minecraft"] .danger{background:#A63A2F!important;border:2px solid #2A0B08!important;color:#FFFFFF!important;text-shadow:1px 1px 0 #4E1610!important;box-shadow:inset 2px 2px 0 #DB7468,inset -2px -2px 0 #6A221B,0 2px 0 rgba(0,0,0,.45)!important}
+:root[data-theme="minecraft"] .danger:hover:not(:disabled){background:#C0483C!important;border-color:#2A0B08!important}
+:root[data-theme="minecraft"] .primary:active:not(:disabled),
+:root[data-theme="minecraft"] .secondary:active:not(:disabled),
+:root[data-theme="minecraft"] .danger:active:not(:disabled),
+:root[data-theme="minecraft"] .update-install:active:not(:disabled){
+  transform:translateY(2px)!important;
+  box-shadow:inset 2px 2px 0 rgba(0,0,0,.4),inset -2px -2px 0 rgba(255,255,255,.16),0 0 0 rgba(0,0,0,0)!important;
+}
+:root[data-theme="minecraft"] button:disabled{opacity:.55!important}
+
+/* ---------- text fields: black fill + white border (reference) ---------- */
+:root[data-theme="minecraft"] input:not([type="checkbox"]):not([type="radio"]),
+:root[data-theme="minecraft"] select,
+:root[data-theme="minecraft"] textarea,
+:root[data-theme="minecraft"] .weight-select{
+  background:#000000!important;
+  border:2px solid #FFFFFF!important;
+  border-radius:0!important;
+  color:#FFFFFF!important;
+  box-shadow:none!important;
+  font-family:var(--font)!important;
+  font-size:13px!important;
+}
+:root[data-theme="minecraft"] input::placeholder,
+:root[data-theme="minecraft"] textarea::placeholder{color:#9A9A9A!important}
+:root[data-theme="minecraft"] input:focus,
+:root[data-theme="minecraft"] select:focus,
+:root[data-theme="minecraft"] textarea:focus{
+  border-color:#FFFFFF!important;
+  box-shadow:0 0 0 2px rgba(255,255,255,.28)!important;
+}
+:root[data-theme="minecraft"] select{
+  appearance:none!important;-webkit-appearance:none!important;
+  padding-right:28px!important;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' shape-rendering='crispEdges'%3E%3Cpath d='M1 2h10v2H1zM2 4h8v2H2zM4 6h4v2H4zM5 8h2v2H5z' fill='%23FFFFFF'/%3E%3C/svg%3E")!important;
+  background-repeat:no-repeat!important;background-position:right 8px center!important;background-size:12px 12px!important;
+}
+:root[data-theme="minecraft"] .token-input{background:transparent!important;border:0!important;box-shadow:none!important;padding-left:0!important;padding-right:0!important;color:#FFFFFF!important}
+:root[data-theme="minecraft"] .token-field{
+  background:#000000!important;border:2px solid #FFFFFF!important;border-radius:0!important;
+  color:#FFFFFF!important;box-shadow:none!important;transition:none!important;
+}
+:root[data-theme="minecraft"] .token-title,
+:root[data-theme="minecraft"] .token-creator,
+:root[data-theme="minecraft"] .token-source,
+:root[data-theme="minecraft"] .token-license,
+:root[data-theme="minecraft"] .link-token,
+:root[data-theme="minecraft"] #editor .token-field,
+:root[data-theme="minecraft"] #audioFields .token-title,
+:root[data-theme="minecraft"] #audioFields .token-creator,
+:root[data-theme="minecraft"] #audioFields .token-source,
+:root[data-theme="minecraft"] #audioFields .token-license,
+:root[data-theme="minecraft"] #audioFields .link-token{
+  background:#000000!important;
+  border:2px solid #FFFFFF!important;
+  filter:none!important;
+  box-shadow:none!important;
+  transition:none!important;
+}
+:root[data-theme="minecraft"] .token-field:focus-within{border-color:#FFFFFF!important;box-shadow:0 0 0 2px rgba(255,255,255,.28)!important}
+:root[data-theme="minecraft"] input.token-input,
+:root[data-theme="minecraft"] .token-field input.token-input,
+:root[data-theme="minecraft"] .token-field input.token-input:focus{
+  background:transparent!important;border:0!important;box-shadow:none!important;outline:none!important;
+  padding:0!important;margin:0!important;color:#FFFFFF!important;height:27px!important;
+}
+:root[data-theme="minecraft"] .token-input::placeholder{color:#9A9A9A!important}
+:root[data-theme="minecraft"] .link-token .token-input{color:#FFFFFF!important}
+:root[data-theme="minecraft"] .link-token .token-input::placeholder{color:#B0B0B0!important}
+:root[data-theme="minecraft"] .token-link-icon{color:#D0D0D0!important}
+
+/* ---------- cards: darker grey panels over dirt ---------- */
+:root[data-theme="minecraft"] #blockList>.block,
+:root[data-theme="minecraft"] #textGroupView .text-item,
+:root[data-theme="minecraft"] .credit-editor-card,
+:root[data-theme="minecraft"] #textGroupView .text-item-body{
+  background-color:#8A8A8A!important;
+  border:2px solid #0D0D0D!important;border-radius:0!important;image-rendering:pixelated;
+  box-shadow:inset 2px 2px 0 #D6D6D6,inset -2px -2px 0 #4A4A4A,3px 3px 0 rgba(0,0,0,.42)!important;
+}
+:root[data-theme="minecraft"] #blockList>.block:hover,
+:root[data-theme="minecraft"] #textGroupView .text-item-head:hover{background-color:#989898!important}
+:root[data-theme="minecraft"] .credit-editor-card{background-color:#8A8A8A!important;image-rendering:pixelated}
+:root[data-theme="minecraft"] .block-main:hover{background:transparent!important}
+:root[data-theme="minecraft"] .block-title{color:#FFFFFF!important}
+:root[data-theme="minecraft"] .block-sub{color:#F0F0F0!important}
+:root[data-theme="minecraft"] #blockList>.block.muted{opacity:.55}
+:root[data-theme="minecraft"] .block-action,
+:root[data-theme="minecraft"] .text-item-action{color:#F0F0F0!important}
+:root[data-theme="minecraft"] .block-action:hover,
+:root[data-theme="minecraft"] .text-item-action:hover{background:#6F6F6F!important;color:#FFFFFF!important}
+:root[data-theme="minecraft"] .grip{color:#8A8A8A!important}
+
+/* composer tray + editor labels */
+:root[data-theme="minecraft"] .token-composer,
+:root[data-theme="minecraft"] #editor .token-composer{
+  background:#3B3B3B!important;border:2px solid #0D0D0D!important;border-radius:0!important;
+  box-shadow:inset 2px 2px 0 #1E1E1E,inset -2px -2px 0 #5E5E5E!important;
+  padding:10px!important;
+}
+:root[data-theme="minecraft"] .token-grammar{color:#F2F2F2!important;text-shadow:1px 1px 0 #000000!important}
+:root[data-theme="minecraft"] .add-optional{
+  border:2px solid #0D0D0D!important;border-radius:0!important;background-color:#8A8A8A!important;color:#FFFFFF!important;
+  font-family:var(--font-pixel)!important;font-size:10px!important;text-shadow:1px 1px 0 rgba(47,47,47,.9);
+  box-shadow:inset 2px 2px 0 #E0E0E0,inset -2px -2px 0 #454545,0 2px 0 rgba(0,0,0,.4)!important;
+}
+:root[data-theme="minecraft"] .add-optional:hover{background-color:#9A9A9A!important;color:#FFFFFF!important}
+:root[data-theme="minecraft"] .token-composer label,
+:root[data-theme="minecraft"] .editor-section label{color:#EDEDED!important}
+:root[data-theme="minecraft"] .form-help,.font-help{color:#E8E8E8!important}
+
+/* ---------- official icons directly on panels (no inset boxes) ---------- */
+:root[data-theme="minecraft"] .block-type,
+:root[data-theme="minecraft"] #blockList .block-type,
+:root[data-theme="minecraft"] .editor-type-icon,
+:root[data-theme="minecraft"] #editor .editor-type-icon,
+:root[data-theme="minecraft"] #textGroupView .text-group-identity-tile,
+:root[data-theme="minecraft"] #textGroupView .text-item-icon,
+:root[data-theme="minecraft"] .picker-icon,
+:root[data-theme="minecraft"] #addDialog .picker-icon,
+:root[data-theme="minecraft"] #addDialog .picker[data-category] .picker-icon,
+:root[data-theme="minecraft"] #addDialog .picker-symbol,
+:root[data-theme="minecraft"] #docToolbar .composition-card-icon{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  flex:0 0 36px!important;width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important;
+  padding:0!important;border:0!important;border-radius:0!important;
+  background:transparent!important;background-image:var(--mc-icon,none)!important;background-repeat:no-repeat!important;
+  background-position:center!important;background-size:32px 32px!important;
+  box-shadow:none!important;
+  image-rendering:pixelated!important;
+}
+:root[data-theme="minecraft"] .block-type>.lucide,
+:root[data-theme="minecraft"] .editor-type-icon>.lucide,
+:root[data-theme="minecraft"] #editor .editor-type-icon>.lucide,
+:root[data-theme="minecraft"] #textGroupView .text-group-identity-tile>.lucide,
+:root[data-theme="minecraft"] #docToolbar .composition-card-icon>.lucide,
+:root[data-theme="minecraft"] .picker-icon>.lucide,
+:root[data-theme="minecraft"] #addDialog .picker-icon>.lucide,
+:root[data-theme="minecraft"] #textGroupView .text-item-icon>.lucide{display:none!important}
+:root[data-theme="minecraft"] .block-type:hover{filter:brightness(1.08)!important}
+:root[data-theme="minecraft"] #textGroupView .text-item-icon{flex-basis:32px!important;width:32px!important;height:32px!important;min-width:32px!important;min-height:32px!important;background-size:26px 26px!important}
+/* Text Group — Oak Sign */
+:root[data-theme="minecraft"] .block-type.type-text,
+:root[data-theme="minecraft"] .editor-type-icon.type-text,
+:root[data-theme="minecraft"] .picker-icon[data-picker-icon="textGroup"],
+:root[data-theme="minecraft"] #addDialog .picker[data-category="textGroup"] .picker-icon,
+:root[data-theme="minecraft"] #addDialog .picker-icon[data-picker-icon="textGroup"],
+:root[data-theme="minecraft"] #textGroupView .text-group-identity-tile,
+:root[data-theme="minecraft"] #textGroupView .text-item-icon{--mc-icon:url('assets/minecraft/text.png')}
+/* Audio Credit — Music Disc 13 */
+:root[data-theme="minecraft"] .block-type.type-audio,
+:root[data-theme="minecraft"] .editor-type-icon.type-audio,
+:root[data-theme="minecraft"] .picker-icon[data-picker-icon="audio"],
+:root[data-theme="minecraft"] #addDialog .picker[data-category="audio"] .picker-icon,
+:root[data-theme="minecraft"] #addDialog .picker-icon[data-picker-icon="audio"],
+:root[data-theme="minecraft"] #addDialog .picker-icon.type-audio{--mc-icon:url('assets/minecraft/audio.png')}
+/* Image Credit — Painting */
+:root[data-theme="minecraft"] .block-type.type-image,
+:root[data-theme="minecraft"] .editor-type-icon.type-image,
+:root[data-theme="minecraft"] .picker-icon.type-image,
+:root[data-theme="minecraft"] #addDialog .picker[data-category="image"] .picker-icon,
+:root[data-theme="minecraft"] #addDialog .picker-icon.type-image{--mc-icon:url('assets/minecraft/image.png')}
+/* Video Credit — Camera */
+:root[data-theme="minecraft"] .block-type.type-video,
+:root[data-theme="minecraft"] .editor-type-icon.type-video,
+:root[data-theme="minecraft"] .picker-icon.type-video,
+:root[data-theme="minecraft"] #addDialog .picker[data-category="video"] .picker-icon,
+:root[data-theme="minecraft"] #addDialog .picker-icon.type-video{--mc-icon:url('assets/minecraft/video.png')}
+/* Written Work — Book and Quill */
+:root[data-theme="minecraft"] .block-type.type-written,
+:root[data-theme="minecraft"] .editor-type-icon.type-written,
+:root[data-theme="minecraft"] .picker-icon.type-written,
+:root[data-theme="minecraft"] #addDialog .picker[data-category="written"] .picker-icon,
+:root[data-theme="minecraft"] #addDialog .picker-icon.type-written{--mc-icon:url('assets/minecraft/written.png')}
+/* Composition — Crafting Table */
+:root[data-theme="minecraft"] #docToolbar .composition-card-icon{--mc-icon:url('assets/minecraft/comp.png')}
+
+/* ---------- menus ---------- */
+:root[data-theme="minecraft"] .menu,
+:root[data-theme="minecraft"] .attrib-context-menu{
+  background-color:#8A8A8A!important;border:2px solid #0D0D0D!important;border-radius:0!important;image-rendering:pixelated;
+  box-shadow:inset 2px 2px 0 #D6D6D6,inset -2px -2px 0 #4A4A4A,3px 3px 0 rgba(0,0,0,.55)!important;
+}
+:root[data-theme="minecraft"] .menu-item{
+  border-radius:0!important;color:#F2F2F2!important;font-size:11px!important;height:32px!important;
+  text-shadow:1px 1px 0 rgba(0,0,0,.7)!important;
+}
+:root[data-theme="minecraft"] .menu-item .lucide{color:#FFD65C!important}
+:root[data-theme="minecraft"] .menu-item:hover,
+:root[data-theme="minecraft"] .menu-item:focus-visible{background:#4E8A2E!important;color:#FFFFFF!important;text-shadow:1px 1px 0 #2F5A1B!important}
+:root[data-theme="minecraft"] .menu-item:hover .lucide,
+:root[data-theme="minecraft"] .menu-item:focus-visible .lucide{color:#FFFFFF!important}
+:root[data-theme="minecraft"] .menu-item.accent{color:#FFD65C!important}
+:root[data-theme="minecraft"] .menu-sep{height:2px!important;background:#0D0D0D!important;box-shadow:0 1px 0 #555555!important}
+
+/* ---------- dialogs ---------- */
+:root[data-theme="minecraft"] dialog{
+  background-color:#8A8A8A!important;border:2px solid #0D0D0D!important;border-radius:0!important;image-rendering:pixelated;
+  box-shadow:inset 2px 2px 0 #D6D6D6,inset -2px -2px 0 #4A4A4A,5px 5px 0 rgba(0,0,0,.5)!important;
+}
+:root[data-theme="minecraft"] .modal{background:transparent!important}
+:root[data-theme="minecraft"] .modal-head>.icon-button,
+:root[data-theme="minecraft"] .advanced-modal-head .icon-button{
+  flex:0 0 28px!important;width:28px!important;height:28px!important;min-width:28px!important;border-radius:0!important;
+  background-color:#8A8A8A!important;border:2px solid #0D0D0D!important;color:#FFFFFF!important;image-rendering:pixelated;
+  box-shadow:inset 2px 2px 0 #E0E0E0,inset -2px -2px 0 #454545,0 1px 0 rgba(0,0,0,.35)!important;
+}
+:root[data-theme="minecraft"] .modal-head>.icon-button:hover,
+:root[data-theme="minecraft"] .advanced-modal-head .icon-button:hover{background-color:#9A9A9A!important;color:#FFFFFF!important}
+:root[data-theme="minecraft"] .advanced-modal-head .icon-button .lucide{width:12px!important;height:12px!important;color:#FFFFFF!important}
+:root[data-theme="minecraft"] .modal-actions button{height:32px!important;min-width:82px!important}
+:root[data-theme="minecraft"] .theme-row{margin-bottom:8px!important}
+:root[data-theme="minecraft"] .theme-row-label,
+:root[data-theme="minecraft"] .advanced-label{color:#F2F2F2!important}
+:root[data-theme="minecraft"] .theme-help,
+:root[data-theme="minecraft"] .modal p{color:#F0F0F0!important;font-size:11px!important;line-height:1.45!important}
+:root[data-theme="minecraft"] .theme-select{height:32px!important}
+:root[data-theme="minecraft"] .software-panel{gap:8px!important}
+:root[data-theme="minecraft"] .software-version-row{
+  background:#2B2B2B!important;border:2px solid #0D0D0D!important;border-radius:0!important;padding:6px 8px!important;
+  box-shadow:inset 2px 2px 0 #151515,inset -2px -2px 0 #555555!important;
+}
+:root[data-theme="minecraft"] .software-version-row span{color:#EDEDED!important;text-transform:uppercase;font-size:10px!important;letter-spacing:.06em}
+:root[data-theme="minecraft"] .software-version-row strong{font-family:var(--font-pixel)!important;color:#FFFFFF!important;font-size:11px!important;text-shadow:1px 1px 0 #111}
+:root[data-theme="minecraft"] .update-status{
+  background:#3B3B3B!important;border:2px solid #0D0D0D!important;border-radius:0!important;
+  box-shadow:inset 2px 2px 0 #1E1E1E,inset -2px -2px 0 #5E5E5E!important;
+}
+:root[data-theme="minecraft"] .update-status.current{border-color:#2F9D62!important}
+:root[data-theme="minecraft"] .update-status.available{border-color:#FFD24A!important}
+:root[data-theme="minecraft"] .update-status.error{border-color:#F05B4F!important}
+:root[data-theme="minecraft"] .update-status strong{font-family:var(--font-pixel)!important;font-size:11px!important;color:#FFFFFF!important;text-shadow:1px 1px 0 #111}
+:root[data-theme="minecraft"] .update-status.current strong{color:#D8FFD0!important}
+:root[data-theme="minecraft"] .update-status.available strong{color:#FFE45C!important}
+:root[data-theme="minecraft"] .update-status.error strong{color:#FFD6CF!important}
+:root[data-theme="minecraft"] .update-status span{color:#EDEDED!important}
+:root[data-theme="minecraft"] .update-actions{margin-top:8px!important}
+:root[data-theme="minecraft"] .modal-actions{margin-top:14px!important}
+
+/* ---------- add / picker dialog ---------- */
+:root[data-theme="minecraft"] #addDialog .picker,
+:root[data-theme="minecraft"] .picker{
+  border-radius:0!important;background-color:#8A8A8A!important;border:2px solid #0D0D0D!important;image-rendering:pixelated;
+  box-shadow:inset 2px 2px 0 #D6D6D6,inset -2px -2px 0 #4A4A4A,2px 2px 0 rgba(0,0,0,.32)!important;
+  margin-bottom:4px!important;
+}
+:root[data-theme="minecraft"] #addDialog .picker:hover,
+:root[data-theme="minecraft"] .picker:hover{background-color:#9A9A9A!important}
+:root[data-theme="minecraft"] .picker-heading{color:#E8E8E8!important;font-family:var(--font-pixel)!important;font-size:10px!important;letter-spacing:.03em!important;text-shadow:1px 1px 0 #111}
+:root[data-theme="minecraft"] .picker-name{font-family:var(--font)!important;color:#FFFFFF!important;text-shadow:1px 1px 0 rgba(47,47,47,.75)}
+:root[data-theme="minecraft"] .picker small,
+:root[data-theme="minecraft"] .picker-desc{color:#F0F0F0!important}
+:root[data-theme="minecraft"] .picker .lucide{color:#E0E0E0!important}
+
+/* ---------- editor chrome ---------- */
+:root[data-theme="minecraft"] .audio-mode-toggle,
+:root[data-theme="minecraft"] #editor .editor-action-dock>.audio-mode-toggle,
+:root[data-theme="minecraft"] #textGroupView .edit-title>.editor-head-action,
+:root[data-theme="minecraft"] #editor .editor-identity-row>.flat-back,
+:root[data-theme="minecraft"] #textGroupView .editor-identity-row>.flat-back{
+  background-color:#8A8A8A!important;border:2px solid #0D0D0D!important;border-radius:0!important;color:#FFFFFF!important;image-rendering:pixelated;
+  box-shadow:inset 2px 2px 0 #E0E0E0,inset -2px -2px 0 #454545,0 2px 0 rgba(0,0,0,.4)!important;
+}
+:root[data-theme="minecraft"] .audio-mode-toggle:hover,
+:root[data-theme="minecraft"] #editor .editor-action-dock>.audio-mode-toggle:hover{background-color:#9A9A9A!important;color:#FFFFFF!important}
+:root[data-theme="minecraft"] #editor .editor-identity-row>.flat-back:hover,
+:root[data-theme="minecraft"] #textGroupView .editor-identity-row>.flat-back:hover{background-color:#9A9A9A!important;color:#FFFFFF!important}
+:root[data-theme="minecraft"] .audio-mode-toggle.mode-active{background:#5D9B38!important;color:#FFFFFF!important}
+
+/* Done / Update action bars sit directly on the dirt (no grey strip) */
+:root[data-theme="minecraft"] #workspace .document-actions,
+:root[data-theme="minecraft"] #editor .view-actions,
+:root[data-theme="minecraft"] #textGroupView .view-actions{
+  background:transparent!important;border:0!important;box-shadow:none!important;
+}
+:root[data-theme="minecraft"] #workspace .document-actions::before,
+:root[data-theme="minecraft"] #editor .view-actions::before,
+:root[data-theme="minecraft"] #textGroupView .view-actions::before{display:none!important;content:none!important}
+
+/* add / insert buttons */
+:root[data-theme="minecraft"] .insert-add,
+:root[data-theme="minecraft"] .insert-add.final-add,
+:root[data-theme="minecraft"] .final-add{
+  border-radius:0!important;border:2px solid #0D0D0D!important;background-color:#8A8A8A!important;color:#FFFFFF!important;image-rendering:pixelated;
+  box-shadow:inset 2px 2px 0 #E0E0E0,inset -2px -2px 0 #454545,0 2px 0 rgba(0,0,0,.4)!important;
+}
+:root[data-theme="minecraft"] .insert-add:hover,
+:root[data-theme="minecraft"] .insert-add.final-add:hover,
+:root[data-theme="minecraft"] .final-add:hover{background-color:#9A9A9A!important;color:#FFFFFF!important}
+:root[data-theme="minecraft"] .insert-add .lucide,
+:root[data-theme="minecraft"] .final-add .lucide{width:16px!important;height:16px!important}
+
+/* attribution / misc */
+:root[data-theme="minecraft"] .audio-attrib-btn,
+:root[data-theme="minecraft"] .attrib-open-btn,
+:root[data-theme="minecraft"] .attrib-source-select{
+  border-radius:0!important;border:2px solid #0D0D0D!important;background-color:#8A8A8A!important;color:#FFFFFF!important;image-rendering:pixelated;
+  box-shadow:inset 2px 2px 0 #E0E0E0,inset -2px -2px 0 #454545,0 1px 0 rgba(0,0,0,.35)!important;
+}
+:root[data-theme="minecraft"] .audio-attrib-btn:hover,
+:root[data-theme="minecraft"] .attrib-open-btn:hover{background-color:#9A9A9A!important;color:#FFFFFF!important}
+:root[data-theme="minecraft"] .attrib-row{border-radius:0!important}
+:root[data-theme="minecraft"] .attrib-row.selected{border-color:#5D9B38!important;background:rgba(93,155,56,.22)!important}
+:root[data-theme="minecraft"] .error-toast,
+:root[data-theme="minecraft"] .toast{border-radius:0!important;border:2px solid #F05B4F!important;background:#3B1D19!important;color:#FFE3DD!important;box-shadow:3px 3px 0 rgba(0,0,0,.45)!important}
+:root[data-theme="minecraft"] .csb-tooltip,
+:root[data-theme="minecraft"] #csbTooltip{border-radius:0!important;background:#000000!important;color:#FFFFFF!important;border:2px solid #FFFFFF!important;box-shadow:3px 3px 0 rgba(0,0,0,.45)!important}
+:root[data-theme="minecraft"] .drag-follower,
+:root[data-theme="minecraft"] .drag-follower-text{background:#3F3F3F!important;border:2px solid #0D0D0D!important;box-shadow:3px 3px 0 rgba(0,0,0,.4)!important}
+
+
+/* ---------- v10: semantic field text colors (theme accents, Minecraft color-code style) ---------- */
+/* Title / description / text source -> type-video accent (coral) */
+:root[data-theme="minecraft"] .token-field.token-title .token-input,
+:root[data-theme="minecraft"] .token-field.token-title.link-token .token-input,
+:root[data-theme="minecraft"] #audioFields #audioFormTitle,
+:root[data-theme="minecraft"] #audioFields #audioFormTitleLink,
+:root[data-theme="minecraft"] #videoFields #videoFormTitle,
+:root[data-theme="minecraft"] #videoFields #videoFormTitleLink,
+:root[data-theme="minecraft"] #imageFields #imageFormDescription,
+:root[data-theme="minecraft"] #writtenFields [data-written-key="textSource"],
+:root[data-theme="minecraft"] #writtenFields [data-written-key="textSourceUrl"]{color:var(--type-video)!important}
+/* Creator / author / rights holder -> type-text accent (light purple) */
+:root[data-theme="minecraft"] .token-field.token-creator .token-input,
+:root[data-theme="minecraft"] .token-field.token-creator.link-token .token-input,
+:root[data-theme="minecraft"] #audioFields #audioFormCreator,
+:root[data-theme="minecraft"] #audioFields #audioFormCreatorLink,
+:root[data-theme="minecraft"] #videoFields #videoFormCreator,
+:root[data-theme="minecraft"] #videoFields #videoFormCreatorLink,
+:root[data-theme="minecraft"] #imageFields #imageFormRights,
+:root[data-theme="minecraft"] #writtenFields [data-written-key="author"],
+:root[data-theme="minecraft"] #writtenFields [data-written-key="authorUrl"],
+:root[data-theme="minecraft"] #writtenFields [data-written-key="rightsHolder"]{color:var(--type-text)!important}
+/* Source / publisher / year -> type-image accent (aqua) */
+:root[data-theme="minecraft"] .token-field.token-source .token-input,
+:root[data-theme="minecraft"] .token-field.token-source.link-token .token-input,
+:root[data-theme="minecraft"] #audioFields #audioFormSource,
+:root[data-theme="minecraft"] #videoFields #videoFormSource,
+:root[data-theme="minecraft"] #writtenFields [data-written-key="publisher"],
+:root[data-theme="minecraft"] #writtenFields [data-written-key="year"]{color:var(--type-image)!important}
+/* License -> type-written accent (green) */
+:root[data-theme="minecraft"] .token-field.token-license .token-input,
+:root[data-theme="minecraft"] .token-field.token-license.link-token .token-input,
+:root[data-theme="minecraft"] #audioFields #audioFormLicense,
+:root[data-theme="minecraft"] #audioFields #audioFormLicenseLink,
+:root[data-theme="minecraft"] #videoFields #videoFormLicense,
+:root[data-theme="minecraft"] #videoFields #videoFormLicenseLink,
+:root[data-theme="minecraft"] #writtenFields [data-written-key="license"],
+:root[data-theme="minecraft"] #writtenFields [data-written-key="licenseUrl"]{color:var(--type-written)!important}
+/* quote marks take the title colour; placeholders and usage/modifications fields stay neutral */
+:root[data-theme="minecraft"] .token-field.token-title.quoted::before,
+:root[data-theme="minecraft"] .token-field.token-title.quoted::after{color:var(--type-video)!important}
+
+
+
+/* ---------- Minecraft readability fixes (0.16.0) ---------- */
+/* Normal weight everywhere: the Minecraft font is a single regular face and synthetic bold makes titles look heavy/bright. */
+:root[data-theme="minecraft"] .app strong,
+:root[data-theme="minecraft"] .app b,
+:root[data-theme="minecraft"] #splash .splash-actions .wide,
+:root[data-theme="minecraft"] #splash .splash-actions .secondary,
+:root[data-theme="minecraft"] #docTitle,
+:root[data-theme="minecraft"] #docToolbar .doc-meta .composition-status,
+:root[data-theme="minecraft"] .block-title,
+:root[data-theme="minecraft"] #workspace .document-actions .primary,
+:root[data-theme="minecraft"] #editor .edit-title .kicker,
+:root[data-theme="minecraft"] #textGroupView .edit-title .kicker,
+:root[data-theme="minecraft"] #editor .edit-title h2,
+:root[data-theme="minecraft"] #textGroupView .edit-title h2,
+:root[data-theme="minecraft"] #editorTitle,
+:root[data-theme="minecraft"] #textGroupTitle,
+:root[data-theme="minecraft"] #textGroupView .text-item-title,
+:root[data-theme="minecraft"] .modal h2,
+:root[data-theme="minecraft"] .modal-head h2,
+:root[data-theme="minecraft"] .advanced-modal-head h2,
+:root[data-theme="minecraft"] #settingsTitle,
+:root[data-theme="minecraft"] .advanced-label,
+:root[data-theme="minecraft"] .software-version-row strong,
+:root[data-theme="minecraft"] .software-action,
+:root[data-theme="minecraft"] .update-status-copy strong,
+:root[data-theme="minecraft"] .update-actions>.software-action,
+:root[data-theme="minecraft"] .block-placeholder,
+:root[data-theme="minecraft"] .text-item-placeholder,
+:root[data-theme="minecraft"] .drag-follower .block-title,
+:root[data-theme="minecraft"] .drag-follower .text-item-title,
+:root[data-theme="minecraft"] .attrib-link,
+:root[data-theme="minecraft"] .primary,
+:root[data-theme="minecraft"] .secondary,
+:root[data-theme="minecraft"] #editor .view-actions>#editorDoneBtn,
+:root[data-theme="minecraft"] #textGroupView .view-actions>#textGroupDone,
+:root[data-theme="minecraft"] .picker-name{font-weight:400!important}
+/* Darker drop shadow on titles/headings so white text stays readable on flat grey. */
+:root[data-theme="minecraft"] .app,
+:root[data-theme="minecraft"] button,
+:root[data-theme="minecraft"] input,
+:root[data-theme="minecraft"] select,
+:root[data-theme="minecraft"] textarea{text-shadow:1px 1px 0 rgba(0,0,0,.88)!important}
+:root[data-theme="minecraft"] h2,
+:root[data-theme="minecraft"] h3,
+:root[data-theme="minecraft"] .kicker,
+:root[data-theme="minecraft"] .advanced-label,
+:root[data-theme="minecraft"] .theme-row-label,
+:root[data-theme="minecraft"] .add-dialog-title,
+:root[data-theme="minecraft"] .editor-identity-row .edit-title h2,
+:root[data-theme="minecraft"] #docTitle,
+:root[data-theme="minecraft"] .modal-head h2,
+:root[data-theme="minecraft"] .advanced-modal-head h2,
+:root[data-theme="minecraft"] .modal h2,
+:root[data-theme="minecraft"] #settingsTitle{text-shadow:1px 1px 0 rgba(0,0,0,.95)!important}
+/* Text Group header: tighter line heights + no clipping inside the 52px header row. */
+:root[data-theme="minecraft"] #editor .editor-identity-row .edit-title,
+:root[data-theme="minecraft"] #textGroupView .editor-identity-row .edit-title{overflow:visible!important;min-height:44px!important}
+:root[data-theme="minecraft"] #editor .editor-identity-row .edit-title>div,
+:root[data-theme="minecraft"] #textGroupView .editor-identity-row .edit-title>div{gap:1px!important}
+:root[data-theme="minecraft"] #editor .editor-identity-row .edit-title .kicker,
+:root[data-theme="minecraft"] #textGroupView .editor-identity-row .edit-title .kicker{line-height:1.12!important}
+:root[data-theme="minecraft"] #editor .editor-identity-row .edit-title h2,
+:root[data-theme="minecraft"] #textGroupView .editor-identity-row .edit-title h2{line-height:1.12!important}
+:root[data-theme="minecraft"] #textGroupView .editor-identity-row .edit-title p{line-height:1.12!important}
+
+
+/* ---------- Minecraft Text Group header breathing room (0.16.0) ---------- */
+:root[data-theme="minecraft"] #textGroupView>.editor-identity-row{
+  height:64px!important;min-height:64px!important;flex:0 0 64px!important;
+  padding:0 8px!important;gap:7px!important;margin-bottom:8px!important;
+}
+:root[data-theme="minecraft"] #textGroupView .editor-identity-row .edit-title{
+  overflow:visible!important;padding:4px 0!important;
+}
+:root[data-theme="minecraft"] #textGroupView .editor-identity-row .edit-title>div{gap:2px!important}
+:root[data-theme="minecraft"] #textGroupView .editor-identity-row .edit-title .kicker{line-height:1.25!important}
+:root[data-theme="minecraft"] #textGroupView .editor-identity-row .edit-title h2{line-height:1.25!important}
+:root[data-theme="minecraft"] #textGroupView .editor-identity-row .edit-title p{line-height:1.25!important}
+
+
+/* ---------- Minecraft Match attribution modal polish (0.16.0) ---------- */
+:root[data-theme="minecraft"] .attrib-status{color:#F0F0F0!important;font-size:11px!important;line-height:1.45!important;min-height:16px!important;margin:0 2px 8px!important;text-shadow:1px 1px 0 rgba(0,0,0,.85)!important}
+:root[data-theme="minecraft"] .attrib-results{gap:8px!important;padding:3px!important;max-height:min(214px,calc(100vh - 330px))!important}
+:root[data-theme="minecraft"] .attrib-row{padding:10px 12px!important;min-height:64px!important;gap:10px!important;align-items:center!important}
+:root[data-theme="minecraft"] .attrib-row .picker-copy{gap:3px!important;line-height:1.35!important;min-width:0!important}
+:root[data-theme="minecraft"] .attrib-row .picker-copy strong{display:block!important;font-size:14px!important;font-weight:400!important;line-height:1.3!important;color:#FFFFFF!important;text-shadow:1px 1px 0 rgba(0,0,0,.88)!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
+:root[data-theme="minecraft"] .attrib-row .picker-copy small{display:block!important;margin-top:0!important;font-size:11px!important;line-height:1.35!important;color:#F0F0F0!important;text-shadow:1px 1px 0 rgba(0,0,0,.8)!important;white-space:normal!important}
+:root[data-theme="minecraft"] .attrib-row.selected{background:rgba(93,155,56,.22)!important;border-color:#5D9B38!important;box-shadow:inset 2px 2px 0 #D6D6D6,inset -2px -2px 0 #4A4A4A,0 0 0 2px #5D9B38!important}
+:root[data-theme="minecraft"] .attrib-row.selected .picker-copy strong,
+:root[data-theme="minecraft"] .attrib-row.selected .picker-copy small{color:#FFFFFF!important}
+:root[data-theme="minecraft"] .attrib-kind{
+  margin-left:auto!important;flex:0 0 auto!important;padding:4px 8px!important;
+  border:2px solid #0D0D0D!important;border-radius:0!important;
+  background:#1E1E1E!important;color:#FFFFFF!important;
+  font-family:var(--font)!important;font-size:10px!important;font-weight:400!important;
+  letter-spacing:.04em!important;line-height:1.1!important;text-transform:uppercase!important;
+  text-shadow:1px 1px 0 rgba(0,0,0,.88)!important;
+  box-shadow:inset 1px 1px 0 #5A5A5A,inset -1px -1px 0 #0A0A0A,0 1px 0 rgba(0,0,0,.35)!important;
+}
+:root[data-theme="minecraft"] .attrib-kind.kind-music{color:#FFD24A!important}
+:root[data-theme="minecraft"] .attrib-kind.kind-sfx{color:#5DE4E0!important}
+:root[data-theme="minecraft"] .attrib-open-btn{flex:0 0 28px!important;width:28px!important;height:28px!important;min-width:28px!important;margin:0 0 0 2px!important}
+:root[data-theme="minecraft"] .attrib-manual{margin-top:12px!important;padding-top:11px!important;border-top:2px solid #5A5A5A!important}
+:root[data-theme="minecraft"] .attrib-manual-label{display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:flex-start!important;gap:6px!important;margin:0 0 8px!important;color:#F0F0F0!important;font-size:11px!important;line-height:1.4!important;white-space:normal!important}
+:root[data-theme="minecraft"] .attrib-manual-label>span:first-child{color:#F0F0F0!important;font-size:12px!important;text-shadow:1px 1px 0 rgba(0,0,0,.88)!important}
+:root[data-theme="minecraft"] .attrib-links{display:inline-flex!important;flex-wrap:wrap!important;align-items:center!important;gap:4px 5px!important;white-space:normal!important;line-height:1.4!important;color:#F0F0F0!important;font-size:10px!important;text-shadow:1px 1px 0 rgba(0,0,0,.88)!important}
+:root[data-theme="minecraft"] .attrib-link{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  padding:3px 6px!important;min-height:22px!important;margin:0!important;
+  border:2px solid #0D0D0D!important;border-radius:0!important;
+  background:#1E1E1E!important;color:#FFD24A!important;
+  font-family:var(--font)!important;font-size:10px!important;font-weight:400!important;line-height:1.1!important;
+  text-shadow:1px 1px 0 rgba(0,0,0,.88)!important;white-space:nowrap!important;cursor:pointer;
+  box-shadow:inset 1px 1px 0 #5A5A5A,inset -1px -1px 0 #0A0A0A,0 2px 0 rgba(0,0,0,.35)!important;
+}
+:root[data-theme="minecraft"] .attrib-link.attrib-link-0{color:#FFD24A!important}
+:root[data-theme="minecraft"] .attrib-link.attrib-link-1{color:#5DE4E0!important}
+:root[data-theme="minecraft"] .attrib-link:hover{background:#3B3B3B!important;color:#FFFFFF!important}
+:root[data-theme="minecraft"] .attrib-manual-row{gap:7px!important}
+:root[data-theme="minecraft"] #audioAttribDialog .attrib-manual-row input#audioAttribLink{height:34px!important;font-size:11px!important;padding:0 9px!important}
+:root[data-theme="minecraft"] .attrib-lookup-btn{height:34px!important;min-height:34px!important;padding:0 12px!important}

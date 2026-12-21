@@ -1,6 +1,6 @@
 var CSB_META = "CSB_META_V5:";
 var CSB_PREFIX = "[CSB] ";
-var CSB_VERSION = "0.15.0";
+var CSB_VERSION = "0.16.0";
 var CSB_FONT_LIGHT = "GoogleSansFlex-Light";
 var CSB_FONT_REGULAR = "GoogleSansFlex-Regular";
 var CSB_FONT_MEDIUM = "GoogleSansFlex-Medium";
@@ -299,7 +299,10 @@ function CSB_render(comp, doc, preserveScroll) {
         while (controllerPosition.numKeys > 0) controllerPosition.removeKey(1);
         if (scroll) {
                 comp.duration = build.duration || 5;
-                var startY = normalStartY;
+                // Scrolling credits begin near the top (top of the first block at 15% of composition height)
+                // instead of inheriting the static layout's 30% first-block centre, so the opening lines sit
+                // like a title card before the roll starts. End position and duration are unchanged.
+                var startY = Math.round(comp.height * 0.15);
                 var exitMargin = Math.round(comp.height * 0.06);
                 var endY = -totalHeight - exitMargin;
                 controllerPosition.setValueAtTime(0, [comp.width / 2, startY]);
@@ -339,6 +342,18 @@ function CSB_findCompById(id) {
     return null;
 }
 
+function CSB_selectProjectComp(comp) {
+    // Clear only items that are already selected. Assigning selected=false to every project item (including folders)
+    // makes After Effects expand each folder in the Project panel and scroll the panel to the bottom.
+    var selected = app.project.selection || [];
+    var i, item;
+    for (i = 0; i < selected.length; i++) {
+        item = selected[i];
+        if (item && item !== comp) { try { item.selected = false; } catch (ignoreSelection) {} }
+    }
+    try { comp.selected = true; } catch (ignoreSelect) {}
+}
+
 function CSB_getManagedState(id) {
     try {
         var comp = CSB_findCompById(id);
@@ -346,6 +361,17 @@ function CSB_getManagedState(id) {
         var isManaged = String(comp.comment || "").indexOf(CSB_META) === 0;
         return CSB_ok({ exists:true, managed:isManaged, id:comp.id, name:comp.name });
     } catch (err) { return CSB_error(err.message || err); }
+}
+
+function CSB_findOrCreateCreditsFolder() {
+    // Reuse an existing folder named Credits anywhere in the project (e.g. 01 Comps > Credits, case-insensitive);
+    // only when none exists create Credits at the project root.
+    var i, item;
+    for (i = 1; i <= app.project.numItems; i++) {
+        item = app.project.item(i);
+        if (item && item instanceof FolderItem && String(item.name || "").replace(/^\s+|\s+$/g, "").toLowerCase() === "credits") return item;
+    }
+    return app.project.items.addFolder("Credits");
 }
 
 function CSB_build(encodedJson) {
@@ -357,6 +383,7 @@ function CSB_build(encodedJson) {
         var build = doc.build || {};
         comp = app.project.items.addComp(build.name || "Credits_01", build.width || 1920, build.height || 1080, 1, 7, build.fps || 25);
         CSB_render(comp, doc);
+        try { comp.parentFolder = CSB_findOrCreateCreditsFolder(); } catch (ignoreFolder) {}
         comp.openInViewer();
         return CSB_ok({ name:comp.name, id:comp.id, version:CSB_VERSION });
     } catch (err) {
@@ -436,12 +463,7 @@ function CSB_loadComp(id) {
         var comp = CSB_findCompById(id);
         if (!(comp && comp instanceof CompItem && String(comp.comment || "").indexOf(CSB_META) === 0)) throw new Error("That Credit Screen Builder composition no longer exists.");
         var doc = CSB_parse(String(comp.comment).substring(CSB_META.length));
-        var i, item;
-        for (i = 1; i <= app.project.numItems; i++) {
-            item = app.project.item(i);
-            if (item) { try { item.selected = false; } catch (ignoreSelection) {} }
-        }
-        try { comp.selected = true; } catch (ignoreSelect) {}
+        CSB_selectProjectComp(comp);
         try { comp.openInViewer(); } catch (ignoreOpen) {}
         return CSB_ok({ document:doc, id:comp.id, name:comp.name });
     } catch (err) { return CSB_error(err.message || err); }
@@ -474,12 +496,7 @@ function CSB_selectManagedComp(id) {
     try {
         var comp = CSB_findCompById(id);
         if (!(comp && comp instanceof CompItem && String(comp.comment).indexOf(CSB_META) === 0)) return CSB_error("The managed Credit Screen Builder composition no longer exists.");
-        var i, item;
-        for (i = 1; i <= app.project.numItems; i++) {
-            item = app.project.item(i);
-            if (item) { try { item.selected = false; } catch (ignoreSelection) {} }
-        }
-        comp.selected = true;
+        CSB_selectProjectComp(comp);
         return CSB_ok({ id:comp.id, name:comp.name, selected:true });
     } catch (err) { return CSB_error(err.message || err); }
 }
