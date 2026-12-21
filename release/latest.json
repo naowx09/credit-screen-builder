@@ -1,17 +1,17 @@
 {
   "product": "Credit Screen Builder",
   "channel": "stable",
-  "version": "0.16.0",
+  "version": "0.17.0",
   "schema": 5,
-  "releaseUrl": "https://github.com/naowx09/credit-screen-builder/releases/tag/v0.16.0",
+  "releaseUrl": "https://github.com/naowx09/credit-screen-builder/releases/tag/v0.17.0",
   "platforms": {
     "windows": {
-      "url": "https://github.com/naowx09/credit-screen-builder/releases/download/v0.16.0/CreditScreenBuilder-0.16.0.zxp",
-      "sha256": "2f8e3e8ab6061f8d215e90bab2eb17d3959e3061cef77a90df95ba9b99fec012"
+      "url": "https://github.com/naowx09/credit-screen-builder/releases/download/v0.17.0/CreditScreenBuilder-0.17.0.zxp",
+      "sha256": "48650bdcfc0b3de791969c72fda48a31d284f75890d13ebf362082db8fcf6fb7"
     },
     "macos": {
-      "url": "https://github.com/naowx09/credit-screen-builder/releases/download/v0.16.0/CreditScreenBuilder-0.16.0.zxp",
-      "sha256": "2f8e3e8ab6061f8d215e90bab2eb17d3959e3061cef77a90df95ba9b99fec012"
+      "url": "https://github.com/naowx09/credit-screen-builder/releases/download/v0.17.0/CreditScreenBuilder-0.17.0.zxp",
+      "sha256": "48650bdcfc0b3de791969c72fda48a31d284f75890d13ebf362082db8fcf6fb7"
     }
   }
 }
