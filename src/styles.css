@@ -1995,3 +1995,314 @@ body.text-drag-active #textGroupView .view-actions{pointer-events:none!important
 :root[data-theme="minecraft"] .update-bar-action{color:#FFE87A!important;font-weight:400!important;text-shadow:1px 1px 0 rgba(0,0,0,.9)!important}
 :root[data-theme="minecraft"] .update-bar-dismiss{color:#FFFFFF!important}
 :root[data-theme="minecraft"] .update-bar-dismiss:hover:not(:disabled){background:#777777!important}
+
+/* ============================================================
+   Credit Screen Builder 0.19.0 — Animal Crossing theme layer (sixth Appearance theme)
+   Flat parchment workspace with subtle doodle pattern; deep AC green grass-triangle splash with the
+   wooden-sign clock logo; deep teal flat extruded buttons; illustrated credit icon tiles; Nunito body font.
+   Splash wordmark = sign logo PNG, topbar wordmark = flat brown animal-font PNG.
+   ============================================================ */
+@font-face { font-family:"Nunito"; src:url("assets/animalcrossing/fonts/Nunito-400.ttf") format("truetype"); font-weight:400; font-style:normal; }
+@font-face { font-family:"Nunito"; src:url("assets/animalcrossing/fonts/Nunito-500.ttf") format("truetype"); font-weight:500; font-style:normal; }
+@font-face { font-family:"Nunito"; src:url("assets/animalcrossing/fonts/Nunito-600.ttf") format("truetype"); font-weight:600; font-style:normal; }
+@font-face { font-family:"Nunito"; src:url("assets/animalcrossing/fonts/Nunito-700.ttf") format("truetype"); font-weight:700; font-style:normal; }
+@font-face { font-family:"Nunito"; src:url("assets/animalcrossing/fonts/Nunito-800.ttf") format("truetype"); font-weight:800; font-style:normal; }
+:root[data-theme="animalcrossing"],
+:root[data-theme="animalcrossing"] {
+  color-scheme: light;
+  --font: "Nunito", "Segoe UI", Arial, sans-serif;
+  --fs-title: 15px; --fs-body: 12px; --fs-small: 10px; --fs-micro: 9px;
+  --bg:#F8F4E8; --elev:#FAF5E8; --surface:#FFF9EB; --surface-2:#F1E8D0; --hover:#EFE3C8; --inset:#F1E7CE;
+  --line:#E6D8B9; --line-strong:#CBB893; --line-hover:#B29A70;
+  --text:#5A4430; --sub:#7A6449; --muted:#9A8568; --header:#794F27; --header-soft:#8C5F37;
+  --accent:#19C8B9; --accent2:#29D5C5; --soft:rgba(25,200,185,.18); --on-accent:#FFFFFF; --ac-fill-text:#58B96B; --ac-fill-audio:#F8A6B2; --ac-fill-image:#889DF0; --ac-fill-video:#F7CD67; --ac-fill-written:#B77DEE; --ac-fill-mint:#19C8B9; --ac-ink:#FFFFFF;
+  --accent-line:rgba(25,200,185,.65); --accent-bg:rgba(25,200,185,.16); --accent-ring:rgba(25,200,185,.7); --focus-ring:rgba(245,200,75,.35);
+  --danger:#D9645A; --danger-bg:rgba(217,100,90,.13); --danger-line:rgba(217,100,90,.5); --danger-text:#A83F37;
+  --danger-hover-bg:rgba(217,100,90,.2); --danger-hover-line:rgba(217,100,90,.65); --danger-hover-text:#8F3029; --danger-soft:rgba(217,100,90,.08);
+  --success:#168C7B; --ok-line:rgba(25,200,185,.55); --ok-bg:rgba(25,200,185,.16);
+  --text-type:#1E9788; --credit-type:#D8739D;
+  --type-text:#2E8B52; --type-text-soft:rgba(88,185,107,.2); --type-text-line:rgba(88,185,107,.55);
+  --type-audio:#7D4CC9; --type-audio-soft:rgba(183,125,238,.2); --type-audio-line:rgba(183,125,238,.55);
+  --type-image:#4E73D8; --type-image-soft:rgba(136,157,240,.2); --type-image-line:rgba(136,157,240,.55);
+  --type-video:#B98225; --type-video-soft:rgba(247,205,103,.24); --type-video-line:rgba(231,190,80,.55);
+  --type-written:#C3637F; --type-written-soft:rgba(248,166,178,.24); --type-written-line:rgba(232,141,156,.55);
+  --type-neutral:#8B7A66; --type-neutral-soft:rgba(139,122,102,.12);
+  --app-glow:#F8F4E8; --topbar-bg:#FAF5E8; --backdrop:rgba(73,51,27,.46); --selection:rgba(25,200,185,.28);
+  --wordmark-glow:rgba(121,79,39,.08);
+  --toast-bg:#FFF6D9; --toast-line:#D6B978; --toast-text:#5A4430;
+  --muted-dot:#C8B689; --sep:#D3BE92;
+  --flash-strong:rgba(25,200,185,.22); --flash-ring-strong:rgba(25,200,185,.55); --flash-soft:rgba(25,200,185,.12); --flash-ring-soft:rgba(25,200,185,.28); --flash-clear:rgba(25,200,185,0);
+  --shadow-menu:0 4px 0 #DFD0B0, 0 10px 20px rgba(86,61,28,.16); --shadow-dialog:0 6px 0 #D6C29D, 0 16px 30px rgba(86,61,28,.18); --shadow-toast:0 4px 0 #DFD0B0, 0 8px 16px rgba(86,61,28,.14); --shadow-tooltip:0 4px 0 #DFD0B0, 0 8px 16px rgba(86,61,28,.15); --shadow-peek:0 6px 0 #D6C29D, 0 14px 26px rgba(86,61,28,.18); --shadow-follower:0 4px 0 #D6C29D, 0 8px 16px rgba(86,61,28,.15);
+  --radius:18px; --radius-sm:14px;
+}
+:root[data-theme="animalcrossing"] body { background:#F8F4E8 !important; color:#5A4430 !important; }
+:root[data-theme="animalcrossing"] .app,
+:root[data-theme="animalcrossing"] .app * { font-family:"Nunito","Segoe UI",Arial,sans-serif !important; letter-spacing:0 !important; }
+:root[data-theme="animalcrossing"] .app { background-color:#EDE9DA !important; background-image:linear-gradient(rgba(237,233,218,.52),rgba(237,233,218,.52)), url("assets/animalcrossing/pattern-parchment.svg") !important; background-size:auto, 96px 96px !important; background-repeat:repeat, repeat !important; color:#5A4430 !important; }
+:root[data-theme="animalcrossing"] .topbar { background:#F2EFE3 !important; border-bottom:2px solid #E2DCCB !important; box-shadow:none !important; height:48px !important; flex-basis:48px !important; padding:0 12px 0 16px !important; }
+:root[data-theme="animalcrossing"] .topbar-wordmark img { width:292px !important; max-width:100% !important; height:auto !important; filter:none !important; }
+:root[data-theme="animalcrossing"] .topbar-settings { background:#FFF9EB !important; border:2px solid #CBB893 !important; border-radius:50% !important; color:#168C7B !important; box-shadow:0 3px 0 #DFD0B0 !important; }
+:root[data-theme="animalcrossing"] .topbar-settings:hover { background:#FFFDF6 !important; color:#794F27 !important; }
+:root[data-theme="animalcrossing"] .splash { background:#2AA64B url("assets/animalcrossing/pattern-grass.png") repeat !important; background-size:130px 130px !important; position:relative !important; padding:22px 20px !important; overflow:hidden !important; flex:1 1 auto !important; }
+:root[data-theme="animalcrossing"] .splash-brand { background:transparent !important; border:0 !important; max-width:320px !important; margin-bottom:12px !important; padding:0 !important; text-align:center !important; }
+:root[data-theme="animalcrossing"] .splash-wordmark { width:240px !important; max-width:100% !important; height:auto !important; filter:none !important; margin:0 auto !important; }
+:root[data-theme="animalcrossing"] #splash .splash-brand p { color:#F6F8E8 !important; font-size:12px !important; line-height:1.6 !important; margin-top:10px !important; font-weight:700 !important; text-shadow:0 1px 2px rgba(16,74,32,.55) !important; }
+:root[data-theme="animalcrossing"] .splash-actions { gap:12px !important; width:100% !important; max-width:270px !important; }
+:root[data-theme="animalcrossing"] #splash .splash-version { position:absolute !important; z-index:1; color:#E9F6E1 !important; font-weight:800 !important; letter-spacing:.08em !important; bottom:22px !important; text-shadow:0 1px 2px rgba(16,74,32,.5) !important; }
+:root[data-theme="animalcrossing"] .primary { background:#19C8B9 !important; background-image:none !important; border:2px solid #12AC9E !important; color:#FFFFFF !important; font-weight:800 !important; border-radius:16px !important; box-shadow:0 4px 0 #0E9588 !important; text-shadow:none !important; }
+:root[data-theme="animalcrossing"] .primary:hover:not(:disabled) { background:#26D6C6 !important; background-image:none !important; border-color:#12AC9E !important; box-shadow:0 4px 0 #0E9588 !important; }
+:root[data-theme="animalcrossing"] .primary:active:not(:disabled) { transform:translateY(2px) !important; box-shadow:0 2px 0 #0E9588 !important; }
+:root[data-theme="animalcrossing"] .secondary { background:#F7F3DF !important; background-image:none !important; border:2px solid #CBB893 !important; color:#794F27 !important; font-weight:700 !important; border-radius:16px !important; box-shadow:0 3px 0 #DFD0B0 !important; text-shadow:none !important; }
+:root[data-theme="animalcrossing"] .secondary:hover:not(:disabled) { background:#FFF9EB !important; border-color:#B29A70 !important; color:#794F27 !important; box-shadow:0 3px 0 #DFD0B0 !important; }
+:root[data-theme="animalcrossing"] .secondary:active:not(:disabled) { transform:translateY(2px) !important; box-shadow:0 1px 0 #DFD0B0 !important; }
+:root[data-theme="animalcrossing"] .primary:disabled,
+:root[data-theme="animalcrossing"] .secondary:disabled { opacity:.5 !important; box-shadow:none !important; }
+:root[data-theme="animalcrossing"] #splash .splash-actions .wide { height:46px !important; border-radius:23px !important; font-size:15px !important; font-weight:800 !important; }
+:root[data-theme="animalcrossing"] #splash .splash-actions .primary { background:#19C8B9 !important; border:2px solid #12AC9E !important; color:#FFFFFF !important; box-shadow:0 4px 0 #0E9588 !important; }
+:root[data-theme="animalcrossing"] #splash .splash-actions .secondary { background:#F7F3DF !important; border:2px solid #CBB893 !important; color:#794F27 !important; box-shadow:0 3px 0 #DFD0B0 !important; }
+:root[data-theme="animalcrossing"] button:focus-visible,
+:root[data-theme="animalcrossing"] input:focus,
+:root[data-theme="animalcrossing"] select:focus,
+:root[data-theme="animalcrossing"] textarea:focus { outline:none !important; border-color:#19C8B9 !important; box-shadow:0 0 0 3px rgba(236,223,82,.55) !important; }
+:root[data-theme="animalcrossing"] .doc-head { border-bottom:0 !important; padding:8px 0 10px !important; }
+:root[data-theme="animalcrossing"] .composition-card-shell { border:2px solid #E5D5B3 !important; border-radius:18px !important; background:#FFF9EB !important; box-shadow:0 3px 0 #E2D2B2 !important; }
+:root[data-theme="animalcrossing"] .composition-card-icon { border-radius:12px !important; background:#19C8B9 !important; color:#FFFFFF !important; box-shadow:none !important; border:2px solid #12AC9E !important; }
+:root[data-theme="animalcrossing"] .composition-status { color:#168C7B !important; }
+:root[data-theme="animalcrossing"] #blockList { gap:9px !important; }
+:root[data-theme="animalcrossing"] #blockList > .block { border:2px solid #E5D5B3 !important; border-radius:18px !important; background:#FFF9EB !important; box-shadow:0 3px 0 #E2D2B2 !important; padding:7px 8px 7px 6px !important; }
+:root[data-theme="animalcrossing"] #blockList > .block:hover { border-color:#19C8B9 !important; background:#FFFDF6 !important; }
+:root[data-theme="animalcrossing"] .block-type { width:34px !important; height:34px !important; min-width:34px !important; border-radius:12px !important; background:var(--type-soft) !important; box-shadow:inset 0 0 0 2px var(--type-line) !important; }
+:root[data-theme="animalcrossing"] .block-type.type-neutral,
+:root[data-theme="animalcrossing"] .block-type.type-text { background:var(--type-text-soft) !important; }
+:root[data-theme="animalcrossing"] .block-title { font-weight:800 !important; color:#794F27 !important; }
+:root[data-theme="animalcrossing"] .block-sub { color:#9A8568 !important; font-weight:600 !important; }
+:root[data-theme="animalcrossing"] .block-action { color:#9A8568 !important; border-radius:10px !important; }
+:root[data-theme="animalcrossing"] .block-action:hover { background:#F1E7CE !important; color:#794F27 !important; }
+:root[data-theme="animalcrossing"] .insert-add { background:#FFF9EB !important; border:2px solid #CBB893 !important; color:#168C7B !important; box-shadow:0 3px 0 #DFD0B0 !important; }
+:root[data-theme="animalcrossing"] .insert-add:hover { background:#E7F9F5 !important; border-color:#19C8B9 !important; }
+:root[data-theme="animalcrossing"] #workspace .document-actions,
+:root[data-theme="animalcrossing"] #editor .view-actions,
+:root[data-theme="animalcrossing"] #textGroupView .view-actions { background:transparent !important; }
+:root[data-theme="animalcrossing"] #workspace .document-actions .primary,
+:root[data-theme="animalcrossing"] #editor .view-actions > #editorDoneBtn,
+:root[data-theme="animalcrossing"] #textGroupView .view-actions > #textGroupDone { background:#19C8B9 !important; background-image:none !important; border:2px solid #12AC9E !important; color:#FFFFFF !important; font-weight:800 !important; border-radius:20px !important; height:42px !important; min-height:42px !important; box-shadow:0 4px 0 #0E9588 !important; text-shadow:none !important; }
+:root[data-theme="animalcrossing"] #editor .editor-identity-row,
+:root[data-theme="animalcrossing"] #textGroupView .editor-identity-row { background:transparent !important; border-bottom:0 !important; }
+:root[data-theme="animalcrossing"] .editor-type-icon,
+:root[data-theme="animalcrossing"] .text-group-identity-tile { border-radius:13px !important; background:var(--type-soft) !important; box-shadow:inset 0 0 0 2px var(--type-line) !important; }
+:root[data-theme="animalcrossing"] .edit-title .kicker { color:#168C7B !important; font-weight:800 !important; letter-spacing:.08em !important; }
+:root[data-theme="animalcrossing"] .edit-title h2,
+:root[data-theme="animalcrossing"] #docTitle,
+:root[data-theme="animalcrossing"] #editorTitle,
+:root[data-theme="animalcrossing"] #textGroupTitle { color:#794F27 !important; font-weight:800 !important; }
+:root[data-theme="animalcrossing"] .audio-mode-toggle,
+:root[data-theme="animalcrossing"] .editor-head-action { background:#FFF9EB !important; border:2px solid #CBB893 !important; border-radius:13px !important; color:#794F27 !important; box-shadow:0 3px 0 #DFD0B0 !important; }
+:root[data-theme="animalcrossing"] .audio-mode-toggle:hover,
+:root[data-theme="animalcrossing"] .editor-head-action:hover { background:#E7F9F5 !important; color:#168C7B !important; }
+:root[data-theme="animalcrossing"] .credit-editor-card,
+:root[data-theme="animalcrossing"] .editor-section,
+:root[data-theme="animalcrossing"] #editor .token-composer,
+:root[data-theme="animalcrossing"] .token-composer { border:2px solid #E5D5B3 !important; border-radius:18px !important; background:#FFF9EB !important; box-shadow:0 3px 0 #E2D2B2 !important; }
+:root[data-theme="animalcrossing"] #textItemList .text-item { border:2px solid #E5D5B3 !important; border-radius:16px !important; background:#FFF9EB !important; box-shadow:0 3px 0 #E2D2B2 !important; }
+:root[data-theme="animalcrossing"] #textItemList .text-item-head { background:transparent !important; }
+:root[data-theme="animalcrossing"] #textGroupView .text-item-head { min-height:48px !important; }
+:root[data-theme="animalcrossing"] .text-item-title { color:#794F27 !important; font-weight:800 !important; }
+:root[data-theme="animalcrossing"] .text-item-sub { color:#9A8568 !important; }
+:root[data-theme="animalcrossing"] .text-item-action,
+:root[data-theme="animalcrossing"] .text-item-chevron { color:#9A8568 !important; border-radius:10px !important; }
+:root[data-theme="animalcrossing"] .text-item-action:hover { background:#F1E7CE !important; color:#794F27 !important; }
+:root[data-theme="animalcrossing"] input:not(.token-input):not([type=checkbox]):not([type=radio]),
+:root[data-theme="animalcrossing"] select,
+:root[data-theme="animalcrossing"] textarea { background:#FFFDF4 !important; border:2px solid #CBB893 !important; border-radius:12px !important; color:#5A4430 !important; box-shadow:none !important; }
+:root[data-theme="animalcrossing"] input::placeholder,
+:root[data-theme="animalcrossing"] textarea::placeholder { color:#B3A17F !important; }
+:root[data-theme="animalcrossing"] input:focus,
+:root[data-theme="animalcrossing"] select:focus,
+:root[data-theme="animalcrossing"] textarea:focus { border-color:#19C8B9 !important; box-shadow:0 0 0 3px rgba(236,223,82,.55) !important; }
+:root[data-theme="animalcrossing"] .token-field { background:#FFF9EB !important; border:2px solid #DCC9A5 !important; border-radius:16px !important; color:#5A4430 !important; }
+:root[data-theme="animalcrossing"] .token-title { background:#F1F6FF !important; border-color:#889DF0 !important; }
+:root[data-theme="animalcrossing"] .token-creator { background:#F6F0FF !important; border-color:#B77DEE !important; }
+:root[data-theme="animalcrossing"] .token-source { background:#E7F9F5 !important; border-color:#19C8B9 !important; }
+:root[data-theme="animalcrossing"] .token-license { background:#FFF3EA !important; border-color:#E59266 !important; }
+:root[data-theme="animalcrossing"] .link-token { background:#FFF9EB !important; border-color:#D6C5A2 !important; }
+:root[data-theme="animalcrossing"] .token-input,
+:root[data-theme="animalcrossing"] .token-field .token-input,
+:root[data-theme="animalcrossing"] .token-field input.token-input { background:transparent !important; border:0 !important; box-shadow:none !important; color:#5A4430 !important; }
+:root[data-theme="animalcrossing"] .token-grammar,
+:root[data-theme="animalcrossing"] .token-link-icon { color:#8B7659 !important; }
+:root[data-theme="animalcrossing"] .add-optional,
+:root[data-theme="animalcrossing"] .add-modifications-btn { background:#FFF9EB !important; border:2px solid #CBB893 !important; border-radius:14px !important; color:#794F27 !important; font-weight:700 !important; }
+:root[data-theme="animalcrossing"] dialog { background:#F8F1DD !important; border:2px solid #DCC9A5 !important; border-radius:24px !important; box-shadow:0 6px 0 #D6C29D, 0 16px 30px rgba(86,61,28,.18) !important; color:#5A4430 !important; }
+:root[data-theme="animalcrossing"] dialog::backdrop { background:rgba(73,51,27,.46) !important; }
+:root[data-theme="animalcrossing"] dialog .modal,
+:root[data-theme="animalcrossing"] .modal { background:#F8F1DD !important; border-radius:24px !important; color:#5A4430 !important; }
+:root[data-theme="animalcrossing"] .modal h2,
+:root[data-theme="animalcrossing"] .advanced-modal-head h2,
+:root[data-theme="animalcrossing"] .modal-head h2,
+:root[data-theme="animalcrossing"] #settingsTitle,
+:root[data-theme="animalcrossing"] #appearanceDialog h2 { color:#794F27 !important; font-weight:800 !important; letter-spacing:0 !important; }
+:root[data-theme="animalcrossing"] .modal p,
+:root[data-theme="animalcrossing"] .modal label,
+:root[data-theme="animalcrossing"] .modal span { color:#6C5740; }
+:root[data-theme="animalcrossing"] .icon-button { color:#8A7458 !important; border-radius:50% !important; }
+:root[data-theme="animalcrossing"] .icon-button:hover { background:#EFE3C8 !important; color:#794F27 !important; }
+:root[data-theme="animalcrossing"] .software-version-row,
+:root[data-theme="animalcrossing"] .update-status { border:2px solid #E5D5B3 !important; border-radius:16px !important; background:#FFF9EB !important; box-shadow:0 3px 0 #E2D2B2 !important; }
+:root[data-theme="animalcrossing"] .software-version-row span { color:#9A8568 !important; }
+:root[data-theme="animalcrossing"] .software-version-row strong { color:#794F27 !important; }
+:root[data-theme="animalcrossing"] .settings-menu .menu-item,
+:root[data-theme="animalcrossing"] .menu .menu-item { color:#794F27 !important; border-radius:11px !important; font-weight:700 !important; }
+:root[data-theme="animalcrossing"] .menu-item:hover,
+:root[data-theme="animalcrossing"] .menu-item:focus-visible { background:#E7F9F5 !important; color:#168C7B !important; }
+:root[data-theme="animalcrossing"] .menu-item .lucide { color:#168C7B !important; }
+:root[data-theme="animalcrossing"] .menu,
+:root[data-theme="animalcrossing"] .settings-menu { background:#FFF9EB !important; border:2px solid #DCC9A5 !important; border-radius:18px !important; box-shadow:0 4px 0 #DFD0B0, 0 10px 20px rgba(86,61,28,.14) !important; padding:6px !important; }
+:root[data-theme="animalcrossing"] .menu-sep { background:#EADCC0 !important; }
+:root[data-theme="animalcrossing"] #addDialog .picker,
+:root[data-theme="animalcrossing"] .picker { background:#FFF9EB !important; border:2px solid #E5D5B3 !important; border-radius:16px !important; color:#5A4430 !important; box-shadow:0 3px 0 #E2D2B2 !important; }
+:root[data-theme="animalcrossing"] #addDialog .picker:hover,
+:root[data-theme="animalcrossing"] .picker:hover { background:#FFFDF6 !important; border-color:#19C8B9 !important; }
+:root[data-theme="animalcrossing"] .picker-copy strong { color:#794F27 !important; font-weight:800 !important; }
+:root[data-theme="animalcrossing"] .picker-copy small { color:#9A8568 !important; font-weight:600 !important; }
+:root[data-theme="animalcrossing"] .picker-icon { border-radius:12px !important; }
+:root[data-theme="animalcrossing"] .picker-heading { color:#168C7B !important; font-weight:800 !important; letter-spacing:.08em !important; }
+:root[data-theme="animalcrossing"] .attrib-modal { background:transparent !important; }
+:root[data-theme="animalcrossing"] .attrib-row { background:#FFF9EB !important; border:2px solid #E5D5B3 !important; border-radius:16px !important; box-shadow:0 3px 0 #E2D2B2 !important; }
+:root[data-theme="animalcrossing"] .attrib-row.selected { border-color:#19C8B9 !important; background:#E7F9F5 !important; box-shadow:0 0 0 2px rgba(25,200,185,.35) !important; }
+:root[data-theme="animalcrossing"] .attrib-kind { border-radius:8px !important; }
+:root[data-theme="animalcrossing"] .attrib-source-select { border-radius:12px !important; }
+:root[data-theme="animalcrossing"] .attrib-manual { border-top-color:#E5D5B3 !important; }
+:root[data-theme="animalcrossing"] .update-bar { background:#E7F9F5 !important; border:2px solid #19C8B9 !important; border-radius:14px !important; color:#5A4430 !important; }
+:root[data-theme="animalcrossing"] .update-bar-dot { background:#19C8B9 !important; }
+:root[data-theme="animalcrossing"] .update-bar-action { color:#168C7B !important; font-weight:800 !important; }
+:root[data-theme="animalcrossing"] .error-toast { background:#FFF4D6 !important; border:2px solid #D99B5E !important; border-radius:14px !important; color:#5B3D25 !important; }
+:root[data-theme="animalcrossing"] .error-toast.toast-success { background:#E7F9F5 !important; border-color:#19C8B9 !important; color:#4F3B26 !important; }
+:root[data-theme="animalcrossing"] .block-type.type-text,
+:root[data-theme="animalcrossing"] .editor-type-icon.type-text,
+:root[data-theme="animalcrossing"] .picker-icon.type-text,
+:root[data-theme="animalcrossing"] .picker-icon[data-picker-icon="textGroup"],
+:root[data-theme="animalcrossing"] .picker-symbol.type-text,
+:root[data-theme="animalcrossing"] .text-group-identity-tile,
+:root[data-theme="animalcrossing"] .text-item-icon.type-text,
+:root[data-theme="animalcrossing"] .text-item-icon.type-text-neutral { background:#58B96B !important; color:#FFFFFF !important; border:2px solid #72B272 !important; box-shadow:none !important; }
+:root[data-theme="animalcrossing"] .block-type.type-audio,
+:root[data-theme="animalcrossing"] .editor-type-icon.type-audio,
+:root[data-theme="animalcrossing"] .picker-icon.type-audio,
+:root[data-theme="animalcrossing"] .picker-icon[data-picker-icon="audio"],
+:root[data-theme="animalcrossing"] .picker-symbol.type-audio { background:#F8A6B2 !important; color:#FFFFFF !important; border:2px solid #E58D9C !important; box-shadow:none !important; }
+:root[data-theme="animalcrossing"] .block-type.type-image,
+:root[data-theme="animalcrossing"] .editor-type-icon.type-image,
+:root[data-theme="animalcrossing"] .picker-icon.type-image,
+:root[data-theme="animalcrossing"] .picker-icon[data-picker-icon="image"],
+:root[data-theme="animalcrossing"] .picker-symbol.type-image { background:#889DF0 !important; color:#FFFFFF !important; border:2px solid #7188E0 !important; box-shadow:none !important; }
+:root[data-theme="animalcrossing"] .block-type.type-video,
+:root[data-theme="animalcrossing"] .editor-type-icon.type-video,
+:root[data-theme="animalcrossing"] .picker-icon.type-video,
+:root[data-theme="animalcrossing"] .picker-icon[data-picker-icon="video"],
+:root[data-theme="animalcrossing"] .picker-symbol.type-video { background:#F7CD67 !important; color:#FFFFFF !important; border:2px solid #DFB64F !important; box-shadow:none !important; }
+:root[data-theme="animalcrossing"] .block-type.type-written,
+:root[data-theme="animalcrossing"] .editor-type-icon.type-written,
+:root[data-theme="animalcrossing"] .picker-icon.type-written,
+:root[data-theme="animalcrossing"] .picker-icon[data-picker-icon="written"],
+:root[data-theme="animalcrossing"] .picker-symbol.type-written { background:#B77DEE !important; color:#FFFFFF !important; border:2px solid #A366DD !important; box-shadow:none !important; }
+:root[data-theme="animalcrossing"] .block-type .lucide,
+:root[data-theme="animalcrossing"] .editor-type-icon .lucide,
+:root[data-theme="animalcrossing"] .picker-icon .lucide,
+:root[data-theme="animalcrossing"] .text-group-identity-tile .lucide,
+:root[data-theme="animalcrossing"] .text-item-icon .lucide,
+:root[data-theme="animalcrossing"] .composition-card-icon .lucide { color:#FFFFFF !important; }
+:root[data-theme="animalcrossing"] .text-item-icon { border-radius:12px !important; }
+:root[data-theme="animalcrossing"] .token-title .token-input { color:#3D55B5 !important; font-weight:700 !important; }
+:root[data-theme="animalcrossing"] .token-creator .token-input { color:#6C42B2 !important; font-weight:700 !important; }
+:root[data-theme="animalcrossing"] .token-source .token-input { color:#1F7F72 !important; font-weight:700 !important; }
+:root[data-theme="animalcrossing"] .token-license .token-input { color:#A95532 !important; font-weight:700 !important; }
+:root[data-theme="animalcrossing"] .attrib-kind.kind-music { background:#F7CD67 !important; border:2px solid #DFB64F !important; color:#3B2A16 !important; border-radius:999px !important; }
+:root[data-theme="animalcrossing"] .attrib-kind.kind-sfx { background:#19C8B9 !important; border:2px solid #12AC9E !important; color:#FFFFFF !important; border-radius:999px !important; }
+:root[data-theme="animalcrossing"] .block-type.type-text,
+:root[data-theme="animalcrossing"] .editor-type-icon.type-text,
+:root[data-theme="animalcrossing"] .picker-icon.type-text,
+:root[data-theme="animalcrossing"] .picker-icon[data-picker-icon="textGroup"],
+:root[data-theme="animalcrossing"] .picker-symbol.type-text,
+:root[data-theme="animalcrossing"] .text-group-identity-tile { background:url("assets/animalcrossing/icon-text-group.svg") center/100% 100% no-repeat !important; border:0 !important; box-shadow:none !important; color:transparent !important; }
+:root[data-theme="animalcrossing"] #textGroupView .text-group-identity-tile { width:32px !important; height:32px !important; flex:0 0 32px !important; border:0 !important; border-radius:12px !important; background:url("assets/animalcrossing/icon-text-group.svg") center/100% 100% no-repeat !important; box-shadow:none !important; color:transparent !important; }
+:root[data-theme="animalcrossing"] #textGroupView .text-group-identity-tile > #textGroupTypeIcon,
+:root[data-theme="animalcrossing"] #textGroupView .text-group-identity-tile .text-group-type-icon { display:none !important; visibility:hidden !important; width:0 !important; height:0 !important; overflow:hidden !important; }
+:root[data-theme="animalcrossing"] .text-item-icon.type-text,
+:root[data-theme="animalcrossing"] .text-item-icon.type-text-neutral,
+:root[data-theme="animalcrossing"] #textItemList .text-item-icon { background:url("assets/animalcrossing/icon-text.svg") center/100% 100% no-repeat !important; border:0 !important; box-shadow:none !important; color:transparent !important; }
+:root[data-theme="animalcrossing"] .block-type.type-audio,
+:root[data-theme="animalcrossing"] .editor-type-icon.type-audio,
+:root[data-theme="animalcrossing"] .picker-icon.type-audio,
+:root[data-theme="animalcrossing"] .picker-icon[data-picker-icon="audio"] { background:url("assets/animalcrossing/icon-audio.svg") center/100% 100% no-repeat !important; border:0 !important; box-shadow:none !important; color:transparent !important; }
+:root[data-theme="animalcrossing"] .block-type.type-image,
+:root[data-theme="animalcrossing"] .editor-type-icon.type-image,
+:root[data-theme="animalcrossing"] .picker-icon.type-image,
+:root[data-theme="animalcrossing"] .picker-icon[data-picker-icon="image"] { background:url("assets/animalcrossing/icon-image.svg") center/100% 100% no-repeat !important; border:0 !important; box-shadow:none !important; color:transparent !important; }
+:root[data-theme="animalcrossing"] .block-type.type-video,
+:root[data-theme="animalcrossing"] .editor-type-icon.type-video,
+:root[data-theme="animalcrossing"] .picker-icon.type-video,
+:root[data-theme="animalcrossing"] .picker-icon[data-picker-icon="video"] { background:url("assets/animalcrossing/icon-video.svg") center/100% 100% no-repeat !important; border:0 !important; box-shadow:none !important; color:transparent !important; }
+:root[data-theme="animalcrossing"] .block-type.type-written,
+:root[data-theme="animalcrossing"] .editor-type-icon.type-written,
+:root[data-theme="animalcrossing"] .picker-icon.type-written,
+:root[data-theme="animalcrossing"] .picker-icon[data-picker-icon="written"] { background:url("assets/animalcrossing/icon-written.svg") center/100% 100% no-repeat !important; border:0 !important; box-shadow:none !important; color:transparent !important; }
+:root[data-theme="animalcrossing"] .composition-card-icon,
+:root[data-theme="animalcrossing"] #docToolbar .composition-card-icon,
+:root[data-theme="animalcrossing"] #compStateIcon.composition-card-icon,
+:root[data-theme="animalcrossing"] .composition-card-icon.active,
+:root[data-theme="animalcrossing"] #docToolbar .composition-card-icon.active,
+:root[data-theme="animalcrossing"] #compStateIcon.composition-card-icon.active { background:url("assets/animalcrossing/icon-comp.svg") center/100% 100% no-repeat !important; border:0 !important; box-shadow:none !important; color:transparent !important; }
+:root[data-theme="animalcrossing"] .block-type > .lucide,
+:root[data-theme="animalcrossing"] .editor-type-icon > .lucide,
+:root[data-theme="animalcrossing"] .picker-icon > .lucide,
+:root[data-theme="animalcrossing"] .text-group-identity-tile > .lucide,
+:root[data-theme="animalcrossing"] .text-group-identity-tile .text-group-type-icon,
+:root[data-theme="animalcrossing"] .text-group-identity-tile > #textGroupTypeIcon,
+:root[data-theme="animalcrossing"] .text-item-icon > .lucide,
+:root[data-theme="animalcrossing"] .text-item-icon svg,
+:root[data-theme="animalcrossing"] .composition-card-icon > .lucide,
+:root[data-theme="animalcrossing"] .composition-card-icon svg { display:none !important; }
+:root[data-theme="animalcrossing"] #textGroupView .text-group-identity-tile > #textGroupTypeIcon,
+:root[data-theme="animalcrossing"] #textGroupView .text-group-identity-tile .text-group-type-icon,
+:root[data-theme="animalcrossing"] #textGroupView .text-group-identity-tile .lucide { display:none !important; }
+:root[data-theme="animalcrossing"] #addDialog #addTypeView .picker-icon[data-picker-icon="textGroup"],
+:root[data-theme="animalcrossing"] #addDialog #addTypeView .picker[data-category="textGroup"] .picker-icon.type-text-neutral { background:url("assets/animalcrossing/icon-text-group.svg") center/100% 100% no-repeat !important; border:0 !important; box-shadow:none !important; color:transparent !important; }
+:root[data-theme="animalcrossing"] #addDialog #addTypeView .picker[data-category="audio"] .picker-icon.type-audio,
+:root[data-theme="animalcrossing"] #addDialog #addTypeView .picker-icon[data-picker-icon="audio"] { background:url("assets/animalcrossing/icon-audio.svg") center/100% 100% no-repeat !important; border:0 !important; box-shadow:none !important; color:transparent !important; }
+:root[data-theme="animalcrossing"] #addDialog #addTypeView .picker[data-category="image"] .picker-icon.type-image { background:url("assets/animalcrossing/icon-image.svg") center/100% 100% no-repeat !important; border:0 !important; box-shadow:none !important; color:transparent !important; }
+:root[data-theme="animalcrossing"] #addDialog #addTypeView .picker[data-category="video"] .picker-icon.type-video { background:url("assets/animalcrossing/icon-video.svg") center/100% 100% no-repeat !important; border:0 !important; box-shadow:none !important; color:transparent !important; }
+:root[data-theme="animalcrossing"] #addDialog #addTypeView .picker[data-category="written"] .picker-icon.type-written { background:url("assets/animalcrossing/icon-written.svg") center/100% 100% no-repeat !important; border:0 !important; box-shadow:none !important; color:transparent !important; }
+:root[data-theme="animalcrossing"] #addDialog #addTypeView .picker-icon > .lucide,
+:root[data-theme="animalcrossing"] #addDialog #addTypeView .picker-icon svg { display:none !important; }
+:root[data-theme="animalcrossing"] #addDialog .picker-icon[data-picker-icon="textGroup"],
+:root[data-theme="animalcrossing"] #editorPresetDialog .picker-icon[data-picker-icon="textGroup"] { background:url("assets/animalcrossing/icon-text-group.svg") center/100% 100% no-repeat !important; border:0 !important; box-shadow:none !important; color:transparent !important; }
+:root[data-theme="animalcrossing"] #addDialog .picker-icon[data-picker-icon="audio"],
+:root[data-theme="animalcrossing"] #editorPresetDialog .picker-icon[data-picker-icon="audio"] { background:url("assets/animalcrossing/icon-audio.svg") center/100% 100% no-repeat !important; border:0 !important; box-shadow:none !important; color:transparent !important; }
+:root[data-theme="animalcrossing"] #addDialog .picker-icon[data-picker-icon="image"],
+:root[data-theme="animalcrossing"] #editorPresetDialog .picker-icon[data-picker-icon="image"] { background:url("assets/animalcrossing/icon-image.svg") center/100% 100% no-repeat !important; border:0 !important; box-shadow:none !important; color:transparent !important; }
+:root[data-theme="animalcrossing"] #addDialog .picker-icon[data-picker-icon="video"],
+:root[data-theme="animalcrossing"] #editorPresetDialog .picker-icon[data-picker-icon="video"] { background:url("assets/animalcrossing/icon-video.svg") center/100% 100% no-repeat !important; border:0 !important; box-shadow:none !important; color:transparent !important; }
+:root[data-theme="animalcrossing"] #addDialog .picker-icon[data-picker-icon="written"],
+:root[data-theme="animalcrossing"] #editorPresetDialog .picker-icon[data-picker-icon="written"] { background:url("assets/animalcrossing/icon-written.svg") center/100% 100% no-repeat !important; border:0 !important; box-shadow:none !important; color:transparent !important; }
+:root[data-theme="animalcrossing"] #addDialog .picker-icon[data-picker-icon] > .lucide,
+:root[data-theme="animalcrossing"] #editorPresetDialog .picker-icon[data-picker-icon] > .lucide,
+:root[data-theme="animalcrossing"] #addDialog .picker-icon[data-picker-icon] svg,
+:root[data-theme="animalcrossing"] #editorPresetDialog .picker-icon[data-picker-icon] svg { display:none !important; }
+:root[data-theme="animalcrossing"] #splash .splash-actions .wide .ac-label { display:inline-block; white-space:nowrap; }
+:root[data-theme="animalcrossing"] #splash .splash-actions .wide .ac-char { display:inline-block; will-change:transform; transform-origin:50% 65%; }
+:root[data-theme="animalcrossing"] #splash .splash-actions .wide:hover .ac-char,
+:root[data-theme="animalcrossing"] #splash .splash-actions .wide:focus-visible .ac-char { animation:ac-char-loop 1.55s ease-in-out infinite; animation-delay:calc(var(--ac-i,0) * 30ms); }
+@keyframes ac-char-loop { 0% { transform:scale(1); } 10% { transform:scale(1.06) translateY(-0.6px); } 18% { transform:scale(.99); } 26% { transform:scale(1); } 100% { transform:scale(1); } }
+:root[data-theme="animalcrossing"].splash-view,
+:root[data-theme="animalcrossing"].splash-view body { overflow:hidden !important; height:100% !important; }
+:root[data-theme="animalcrossing"].splash-view .app { height:100vh !important; min-height:0 !important; overflow:hidden !important; }
+:root[data-theme="animalcrossing"].splash-view #splash { min-height:0 !important; height:auto !important; flex:1 1 auto !important; overflow:hidden !important; }
+:root[data-theme="animalcrossing"] .ac-music-btn { display:flex; flex:0 0 auto; align-items:center; justify-content:center; width:36px !important; height:36px !important; padding:0 !important; background:#FFF9EB !important; border:2px solid #CBB893 !important; border-radius:50% !important; color:#168C7B !important; box-shadow:0 3px 0 #DFD0B0 !important; }
+:root[data-theme="animalcrossing"] .ac-music-btn:hover { background:#FFFDF6 !important; color:#794F27 !important; }
+:root[data-theme="animalcrossing"] .ac-music-btn:active { transform:translateY(2px); box-shadow:0 1px 0 #DFD0B0 !important; }
+:root[data-theme="animalcrossing"] .ac-music-btn .lucide { width:18px !important; height:18px !important; }
+:root[data-theme="animalcrossing"] .ac-music-btn.muted { color:#9A8568 !important; }
+:root[data-theme="animalcrossing"] .ac-music-btn.playing .lucide { animation:ac-music-bob 1.3s ease-in-out infinite; transform-origin:50% 70%; }
+:root[data-theme="animalcrossing"] .ac-music-btn.ac-music-splash-btn { position:absolute; top:12px; right:12px; z-index:60; }
+@keyframes ac-music-bob { 0%,100% { transform:translateY(0) rotate(0deg); } 25% { transform:translateY(-1.5px) rotate(-6deg); } 50% { transform:translateY(0) rotate(0deg); } 75% { transform:translateY(-1px) rotate(6deg); } }
+
