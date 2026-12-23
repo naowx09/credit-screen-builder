@@ -2306,3 +2306,55 @@ body.text-drag-active #textGroupView .view-actions{pointer-events:none!important
 :root[data-theme="animalcrossing"] .ac-music-btn.ac-music-splash-btn { position:absolute; top:12px; right:12px; z-index:60; }
 @keyframes ac-music-bob { 0%,100% { transform:translateY(0) rotate(0deg); } 25% { transform:translateY(-1.5px) rotate(-6deg); } 50% { transform:translateY(0) rotate(0deg); } 75% { transform:translateY(-1px) rotate(6deg); } }
 
+
+/* ============================================================
+   WORKSPACE SCROLL CONTROLS — borderless quiet line (A1b, 0.20.0)
+   Sits directly under the composition header; no card/border/background.
+   Active mode is a soft accent-tinted pill with no border; the duration
+   stepper is ghost − / + around the value. Theme overrides mirror the
+   other themes' visual language below.
+   ============================================================ */
+.scroll-bar{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:22px;margin:0;padding:0 2px;border:0;border-radius:0;background:transparent;position:relative;z-index:2;color:var(--sub)}
+.scroll-modes{display:inline-flex;align-items:center;gap:0;padding:0;border:0;background:transparent;flex:0 0 auto}
+.scroll-mode{appearance:none;-webkit-appearance:none;display:inline-flex;align-items:center;justify-content:center;height:20px;padding:0 6px;margin:0;border:0;border-radius:5px;background:transparent;color:var(--muted);font:inherit;font-size:var(--fs-small);font-weight:600;line-height:1;letter-spacing:0;cursor:pointer;white-space:nowrap;position:relative}
+.scroll-mode:hover{color:var(--text)}
+.scroll-mode:focus-visible,.scroll-step:focus-visible{outline:none;border-color:transparent!important;box-shadow:0 0 0 2px var(--focus-ring)}
+.scroll-mode[aria-pressed="true"]{background:var(--soft);color:var(--accent);font-weight:700}
+.scroll-mode[aria-pressed="true"]:hover{color:var(--accent2)}
+.scroll-duration{display:inline-flex;align-items:center;gap:0;flex:0 0 auto}
+.scroll-step{appearance:none;-webkit-appearance:none;display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;padding:0;margin:0;border:0;border-radius:5px;background:transparent;color:var(--sub);cursor:pointer;font:inherit}
+.scroll-step .lucide{width:10px;height:10px;pointer-events:none;stroke-width:2.2}
+.scroll-step:hover:not(:disabled){background:var(--soft);color:var(--text)}
+.scroll-step:disabled{opacity:.32;cursor:default}
+.scroll-value{min-width:22px;text-align:center;font-size:var(--fs-small);font-weight:700;color:var(--text);font-variant-numeric:tabular-nums;line-height:1}
+.scroll-duration.is-disabled .scroll-value{color:var(--muted);opacity:.5}
+.scroll-duration.is-disabled .scroll-step{opacity:.28}
+/* Deep Space: yellow accent text works on the soft yellow tint. */
+[data-theme="deep"] .scroll-mode[aria-pressed="true"]:hover{color:#fff16b}
+/* Animal Crossing: bare row on parchment; teal accent / soft mint pill; ghost brown stepper. */
+[data-theme="animalcrossing"] .scroll-bar{padding:0 4px}
+[data-theme="animalcrossing"] .scroll-mode{border-radius:9px;font-weight:700;color:#9A8568;padding:0 7px}
+[data-theme="animalcrossing"] .scroll-mode:hover{color:#794F27}
+[data-theme="animalcrossing"] .scroll-mode[aria-pressed="true"]{background:#E7F9F5;color:#168C7B;font-weight:800}
+[data-theme="animalcrossing"] .scroll-mode[aria-pressed="true"]:hover{color:#168C7B}
+[data-theme="animalcrossing"] .scroll-step{color:#8A7458;border-radius:50%}
+[data-theme="animalcrossing"] .scroll-step:hover:not(:disabled){background:#EFE3C8;color:#794F27}
+[data-theme="animalcrossing"] .scroll-value{color:#794F27}
+/* Windows 95: plain grey row; navy chip for active mode; square ghost stepper. */
+[data-theme="win95"] .scroll-bar{padding:0 4px}
+[data-theme="win95"] .scroll-mode{border-radius:0;color:#4F4F4F;font-weight:500;padding:0 6px;height:20px}
+[data-theme="win95"] .scroll-mode:hover{color:#000}
+[data-theme="win95"] .scroll-mode[aria-pressed="true"]{background:#000080;color:#FFFFFF}
+[data-theme="win95"] .scroll-mode[aria-pressed="true"]:hover{color:#FFFFFF}
+[data-theme="win95"] .scroll-step{border-radius:0;color:#000}
+[data-theme="win95"] .scroll-step:hover:not(:disabled){background:#D2D2D2;color:#000080}
+[data-theme="win95"] .scroll-value{color:#000}
+/* Minecraft: light text directly on dirt; emerald bevel chip for active; ghost stepper. */
+[data-theme="minecraft"] .scroll-bar{padding:0 4px;text-shadow:1px 1px 0 rgba(0,0,0,.78)}
+[data-theme="minecraft"] .scroll-mode{border-radius:0;color:#C8C8C8;font-family:var(--font-pixel);font-weight:400;text-shadow:1px 1px 0 rgba(0,0,0,.78);padding:0 6px}
+[data-theme="minecraft"] .scroll-mode:hover{color:#FFFFFF}
+[data-theme="minecraft"] .scroll-mode[aria-pressed="true"]{background:#5D9B38;color:#FFFFFF;box-shadow:inset 1px 1px 0 #8FE05A,inset -1px -1px 0 #3C6B20;text-shadow:1px 1px 0 #2B4D18}
+[data-theme="minecraft"] .scroll-mode[aria-pressed="true"]:hover{background:#6CB242;color:#FFFFFF}
+[data-theme="minecraft"] .scroll-step{border-radius:0;color:#F0F0F0;text-shadow:none}
+[data-theme="minecraft"] .scroll-step:hover:not(:disabled){background:rgba(0,0,0,.35);color:#FFFFFF}
+[data-theme="minecraft"] .scroll-value{color:#FFFFFF}
