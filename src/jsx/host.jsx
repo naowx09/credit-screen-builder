@@ -1,6 +1,6 @@
 var CSB_META = "CSB_META_V5:";
 var CSB_PREFIX = "[CSB] ";
-var CSB_VERSION = "0.20.0";
+var CSB_VERSION = "0.20.1";
 var CSB_FONT_LIGHT = "GoogleSansFlex-Light";
 var CSB_FONT_REGULAR = "GoogleSansFlex-Regular";
 var CSB_FONT_MEDIUM = "GoogleSansFlex-Medium";

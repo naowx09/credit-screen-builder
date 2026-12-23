@@ -60,6 +60,38 @@
         }else{resolvePromise()}
       });
     }
+    // macOS `open` exits non-zero when no app can open the file, but the spawn event itself
+    // still succeeds. Wait for exit so "Open Installer" never reports success when nothing launched.
+    function launchMacOpen(args){
+      return new Promise(function(resolvePromise,reject){
+        var child;
+        try{
+          child=cp.spawn('open',args,{detached:true,stdio:'ignore',windowsHide:true});
+        }catch(err){reject(new Error('Could not open the file: '+(err&&err.message?err.message:'unknown error')));return}
+        var settled=false;
+        function fail(message){if(settled)return;settled=true;reject(new Error(message))}
+        function done(){if(settled)return;settled=true;try{if(typeof child.unref==='function')child.unref()}catch(e){}resolvePromise()}
+        function onExit(code,signal){
+          if(code===0){done();return}
+          var reason=code===null&&signal?('terminated by '+signal):('exit code '+code);
+          fail('Could not open the file with the installer ('+reason+').');
+        }
+        if(typeof child.once==='function'){
+          child.once('error',function(err){fail('Could not open the file: '+(err&&err.message?err.message:'unknown error'))});
+          child.once('exit',onExit);
+        }else if(typeof child.on==='function'){
+          child.on('error',function(err){fail('Could not open the file: '+(err&&err.message?err.message:'unknown error'))});
+          child.on('exit',onExit);
+        }else{resolvePromise()}
+      });
+    }
+    function openMacFile(filePath){
+      // First ask ZXP Installer by name so the update does not depend on the user's .zxp file association.
+      return launchMacOpen(['-a','ZXP Installer',filePath]).catch(function(explicitErr){
+        // Fall back to the system handler if ZXP Installer is installed elsewhere or another handler is configured.
+        return launchMacOpen([filePath]).catch(function(){throw explicitErr});
+      });
+    }
     return {
       fetchBytes:function(url){return fetchBuffer(url,MAX_BYTES,0)},
       sha256Hex:function(bytes){return crypto.createHash('sha256').update(bytes).digest('hex')},
@@ -81,7 +113,7 @@
         }
         return Promise.reject(lastError||new Error('Could not save the update file.'));
       },
-      openFile:function(filePath){return isMac?launch('open',[filePath]):launch('cmd.exe',['/c','start','',filePath])},
+      openFile:function(filePath){return isMac?openMacFile(filePath):launch('cmd.exe',['/c','start','',filePath])},
       openUrl:function(url){return isMac?launch('open',[url]):launch('cmd.exe',['/c','start','',url])},
       revealFile:function(filePath){return isMac?launch('open',['-R',filePath]):launch('explorer.exe',[path.dirname(filePath)],false)},
       fileExists:function(filePath){try{return !!filePath&&fs.existsSync(filePath)}catch(e){return false}}
