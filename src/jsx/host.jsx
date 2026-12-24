@@ -1,6 +1,6 @@
 var CSB_META = "CSB_META_V5:";
 var CSB_PREFIX = "[CSB] ";
-var CSB_VERSION = "0.21.0";
+var CSB_VERSION = "0.22.0";
 var CSB_FONT_LIGHT = "GoogleSansFlex-Light";
 var CSB_FONT_REGULAR = "GoogleSansFlex-Regular";
 var CSB_FONT_MEDIUM = "GoogleSansFlex-Medium";
@@ -283,11 +283,16 @@ function CSB_render(comp, doc, preserveScroll) {
         cursor += records[i].height / 2 + records[i].gapAfter;
     }
 
-    var availableHeight = comp.height - margin * 2;
+    var staticMargin = Math.round(comp.height * 0.05);
+    var staticMaxHeight = comp.height - staticMargin * 2;
     var firstBlockCenterY = comp.height * 0.30;
     var normalStartY = firstBlockCenterY - (records.length ? records[0].height / 2 : 0);
     var normalBottomY = normalStartY + totalHeight;
     var scroll = build.mode === "Scroll" || (build.mode === "Auto" && normalBottomY > comp.height - margin);
+    // Static credits are always vertically centred within the composition frame
+    // (up to the 5% padded max), so short and long static lists both sit balanced.
+    // Auto still scrolls only when the 30% layout would overflow the bottom.
+    var staticStartY = Math.round((comp.height - totalHeight) / 2);
     var controllerPosition = controller.property("Position");
     controller.property("Anchor Point").setValue([0, 0]);
 
@@ -309,7 +314,7 @@ function CSB_render(comp, doc, preserveScroll) {
                 controllerPosition.setValueAtTime(comp.duration, [comp.width / 2, endY]);
             } else {
                 comp.duration = 7;
-                controllerPosition.setValue([comp.width / 2, normalStartY]);
+                controllerPosition.setValue([comp.width / 2, staticStartY]);
             }
         
             background.outPoint = comp.duration;
@@ -318,8 +323,8 @@ function CSB_render(comp, doc, preserveScroll) {
             controller.moveToBeginning();
             background.moveToEnd();
         
-            if (maxWidth > comp.width - margin * 2) throw new Error("CSB layout error: a text block is wider than the composition safe area.");
-            if (!scroll && totalHeight > availableHeight) throw new Error("CSB layout error: static content is taller than the composition safe area. Use Auto or Scroll mode.");
+            if (maxWidth > comp.width - margin * 2) throw new Error("Credit line too wide for this format.");
+            if (!scroll && totalHeight > staticMaxHeight) throw new Error("Credits too tall for Static. Try Auto or Scroll.");
         
             
     }
@@ -409,7 +414,11 @@ function CSB_update(encodedJson, managedCompId) {
         try {
             var previousDoc = CSB_parse(String(comp.comment).substring(CSB_META.length));
             var previousBuild = previousDoc.build || {};
-            preserveScroll = String(previousBuild.mode || "Auto") === String(build.mode || "Auto") && Number(previousBuild.duration || 5) === Number(build.duration || 5);
+            // A format change moves the coordinate system and text scale, so preserveScroll
+            // must be false when width/height change; otherwise old Position keys keep the
+            // old centre/scroll path and the new-size text renders misaligned.
+            var sameFormat = (Number(previousBuild.width) || 1920) === (Number(build.width) || 1920) && (Number(previousBuild.height) || 1080) === (Number(build.height) || 1080);
+            preserveScroll = sameFormat && String(previousBuild.mode || "Auto") === String(build.mode || "Auto") && Number(previousBuild.duration || 5) === Number(build.duration || 5);
         } catch (preserveErr) { preserveScroll = false; }
         CSB_render(comp, doc, preserveScroll);
         comp.openInViewer();

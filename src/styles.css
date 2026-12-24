@@ -2358,3 +2358,14 @@ body.text-drag-active #textGroupView .view-actions{pointer-events:none!important
 [data-theme="minecraft"] .scroll-step{border-radius:0;color:#F0F0F0;text-shadow:none}
 [data-theme="minecraft"] .scroll-step:hover:not(:disabled){background:rgba(0,0,0,.35);color:#FFFFFF}
 [data-theme="minecraft"] .scroll-value{color:#FFFFFF}
+
+/* ============================================================
+   MATCH ATTRIBUTION — author subline + cancelable search (0.22.0)
+   ============================================================ */
+.attrib-author-row{display:flex;align-items:center;gap:6px;margin:-2px 0 7px;padding:0 3px}
+.attrib-author-row .attrib-by{flex:0 0 auto;color:var(--muted);font-size:11px;font-style:italic;font-weight:400;line-height:1}
+#audioAttribAuthor{flex:1 1 auto;width:auto!important;height:23px!important;min-height:0!important;margin:0!important;padding:0 1px!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:var(--sub)!important;font:inherit;font-size:11px!important;line-height:1.2!important}
+#audioAttribAuthor::placeholder{color:var(--muted);font-style:italic;opacity:.85}
+#audioAttribAuthor:focus{outline:none!important;border-bottom-color:var(--accent)!important;box-shadow:none!important}
+#audioAttribSearch.is-cancel{background:transparent!important;border-color:var(--danger-line)!important;color:var(--danger-text)!important;box-shadow:none!important}
+#audioAttribSearch.is-cancel:hover{background:var(--danger-soft)!important;border-color:var(--danger-hover-line)!important;color:var(--danger-hover-text)!important}

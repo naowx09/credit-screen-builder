@@ -14,7 +14,7 @@ function tooltipNormalizeAll(){Array.prototype.forEach.call(document.querySelect
 tooltipNormalizeAll();
 var tooltipObserver=new MutationObserver(function(records){records.forEach(function(rec){if(rec.type==='attributes'&&rec.attributeName==='title')tooltipPromote(rec.target);Array.prototype.forEach.call(rec.addedNodes||[],function(n){tooltipPromote(n)})})});tooltipObserver.observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['title']});
 document.addEventListener('mouseover',function(ev){var t=tooltipTriggerFrom(ev.target);if(t)tooltipShow(t,false)},true);document.addEventListener('mouseout',function(ev){var t=tooltipTriggerFrom(ev.target);if(t&&(!ev.relatedTarget||!t.contains(ev.relatedTarget)))tooltipLeave(t)},true);document.addEventListener('focusin',function(ev){var t=tooltipTriggerFrom(ev.target);if(t)tooltipShow(t,true)},true);document.addEventListener('focusout',function(ev){var t=tooltipTriggerFrom(ev.target);if(t)tooltipLeave(t)},true);document.addEventListener('keydown',function(ev){if(ev.key==='Escape')tooltipHide(true)},true);document.addEventListener('click',function(){tooltipHide(true)},true);window.addEventListener('blur',function(){tooltipHide(true)});window.addEventListener('resize',function(){if(tooltipState.trigger&&!tooltipEl().hidden)tooltipPosition(tooltipState.trigger)});
-var CSB_RELEASE_VERSION='0.21.0',CSB_UPDATE_MANIFEST='https://raw.githubusercontent.com/naowx09/credit-screen-builder/main/release/latest.json',updateManifest=null,updateCheckRunning=false,automaticUpdateChecked=false;
+var CSB_RELEASE_VERSION='0.22.0',CSB_UPDATE_MANIFEST='https://raw.githubusercontent.com/naowx09/credit-screen-builder/main/release/latest.json',updateManifest=null,updateCheckRunning=false,automaticUpdateChecked=false;
 var CSB_THEME_KEY='csb.theme',CSB_THEME_DEFAULT='bright',CSB_WORDMARK={bright:{topbar:'assets/wordmark.svg',splash:'assets/wordmark.svg'},blueprint:{topbar:'assets/wordmark-blueprint.svg',splash:'assets/wordmark-blueprint.svg'},deep:{topbar:'assets/wordmark-hc-outline.svg',splash:'assets/wordmark-hc-outline.svg'},win95:{topbar:'assets/wordmark-win95-white.svg',splash:'assets/wordmark-win95-navy.svg'},minecraft:{topbar:'assets/minecraft/wordmark-minecraft.png',splash:'assets/minecraft/wordmark-minecraft.png'},animalcrossing:{topbar:'assets/animalcrossing/wordmark-header.png',splash:'assets/animalcrossing/wordmark-splash.png'}};
 function csbNormalizeTheme(value){return value==='deep'?'deep':value==='blueprint'?'blueprint':value==='win95'?'win95':value==='minecraft'?'minecraft':value==='animalcrossing'?'animalcrossing':'bright'}
 function csbWordmarkSrc(theme,where){var entry=CSB_WORDMARK[csbNormalizeTheme(theme)]||CSB_WORDMARK[CSB_THEME_DEFAULT],loc=where==='splash'?'splash':'topbar';return (entry&&(entry[loc]||entry.topbar))||'assets/wordmark.svg'}
@@ -217,7 +217,7 @@ function startUpdateDownload(){
 }
 function openUpdateNotes(){var url=updateManifest&&updateManifest.releaseUrl?updateManifest.releaseUrl:'https://github.com/naowx09/credit-screen-builder/releases';try{openExternalUrl(url)}catch(e){fail(e)}}
 function silentStartupUpdateCheck(){if(automaticUpdateChecked)return;automaticUpdateChecked=true;setTimeout(function(){checkForUpdates(true)},1600)}
-function baseDoc(){return{schema:5,app:'Credit Screen Builder',version:'0.21.0',primaryFont:'GoogleSansFlex-Light',quoteFont:'GoogleSansFlex-Light',symbolFont:'',blocks:[],build:{name:'Credits_01',width:1920,height:1080,fps:25,mode:'Auto',duration:5}}}
+function baseDoc(){return{schema:5,app:'Credit Screen Builder',version:'0.22.0',primaryFont:'GoogleSansFlex-Light',quoteFont:'GoogleSansFlex-Light',symbolFont:'',blocks:[],build:{name:'Credits_01',width:1920,height:1080,fps:25,mode:'Auto',duration:5}}}
 function defaultTextFormatting(subtype){return{weight:subtype==='header'||subtype==='subheader'?'regular':'light'}}
 function ensureTextFormatting(item){var defaults=defaultTextFormatting(item.subtype||'body');if(!item.formatting)item.formatting=defaults;if(item.formatting.weight!=='light'&&item.formatting.weight!=='regular'&&item.formatting.weight!=='medium')item.formatting.weight=item.formatting.bold===true?'regular':item.formatting.bold===false?'light':defaults.weight;if(item.formatting.bold!==undefined)delete item.formatting.bold;return item.formatting}
 function newTextItem(subtype,text){subtype=subtype||'body';return{id:nextId++,subtype:subtype,visible:true,text:text||'',formatting:defaultTextFormatting(subtype)}}
@@ -378,7 +378,7 @@ var PIXABAY_ATTRIB={musicApiBase:'https://92g9yktme1.execute-api.us-east-1.amazo
 var ATTRIB_STORAGE_KEY='csb.attribSource',ATTRIB_TYPE_PROVIDERS={audio:['pixabay']},ATTRIB_PROVIDERS={},ATTRIB_TYPE_APPLY={};
 var audioAttribSearchIcon='<svg class="lucide" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>';
 var attribExternalIcon='<svg class="lucide" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>';
-var audioAttribResults=[],audioAttribSelected=null,audioAttribSeq=0,audioAttribBusy=false,audioAttribCache={},audioAttribSourceId='pixabay',audioAttribMenuResult=null;
+var audioAttribResults=[],audioAttribSelected=null,audioAttribSeq=0,audioAttribBusy=false,audioAttribCache={},audioAttribSourceId='pixabay',audioAttribMenuResult=null,audioAttribTimer=null;
 function attribDecodeEntities(s){return String(s||'').replace(/&amp;/g,'&').replace(/&#39;|&apos;/g,"'").replace(/&quot;/g,'"').replace(/&lt;/g,'<').replace(/&gt;/g,'>')}
 function attribIsChallengeText(text){return /Just a moment\.\.\.|Performing security verification|challenges\.cloudflare\.com|Target URL returned error 403|Attention Required!\s*\|\s*Cloudflare/i.test(String(text||''))}
 function attribHttpGet(url,headers,cb){
@@ -671,7 +671,7 @@ function attribFetchPixabayPage(url,kind,cb){
 }
 function attribLookupManual(value,cb){
   var parsed=attribParsePixabayInput(value);
-  if(!parsed){cb(new Error('Paste a Pixabay link, a track ID or an audio filename.'));return}
+  if(!parsed){cb(new Error('Paste a Pixabay link, track ID or MP3 filename.'));return}
   var ck=parsed.kind==='sfx'?'sfx-url:'+parsed.url:(parsed.filename?'file:'+parsed.id+':'+String(parsed.text||'').toLowerCase():(parsed.url?'music-url:'+parsed.url:'music-id:'+parsed.id));
   var cached=attribPersistGet('lookups',ck,ATTRIB_LOOKUP_TTL);
   if(cached){cb(null,cached);return}
@@ -732,19 +732,28 @@ ATTRIB_PROVIDERS.pixabay={
       {label:'Sound effects ↗',url:q?base+'sound-effects/search/'+encodeURIComponent(q)+'/':base+'sound-effects/'}
     ];
   },
-  search:function(query,cb){
-    var doneCount=0,music=[],sfx=[],musicErr=null,sfxErr=null;
+  search:function(query,cb,opts){
+    var doneCount=0,music=null,sfx=null,musicErr=null,sfxErr=null,finished=false;
+    function build(){
+      var items=(music||[]).concat(sfx||[]),failed=!!(musicErr&&sfxErr),note='';
+      if(items.length){
+        if(musicErr&&!(music||[]).length)note='music search unavailable, showing sound effects.';
+        else if(sfxErr&&!(sfx||[]).length)note='sound-effect search unavailable, showing music.';
+      }
+      var doneMusic=(music!==null)||!!musicErr,doneSfx=(sfx!==null)||!!sfxErr;
+      return {items:attribTagResults(ATTRIB_PROVIDERS.pixabay,items),failed:failed,note:note,doneMusic:doneMusic,doneSfx:doneSfx,partial:!(doneMusic&&doneSfx)};
+    }
+    function publish(){
+      if(finished||!opts||typeof opts.onUpdate!=='function')return;
+      var res=build();
+      if(res.items.length||res.doneMusic||res.doneSfx)opts.onUpdate(res);
+    }
     function finish(){
       doneCount++;if(doneCount<2)return;
-      var items=music.concat(sfx),failed=!!(musicErr&&sfxErr),note='';
-      if(items.length){
-        if(musicErr&&!music.length)note='music search unavailable, showing sound effects.';
-        else if(sfxErr&&!sfx.length)note='sound-effect search unavailable, showing music.';
-      }
-      cb({items:attribTagResults(ATTRIB_PROVIDERS.pixabay,items),failed:failed,note:note});
+      finished=true;cb(build());
     }
-    pixabaySearchMusic(query,function(err,list){if(err)musicErr=err;else music=list||[];finish()});
-    pixabaySearchSfx(query,function(err,list){if(err)sfxErr=err;else sfx=list||[];finish()});
+    pixabaySearchMusic(query,function(err,list){if(err)musicErr=err;else music=list||[];publish();finish()});
+    pixabaySearchSfx(query,function(err,list){if(err)sfxErr=err;else sfx=list||[];publish();finish()});
   },
   resolve:function(value,cb){attribLookupManual(value,function(err,result){if(err){cb(err);return}cb(null,attribTagResult(ATTRIB_PROVIDERS.pixabay,result))})}
 };
@@ -824,42 +833,122 @@ function attribSelect(r){
   Array.prototype.forEach.call(document.querySelectorAll('#audioAttribResults .attrib-row'),function(el){var on=audioAttribResults[Number(el.getAttribute('data-index'))]===r;el.classList.toggle('selected',on);el.setAttribute('aria-selected',on?'true':'false')});
   $('audioAttribApply').disabled=!r;
 }
+function attribNormalizeUploader(v){return String(v||'').toLowerCase().replace(/^@+/,'').replace(/[\s_-]+/g,'')}
+function attribFilterByAuthor(items,author){
+  var raw=String(author||'').trim();
+  if(!raw)return {items:items||[],note:'',filtered:false,missed:false};
+  var needle=attribNormalizeUploader(raw);
+  if(!needle)return {items:items||[],note:'',filtered:false,missed:false};
+  var matching=(items||[]).filter(function(r){return r&&attribNormalizeUploader(r.creator).indexOf(needle)>=0});
+  if(matching.length)return {items:matching,note:'matched uploader “'+raw+'”.',filtered:true,missed:false};
+  return {items:items||[],note:'no uploader matched “'+raw+'”, showing all results.',filtered:false,missed:true};
+}
+function attribSetSearchBusy(busy){
+  var btn=$('audioAttribSearch');if(!btn)return;
+  audioAttribBusy=!!busy;
+  btn.textContent=busy?'Cancel':'Search';
+  btn.classList.toggle('is-cancel',!!busy);
+  btn.setAttribute('aria-label',busy?'Cancel search':'Search');
+  btn.disabled=false;
+}
+function attribClearSearchTimer(){if(audioAttribTimer){clearTimeout(audioAttribTimer);audioAttribTimer=null;}}
+function attribStopBusySearch(){if(audioAttribBusy){audioAttribSeq++;attribClearSearchTimer();attribSetSearchBusy(false);}}
+function attribCancelSearch(){
+  if(!audioAttribBusy)return;
+  audioAttribSeq++;attribClearSearchTimer();attribSetSearchBusy(false);
+  if(audioAttribResults&&audioAttribResults.length)attribStatus('Search cancelled — showing partial results.');
+  else attribStatus('Search cancelled.');
+}
 function attribSetResults(list,query){audioAttribResults=attribSortResults(list,query);audioAttribSelected=null;$('audioAttribApply').disabled=true;attribRenderResults()}
-function attribCloseDialog(){audioAttribSeq++;audioAttribBusy=false;attribCloseRowMenu();$('audioAttribSearch').disabled=false;$('audioAttribLookup').disabled=false;$('audioAttribDialog').close()}
+function attribCloseDialog(){audioAttribSeq++;attribClearSearchTimer();attribSetSearchBusy(false);attribCloseRowMenu();$('audioAttribSearch').disabled=false;$('audioAttribLookup').disabled=false;$('audioAttribDialog').close()}
 function attribResetDialog(query){
-  audioAttribSeq++;audioAttribResults=[];audioAttribSelected=null;audioAttribBusy=false;attribCloseRowMenu();
-  $('audioAttribQuery').value=query||'';$('audioAttribLink').value='';$('audioAttribResults').innerHTML='';$('audioAttribApply').disabled=true;$('audioAttribSearch').disabled=false;$('audioAttribLookup').disabled=false;
+  audioAttribSeq++;attribClearSearchTimer();attribSetSearchBusy(false);audioAttribResults=[];audioAttribSelected=null;attribCloseRowMenu();
+  $('audioAttribQuery').value=query||'';if($('audioAttribAuthor'))$('audioAttribAuthor').value='';$('audioAttribLink').value='';$('audioAttribResults').innerHTML='';$('audioAttribApply').disabled=true;$('audioAttribSearch').disabled=false;$('audioAttribLookup').disabled=false;
   if($('audioAttribSource'))$('audioAttribSource').value=audioAttribSourceId;
   attribRenderSourceLinks();attribStatus('');
 }
-function attribRunSearch(query){
+function attribRunSearch(query,author){
   query=String(query||'').trim();
+  if(author===undefined||author===null)author=($('audioAttribAuthor')?$('audioAttribAuthor').value:'');
+  author=String(author||'').trim();
   if(!query){attribStatus('Enter a title to search, or paste a link below.');return}
   var provider=attribActiveProvider();
   if(!provider||typeof provider.search!=='function'){attribStatus('Search is not available for this source.',true);return}
-  var seq=++audioAttribSeq;audioAttribBusy=true;$('audioAttribSearch').disabled=true;$('audioAttribApply').disabled=true;$('audioAttribResults').innerHTML='';attribCloseRowMenu();audioAttribResults=[];audioAttribSelected=null;
+  attribClearSearchTimer();
+  var seq=++audioAttribSeq;
+  attribSetSearchBusy(true);
+  $('audioAttribApply').disabled=true;$('audioAttribResults').innerHTML='';attribCloseRowMenu();audioAttribResults=[];audioAttribSelected=null;
+  var lastRes=null,currentText='',finished=false;
+  function renderRes(res){
+    var filtered=attribFilterByAuthor((res&&res.items)||[],author);
+    var sorted=attribSortResults(filtered.items,currentText);
+    var prev=audioAttribSelected;
+    audioAttribResults=sorted;
+    audioAttribSelected=(prev&&sorted.indexOf(prev)>=0)?prev:null;
+    $('audioAttribApply').disabled=!audioAttribSelected;
+    attribRenderResults();
+    return {filtered:filtered,sorted:sorted};
+  }
+  audioAttribTimer=setTimeout(function(){
+    if(seq!==audioAttribSeq||finished)return;
+    finished=true;audioAttribSeq++;attribClearSearchTimer();attribSetSearchBusy(false);
+    var res=lastRes;
+    if(res&&(res.items||[]).length){
+      var r=renderRes(res);
+      if(r.sorted.length){
+        var missing=!res.doneMusic?'Music':(!res.doneSfx?'Sound effects':'');
+        var showing=(res.doneMusic&&!res.doneSfx)?'Music results':((res.doneSfx&&!res.doneMusic)?'Sound effects results':'partial results');
+        attribStatus('Search timed out — showing '+showing+'. Try again'+(missing?' for '+missing:'')+'.',true);
+        return;
+      }
+    }
+    attribStatus('Search took too long — try again or paste a link below.',true);
+  },30000);
   function runTextSearch(text){
+    currentText=text;
     attribStatus('Searching '+provider.label+'…');
     provider.search(text,function(res){
-      if(seq!==audioAttribSeq)return;
-      audioAttribBusy=false;$('audioAttribSearch').disabled=false;
-      res=res||{};var combined=res.items||[];
-      if(!combined.length){
+      if(seq!==audioAttribSeq||finished)return;
+      finished=true;attribClearSearchTimer();attribSetSearchBusy(false);
+      res=res||{};lastRes=res;
+      var rawItems=res.items||[];
+      if(!rawItems.length){
+        audioAttribResults=[];audioAttribSelected=null;$('audioAttribApply').disabled=true;attribRenderResults();
         if(res.failed)attribStatus("Couldn't reach "+provider.label+" search. Check your connection or paste a link below.",true);
         else attribStatus('No matches found — check the spelling, or paste a link below.');
         return;
       }
-      if(res.note)attribStatus(combined.length+' result'+(combined.length===1?'':'s')+' found — '+res.note);
-      else attribStatus(combined.length+' result'+(combined.length===1?'':'s')+' found — select one, then Apply.');
-      attribSetResults(combined,text);
+      var r=renderRes(res),n=r.sorted.length;
+      if(!n){attribStatus('No matches found — check the spelling, or paste a link below.');return;}
+      var msg=n+' result'+(n===1?'':'s')+' found — ';
+      if(r.filtered.filtered||r.filtered.missed)msg+=r.filtered.note;
+      else if(res.note)msg+=res.note;
+      else msg+='select one, then Apply.';
+      attribStatus(msg);
+    },{
+      onUpdate:function(res){
+        if(seq!==audioAttribSeq||finished)return;
+        lastRes=res||{};
+        var r=renderRes(lastRes),n=r.sorted.length;
+        if(n){
+          var waiting=!lastRes.doneMusic?'Music':(!lastRes.doneSfx?'Sound effects':'');
+          if(waiting)attribStatus(n+' result'+(n===1?'':'s')+' so far — still waiting for '+waiting+'…');
+        }else if(lastRes.doneMusic&&!lastRes.doneSfx){
+          attribStatus('No Music matches yet — still waiting for Sound effects…');
+        }else if(lastRes.doneSfx&&!lastRes.doneMusic){
+          attribStatus('No Sound effects matches yet — still waiting for Music…');
+        }else{
+          attribStatus('Searching '+provider.label+'…');
+        }
+      }
     });
   }
   if(attribLooksLikeAudioFile(query)&&typeof provider.resolve==='function'){
     attribStatus('Looking up file name…');
     provider.resolve(query,function(err,result){
-      if(seq!==audioAttribSeq)return;
+      if(seq!==audioAttribSeq||finished)return;
       if(!err&&result){
-        audioAttribBusy=false;$('audioAttribSearch').disabled=false;
+        finished=true;attribClearSearchTimer();attribSetSearchBusy(false);
         audioAttribResults=[result];audioAttribSelected=result;attribRenderResults();$('audioAttribApply').disabled=false;
         attribStatus('Matched from file name — press Apply.');
         return;
@@ -869,9 +958,11 @@ function attribRunSearch(query){
     return;
   }
   runTextSearch(query);
-}function attribRunLookup(){
+}
+function attribRunLookup(){
+  if(audioAttribBusy)attribStopBusySearch();
   var value=$('audioAttribLink').value,provider=attribActiveProvider();
-  var seq=++audioAttribSeq;audioAttribBusy=false;$('audioAttribSearch').disabled=false;$('audioAttribLookup').disabled=true;
+  var seq=++audioAttribSeq;audioAttribBusy=false;attribClearSearchTimer();attribSetSearchBusy(false);$('audioAttribLookup').disabled=true;
   audioAttribSelected=null;$('audioAttribApply').disabled=true;attribCloseRowMenu();attribRenderResults();attribStatus('Looking up…');
   if(!provider||typeof provider.resolve!=='function'){$('audioAttribLookup').disabled=false;attribStatus('Lookup is not available for this source.',true);return}
   provider.resolve(value,function(err,result){
@@ -904,10 +995,12 @@ $('audioAttribSource').onchange=function(){
   audioAttribSourceId=this.value;
   try{window.localStorage.setItem(ATTRIB_STORAGE_KEY,audioAttribSourceId)}catch(e){}
   attribRenderSourceLinks();
-  if($('audioAttribDialog').open)attribRunSearch($('audioAttribQuery').value);
+  if($('audioAttribDialog').open)attribRunSearch($('audioAttribQuery').value,($('audioAttribAuthor')?$('audioAttribAuthor').value:''));
 };
-$('audioAttribSearch').onclick=function(){attribRunSearch($('audioAttribQuery').value)};
-$('audioAttribQuery').onkeydown=function(ev){if(ev.key==='Enter'){ev.preventDefault();attribRunSearch($('audioAttribQuery').value)}};
+$('audioAttribSearch').onclick=function(){if(audioAttribBusy){attribCancelSearch();return}attribRunSearch($('audioAttribQuery').value,$('audioAttribAuthor')?$('audioAttribAuthor').value:'')};
+function attribSearchKey(ev){if(ev.key==='Enter'){ev.preventDefault();if(!audioAttribBusy)attribRunSearch($('audioAttribQuery').value,$('audioAttribAuthor')?$('audioAttribAuthor').value:'')}}
+$('audioAttribQuery').onkeydown=attribSearchKey;
+if($('audioAttribAuthor'))$('audioAttribAuthor').onkeydown=attribSearchKey;
 $('audioAttribLookup').onclick=attribRunLookup;
 $('audioAttribLink').onkeydown=function(ev){if(ev.key==='Enter'){ev.preventDefault();attribRunLookup()}};
 $('audioAttribApply').onclick=attribApply;
@@ -917,7 +1010,7 @@ $('audioAttribMenuCopy').onclick=function(){var r=audioAttribMenuResult;attribCl
 $('audioAttribDialog').addEventListener('cancel',function(ev){
   var m=$('audioAttribMenu');
   if(m&&!m.hidden){ev.preventDefault();attribCloseRowMenu();return}
-  audioAttribSeq++;audioAttribBusy=false;$('audioAttribSearch').disabled=false;$('audioAttribLookup').disabled=false;
+  audioAttribSeq++;attribClearSearchTimer();attribSetSearchBusy(false);$('audioAttribSearch').disabled=false;$('audioAttribLookup').disabled=false;
 });
 document.addEventListener('click',function(ev){
   var m=$('audioAttribMenu');
